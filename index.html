@@ -800,9 +800,10 @@
                     <p>In diesem Bereich behältst du die wirtschaftliche Situation deines Vereins im Blick.</p>
                     <b>Die wichtigsten Funktionen:</b>
                     <ul>
-                        <li><b>Vereinskonto (Visuell):</b> Alle Einnahmen (Sponsoren, Spieltagseinnahmen, Turnierprämien) werden hier rein visuell dargestellt und nicht vom Scout-Pool abgezogen.</li>
-                        <li><b>Scout-Abzugs-Pool:</b> Ausgaben erhöhen den offenen Pool für deinen Jugendscout-Trick in EA FC. Nur Spielerverkaufs-Ablösen oder manuelle Buchungen (mit aktiver Verrechnung) reduzieren den Pool.</li>
-                        <li><b>Sponsoren-Verträge:</b> Besetze alle 5 Kategorien (Hauptsponsor, Trikotsponsor, Ausrüster, Exklusiv-Partner, Stadionsponsor) jeweils für 1, 2 oder 3 Saisons.</li>
+                        <li><b>Betriebs- &amp; Baukonto:</b> Alle Einnahmen (Sponsoren, Spieltagseinnahmen, Saison-Erfolgsprämien) fließen hier hinein und bezahlen Bau, Personal &amp; Camps.</li>
+                        <li><b>Scout-Abzugs-Pool:</b> Spielerkäufe und ungedeckte Ausgaben erhöhen den Pool für deinen Jugendscout-Trick in EA FC. Nur Spielerverkaufs-Ablösen oder manuelle Buchungen reduzieren ihn.</li>
+                        <li><b>Budget-Überfluss regulieren:</b> Zahle freiwillig Geld aus deinem EA FC Transferbudget ins Betriebs- &amp; Baukonto ein oder nutze die Saisonstart-Budget-Kappung.</li>
+                        <li><b>Sponsoren-Verträge:</b> Besetze alle 5 Kategorien (Hauptsponsor, Trikotsponsor, Ausrüster, Exklusiv-Partner, Stadionsponsor) jeweils für 1, 2 oder 3 Saisons mit Klassenerhalts-, Aufstiegs- &amp; Meisterschafts-Prämien.</li>
                     </ul>
                 </div>
             </details>
@@ -1330,7 +1331,7 @@
                 <div class="card">
                     <div class="label">Betriebs- &amp; Baukonto (Zweckgebunden)</div>
                     <div style="font-size:1.45rem;font-weight:800;color:var(--primary);margin:6px 0;" id="finVisualBalance">0 €</div>
-                    <div style="font-size:0.78rem;color:var(--text-muted);">Gespeist durch Sponsoren, Spieltage &amp; Transferbudget-Investitionen. Deckt <b>nur</b> Bau, Personal &amp; Camps (niemals Spielerkäufe!).</div>
+                    <div style="font-size:0.78rem;color:var(--text-muted);">Gespeist durch Sponsoren, Spieltage, Saison-Boni &amp; Transferbudget-Investitionen. Deckt <b>nur</b> Bau, Personal &amp; Camps (niemals Spielerkäufe!).</div>
                 </div>
                 <div class="card">
                     <div class="label">Einnahmen &amp; Ausgaben Gesamt</div>
@@ -1368,7 +1369,6 @@
                     <h2 style="margin:0;border:none;padding:0;">Kontoauszug (Alle Einnahmen &amp; Ausgaben)</h2>
                     <button class="btn btn-blue" style="padding:5px 10px;font-size:0.78rem;" onclick="recalculateFinancesFromLedger()">🔄 Konto &amp; Sponsoren-Prämien neu berechnen</button>
                 </div>
-
                 <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:10px;">
                     Über den Button <b>✖</b> kannst du einzelne Buchungen wieder entfernen (Beträge werden dabei im Betriebs- &amp; Baukonto und im Scout-Pool sauber zurückgerechnet).
                 </p>
@@ -1388,9 +1388,9 @@
                     <div>
                         <label class="label">Buchungsart &amp; Scout-Pool-Verrechnung</label>
                         <select id="manType" class="select">
-                            <option value="expense_scout">Ausgabe (Erhöht Scout-Abzugs-Pool &amp; Vereinskonto)</option>
-                            <option value="income_scout">Einnahme / Gutschrift (Reduziert Scout-Pool &amp; erhöht Vereinskonto)</option>
-                            <option value="income_visual">Einnahme (Nur visuell aufs Vereinskonto – kein Scout-Abzug)</option>
+                            <option value="expense_scout">Ausgabe (Erhöht Scout-Abzugs-Pool direkt)</option>
+                            <option value="income_scout">Einnahme / Gutschrift (Reduziert Scout-Pool direkt)</option>
+                            <option value="income_visual">Einnahme (Nur aufs Betriebs- &amp; Baukonto – kein Scout-Abzug)</option>
                         </select>
                     </div>
                     <div>
@@ -1413,7 +1413,7 @@
                     <button class="btn btn-blue" onclick="generateNewSponsorOffers(true)">Neue Sponsoren-Angebote einholen</button>
                 </div>
                 <p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:14px;">
-                    Du kannst für <b>jede der 5 Kategorien</b> (Hauptsponsor, Trikotsponsor, Ausrüster, Exklusiv-Partner, Stadionsponsor) einen eigenen Partner unter Vertrag nehmen und dabei die Laufzeit (<b>1, 2 oder 3 Saisons</b>) wählen. Alle Sponsoreneinnahmen laufen rein visuell auf dein Vereinskonto.
+                    Besetze <b>jede der 5 Kategorien</b> (Hauptsponsor, Trikotsponsor, Ausrüster, Exklusiv-Partner, Stadionsponsor) aus je <b>3 unterschiedlichen Paketen</b> und wähle die Vertragslaufzeit (<b>1, 2 oder 3 Saisons</b>). Alle Sponsoreneinnahmen &amp; Saison-Erfolgsprämien fließen direkt auf dein Betriebs- &amp; Baukonto.
                 </p>
                 <div id="sponsorCategoriesContainer"></div>
             </div>
@@ -1439,7 +1439,7 @@
                 </div>
             </div>
             <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:14px;">
-                <b>Stufen-System:</b> Basiskräfte (inkl. <b>Mannschaftsarzt</b> &amp; <b>Physiotherapeut</b>) stehen direkt ab der 4. Liga bereit. Spezialisten werden freigeschaltet, sobald das jeweilige Gebäude in der Infrastruktur errichtet bzw. ausgebaut wurde.
+                <b>Stufen-System:</b> Basiskräfte (inkl. <b>Mannschaftsarzt</b> &amp; <b>Physiotherapeut</b>) stehen direkt ab der 4. Liga bereit. Wähle pro Bewerber die gewünschte Vertragslaufzeit (<b>1–3 Saisons</b>; längere Bindung spart Einstellungsgebühr).
             </p>
             <div id="staffRoleContainer"></div>
         </div>
@@ -2431,7 +2431,7 @@ function getSponsorLogoSVG(name, primaryCol, accentCol) {
         '</svg>';
 }
 // ==========================================
-// 3. SPIELSTAND & UNIVERSAL-IMPORT (1. FC STENDAL + v10)
+// 3. SPIELSTAND & UNIVERSAL-IMPORT (1. FC STENDAL + v11)
 // ==========================================
 function buildDefaultInfraLevels() {
     const lvls = {};
@@ -2520,7 +2520,7 @@ function createDefaultState() {
 
 let state = createDefaultState();
 
-// Findet beliebige Arrays in einer älteren JSON-Datei (für Spieler, Saisonziele & Transfers)
+// Rekursive Tiefensuche über alle Ebenen der JSON-Datei (findet Spieler, Saisonziele & Transfers zuverlässig!)
 function findArrayInParsed(parsed, candidateArrays, matcherFn) {
     for (let arr of candidateArrays) {
         if (Array.isArray(arr) && arr.length > 0 && matcherFn(arr[0])) return arr;
@@ -2589,6 +2589,7 @@ function normalizeLoadedData(parsed) {
     const rawGoals = findArrayInParsed(parsed, [
         parsed.goals,
         pm.goals,
+        parsed.club && parsed.club.seasonGoals,
         parsed.club && parsed.club.goals,
         parsed.seasonGoals,
         pm.seasonGoals
@@ -2617,7 +2618,7 @@ function normalizeLoadedData(parsed) {
     ], item => item && typeof item === 'object' && (item.title || item.name) && (item.svgType || item.season || item.trophyType));
     res.trophies = Array.isArray(rawTrophies) ? rawTrophies : [];
 
-    // 4. Finanzen (Visuelles Vereinskonto & separater Scout-Pool)
+    // 4. Finanzen (Betriebs- & Baukonto sowie separater Scout-Pool)
     res.finances = Object.assign({}, def.finances, parsed.finances || {});
     if (parsed.club && typeof parsed.club === 'object') {
         if (typeof parsed.club.scoutDeductionPool === 'number' && !res.finances.scoutPool) {
@@ -2635,17 +2636,23 @@ function normalizeLoadedData(parsed) {
         res.finances.sponsorOffersByCat = {};
     }
 
-    if (res.finances.ledger.length > 0 && res.finances.totalIncome === 0 && res.finances.totalExpense === 0) {
-        res.finances.ledger.forEach(item => {
-            if (item.type === 'income' || item.type === 'income_visual' || item.type === 'income_scout') {
-                res.finances.totalIncome += (item.amount || 0);
-            } else if (item.type === 'expense' || item.type === 'expense_scout') {
-                res.finances.totalExpense += (item.amount || 0);
+    // Alte Sponsoren-Liste aus Vorgänger-Version in das 5-Kategorien-Format retten
+    if (Array.isArray(res.finances.activeSponsors) && res.finances.activeSponsors.length > 0) {
+        const catKeys = ['main', 'sleeve', 'kit', 'exclusive', 'stadium'];
+        res.finances.activeSponsors.forEach((oldSp, idx) => {
+            const cKey = oldSp.catKey || catKeys[idx % catKeys.length];
+            if (!res.finances.activeSponsorsByCat[cKey]) {
+                res.finances.activeSponsorsByCat[cKey] = Object.assign({}, oldSp, {
+                    catKey: cKey,
+                    seasonsTotal: oldSp.seasonsTotal || oldSp.durationSeasons || 2,
+                    seasonsLeft: oldSp.seasonsLeft || oldSp.durationSeasons || 2
+                });
             }
         });
+        res.finances.activeSponsors = [];
     }
 
-    // 5. Spieler-Kader aus allen Ebenen rekonstruieren (inkl. Henrik Friis & alle Felder!)
+    // 5. Spieler-Kader aus allen Ebenen rekonstruieren
     const rawPlayers = findArrayInParsed(parsed, [
         parsed.squad,
         parsed.players,
@@ -2654,7 +2661,7 @@ function normalizeLoadedData(parsed) {
         parsed.club && parsed.club.players,
         parsed.squad && parsed.squad.players,
         parsed.squad && parsed.squad.list
-    ], item => item && typeof item === 'object' && item.name && item.pos);
+    ], item => item && typeof item === 'object' && item.name && item.pos && !item.type);
 
     res.squad = rawPlayers.map((p, idx) => ({
         id: p.id || (Date.now() + idx),
@@ -2828,7 +2835,7 @@ function resetStaffAndCostsForNewSystem() {
     const keptLedger = [];
     (state.finances.ledger || []).forEach(entry => {
         const desc = String(entry.desc || '');
-        if ((entry.type === 'expense' || entry.type === 'expense_scout') && (desc.indexOf('Einstellung:') === 0 || desc.indexOf('Gehälter (') === 0)) {
+        if ((entry.type === 'expense' || entry.type === 'expense_scout' || entry.type === 'expense_ops') && (desc.indexOf('Einstellung') === 0 || desc.indexOf('Gehälter (') === 0)) {
             refunded += (entry.amount || 0);
         } else {
             keptLedger.push(entry);
@@ -2836,17 +2843,15 @@ function resetStaffAndCostsForNewSystem() {
     });
 
     state.finances.ledger = keptLedger;
-    state.finances.totalExpense = Math.max(0, (state.finances.totalExpense || 0) - refunded);
-    state.finances.scoutPool = Math.max(0, (state.finances.scoutPool || 0) - refunded);
-    state.finances.visualBalance = (state.finances.visualBalance || 0) + refunded;
     state.staff.hired = {};
-    refreshStaffCandidates(true);
+    refreshStaffCandidates(false);
+    recalculateFinancesFromLedger(true);
     saveState();
     updateAllUI();
-    alert('Personal zurückgesetzt! ' + formatMoney(refunded) + ' an Einstellungs-Kosten wurden im Kontoauszug & Scout-Pool zurückgerechnet.');
+    alert('Personal zurückgesetzt! ' + formatMoney(refunded) + ' an Einstellungs-Kosten wurden im Kontoauszug & Scout-Pool sauber zurückgerechnet.');
 }
 // ==========================================
-// 4. HILFSFUNKTIONEN & KORREKTE FINANZEN-LOGIK
+// 4. HILFSFUNKTIONEN & NEUE FINANZEN-LOGIK
 // ==========================================
 function formatMoney(num) {
     return Math.round(num || 0).toLocaleString('de-DE') + ' €';
@@ -2972,7 +2977,7 @@ function recordTransferExpense(desc, amount) {
     });
 }
 
-// Betriebs-Einnahmen (Sponsoren, Spieltag, Prämien): Fließen NUR ins Betriebs- & Baukonto – KEIN Scout-Pool-Abzug!
+// Betriebs-Einnahmen (Sponsoren, Spieltag, Saison-Prämien): Fließen NUR ins Betriebs- & Baukonto – KEIN Scout-Pool-Abzug!
 function recordVisualIncome(desc, amount) {
     const val = Math.max(0, Math.round(amount));
     if (val <= 0) return;
@@ -3062,6 +3067,102 @@ function applySeasonBudgetCap() {
     alert('Steuern & Vereinsrücklagen (' + Math.round(rate * 100) + '% = ' + formatMoney(taxAmount) + ') wurden berechnet und auf den EA FC Scout-Abzugs-Pool gelegt!');
 }
 
+// Rechnet Kontoauszug, Baukonto, bestehende Mitarbeiter (-67%) & fehlende Sponsoren-Prämien exakt neu!
+function recalculateFinancesFromLedger(silent) {
+    if (Array.isArray(state.finances.activeSponsors) && state.finances.activeSponsors.length > 0) {
+        if (!state.finances.activeSponsorsByCat) state.finances.activeSponsorsByCat = {};
+        const catKeys = ['main', 'sleeve', 'kit', 'exclusive', 'stadium'];
+        state.finances.activeSponsors.forEach((oldSp, idx) => {
+            const cKey = oldSp.catKey || catKeys[idx % catKeys.length];
+            if (!state.finances.activeSponsorsByCat[cKey]) {
+                state.finances.activeSponsorsByCat[cKey] = Object.assign({}, oldSp, {
+                    catKey: cKey,
+                    seasonsTotal: oldSp.seasonsTotal || oldSp.durationSeasons || 2,
+                    seasonsLeft: oldSp.seasonsLeft || oldSp.durationSeasons || 2
+                });
+            }
+        });
+        state.finances.activeSponsors = [];
+    }
+
+    // Bestehende Mitarbeiter einmalig auf das neue, fairere Gehaltsniveau (-67%) umrechnen
+    Object.values(state.staff.hired || {}).forEach(st => {
+        if (st && !st.rebalanced67 && st.seasonSalary) {
+            st.seasonSalary = Math.round(st.seasonSalary * 0.3278);
+            st.signFee = Math.round((st.signFee || 0) * 0.3278);
+            st.rebalanced67 = true;
+        }
+    });
+
+    const chrono = (state.finances.ledger || []).slice().reverse();
+    let calcIn = 0;
+    let calcOut = 0;
+    let calcBaukonto = 0;
+    let calcScoutPool = 0;
+
+    chrono.forEach(entry => {
+        const val = Math.max(0, Math.round(entry.amount || 0));
+        if (entry.type === 'income_visual' || entry.type === 'income') {
+            calcIn += val;
+            calcBaukonto += val;
+        } else if (entry.type === 'income_scout') {
+            calcIn += val;
+            calcScoutPool = Math.max(0, calcScoutPool - val);
+        } else if (entry.type === 'transfer_invest') {
+            calcBaukonto += val;
+            calcScoutPool += val;
+        } else if (entry.type === 'expense_scout') {
+            calcOut += val;
+            calcScoutPool += val;
+        } else if (entry.type === 'expense_ops' || entry.type === 'expense') {
+            calcOut += val;
+            let rem = val;
+            if (calcBaukonto > 0) {
+                if (calcBaukonto >= rem) { calcBaukonto -= rem; rem = 0; }
+                else { rem -= calcBaukonto; calcBaukonto = 0; }
+            }
+            entry.type = 'expense_ops';
+            entry.scoutPart = rem;
+            calcScoutPool += rem;
+        } else if (entry.type === 'info') {
+            calcScoutPool = Math.max(0, calcScoutPool - val);
+        }
+    });
+
+    state.finances.totalIncome = calcIn;
+    state.finances.totalExpense = calcOut;
+    state.finances.visualBalance = calcBaukonto;
+    state.finances.scoutPool = calcScoutPool;
+
+    const activeList = Object.values(state.finances.activeSponsorsByCat || {}).filter(Boolean);
+    const cs = state.manager.clubStats || { games: 0, wins: 0 };
+    const alreadyPaidBonus = (state.finances.ledger || []).some(l => String(l.desc || '').indexOf('Nachzahlung Sponsoren-Spieltagsprämien') !== -1);
+
+    let retroBonus = 0;
+    if (activeList.length > 0 && cs.games > 0 && !alreadyPaidBonus) {
+        const spMult = 1 + getInfraBonus('sponsor') + (state.staff.hired['finanzleiter'] ? 0.10 : 0);
+        activeList.forEach(sp => {
+            const perGame = (sp.matchBonus || 0) * cs.games;
+            const perWin = (sp.winBonus || 0) * (cs.wins || 0);
+            retroBonus += Math.round((perGame + perWin) * spMult);
+        });
+        if (retroBonus > 0) {
+            recordVisualIncome('Nachzahlung Sponsoren-Spieltagsprämien (' + cs.games + ' Spiele / ' + cs.wins + ' Siege)', retroBonus);
+        }
+    }
+
+    if (!silent) {
+        saveState();
+        updateAllUI();
+        alert(
+            'Kontoauszug & Personal-Tarife neu berechnet!\n' +
+            '• Gesamtausgaben: ' + formatMoney(state.finances.totalExpense) + '\n' +
+            '• Gesamteinnahmen: ' + formatMoney(state.finances.totalIncome) + '\n' +
+            (retroBonus > 0 ? '• Nachzahlung Sponsoren-Prämien: +' + formatMoney(retroBonus) : '• Sponsoren-Prämien: Aktuell')
+        );
+    }
+}
+
 // Einzelne Buchung im Kontoauszug entfernen & exakt zurückrechnen
 function deleteLedgerEntry(index) {
     const entry = state.finances.ledger[index];
@@ -3133,94 +3234,6 @@ function addManualTransaction() {
     saveState();
     updateAllUI();
     alert('Buchung erfolgreich eingetragen!');
-}
-
-// Rechnet Gesamteinnahmen, Gesamtausgaben, Baukonto & fehlende Sponsoren-Prämien exakt aus dem Kontoauszug neu!
-function recalculateFinancesFromLedger() {
-    // 1. Alte Sponsoren-Liste ins 5-Kategorien-Format retten, falls noch vorhanden
-    if (Array.isArray(state.finances.activeSponsors) && state.finances.activeSponsors.length > 0) {
-        if (!state.finances.activeSponsorsByCat) state.finances.activeSponsorsByCat = {};
-        const catKeys = ['main', 'sleeve', 'kit', 'exclusive', 'stadium'];
-        state.finances.activeSponsors.forEach((oldSp, idx) => {
-            const cKey = oldSp.catKey || catKeys[idx % catKeys.length];
-            if (!state.finances.activeSponsorsByCat[cKey]) {
-                state.finances.activeSponsorsByCat[cKey] = Object.assign({}, oldSp, {
-                    catKey: cKey,
-                    seasonsTotal: oldSp.seasonsTotal || oldSp.durationSeasons || 2,
-                    seasonsLeft: oldSp.seasonsLeft || oldSp.durationSeasons || 2
-                });
-            }
-        });
-        state.finances.activeSponsors = [];
-    }
-
-    // 2. Alle Buchungen chronologisch (von alt nach neu) exakt durchrechnen
-    const chrono = (state.finances.ledger || []).slice().reverse();
-    let calcIn = 0;
-    let calcOut = 0;
-    let calcBaukonto = 0;
-    let calcScoutPool = 0;
-
-    chrono.forEach(entry => {
-        const val = Math.max(0, Math.round(entry.amount || 0));
-        if (entry.type === 'income_visual' || entry.type === 'income') {
-            calcIn += val;
-            calcBaukonto += val;
-        } else if (entry.type === 'income_scout') {
-            calcIn += val;
-            calcScoutPool = Math.max(0, calcScoutPool - val);
-        } else if (entry.type === 'transfer_invest') {
-            calcBaukonto += val;
-            calcScoutPool += val;
-        } else if (entry.type === 'expense_scout') {
-            calcOut += val;
-            calcScoutPool += val;
-        } else if (entry.type === 'expense_ops' || entry.type === 'expense') {
-            calcOut += val;
-            let rem = val;
-            if (calcBaukonto > 0) {
-                if (calcBaukonto >= rem) { calcBaukonto -= rem; rem = 0; }
-                else { rem -= calcBaukonto; calcBaukonto = 0; }
-            }
-            entry.type = 'expense_ops';
-            entry.scoutPart = rem;
-            calcScoutPool += rem;
-        } else if (entry.type === 'info') {
-            calcScoutPool = Math.max(0, calcScoutPool - val);
-        }
-    });
-
-    state.finances.totalIncome = calcIn;
-    state.finances.totalExpense = calcOut;
-    state.finances.visualBalance = calcBaukonto;
-    state.finances.scoutPool = calcScoutPool;
-
-    // 3. Prüfen, ob für bereits gespielte Saisonspiele Sponsoren-Prämien gefehlt haben
-    const activeList = Object.values(state.finances.activeSponsorsByCat || {}).filter(Boolean);
-    const cs = state.manager.clubStats || { games: 0, wins: 0 };
-    const alreadyPaidBonus = (state.finances.ledger || []).some(l => String(l.desc || '').indexOf('Nachzahlung Sponsoren-Spieltagsprämien') !== -1);
-
-    let retroBonus = 0;
-    if (activeList.length > 0 && cs.games > 0 && !alreadyPaidBonus) {
-        const spMult = 1 + getInfraBonus('sponsor') + (state.staff.hired['finanzleiter'] ? 0.10 : 0);
-        activeList.forEach(sp => {
-            const perGame = (sp.matchBonus || 0) * cs.games;
-            const perWin = (sp.winBonus || 0) * (cs.wins || 0);
-            retroBonus += Math.round((perGame + perWin) * spMult);
-        });
-        if (retroBonus > 0) {
-            recordVisualIncome('Nachzahlung Sponsoren-Spieltagsprämien (' + cs.games + ' Spiele / ' + cs.wins + ' Siege)', retroBonus);
-        }
-    }
-
-    saveState();
-    updateAllUI();
-    alert(
-        'Kontoauszug exakt neu berechnet!\n' +
-        '• Gesamtausgaben: ' + formatMoney(state.finances.totalExpense) + '\n' +
-        '• Gesamteinnahmen: ' + formatMoney(state.finances.totalIncome) + '\n' +
-        (retroBonus > 0 ? '• Nachzahlung Sponsoren-Prämien: +' + formatMoney(retroBonus) : '• Sponsoren-Prämien: Aktuell')
-    );
 }
 
 function getStadiumSummary() {
@@ -4075,7 +4088,7 @@ function recordPrepMatchResult(matchIdx, res) {
         if (wonTrophy) {
             state.manager.reputation = Math.min(100, (state.manager.reputation || 10) + 2);
         }
-        alert('Vorbereitungsturnier abgeschlossen! Du erhältst ' + formatMoney(payout) + ' Preisgeld (visuell aufs Vereinskonto).');
+        alert('Vorbereitungsturnier abgeschlossen! Du erhältst ' + formatMoney(payout) + ' Preisgeld aufs Betriebs- & Baukonto.');
     }
     saveState();
     updateAllUI();
@@ -4335,12 +4348,19 @@ function applyMatchLoadAndApps(isPrepMatch) {
     state.tactics.matchSubs = [];
 }
 
-// 5 Sponsoren-Kategorien: Angebot 1 (Sofort-Cash-Sponsor) vs. Angebot 2 (Erfolgs-Sponsor) + dynamische Laufzeit
+// 5 Sponsoren-Kategorien: 3 Pakete (Sofort-Cash, Allround, Erfolgs- & Titel-Paket) + Liga-Erfolgsboni
 function getSponsorDurationMultipliers(seasons) {
     const s = parseInt(seasons, 10) || 1;
     if (s === 3) return { signMult: 1.45, bonusMult: 1.12 };
     if (s === 2) return { signMult: 1.20, bonusMult: 1.05 };
     return { signMult: 1.00, bonusMult: 1.00 };
+}
+
+function getLeagueSeasonBonusPool(league) {
+    if (league === '4. Liga') return { stay: 90000, prom: 230000, champ: 340000 };
+    if (league === '3. Liga') return { stay: 210000, prom: 550000, champ: 820000 };
+    if (league === '2. Liga') return { stay: 650000, prom: 1800000, champ: 2600000 };
+    return { stay: 2150000, prom: 0, champ: 7500000 };
 }
 
 function updateSponsorOfferPreview(offerId) {
@@ -4361,7 +4381,7 @@ function updateSponsorOfferPreview(offerId) {
 
     box.innerHTML =
         'Handgeld: <b style="color:#34d399;">' + formatMoney(signCalc) + '</b> · ' +
-        'Pro Spiel: <b>' + formatMoney(matchCalc) + '</b> · ' +
+        'Spiel: <b>' + formatMoney(matchCalc) + '</b> · ' +
         'Sieg: <b>' + formatMoney(winCalc) + '</b>';
 }
 
@@ -4398,43 +4418,40 @@ function generateNewSponsorOffers(manualClick) {
 
     const leagueMultMap = { '4. Liga': 0.45, '3. Liga': 1.0, '2. Liga': 2.8, '1. Liga': 8.5 };
     const lm = leagueMultMap[state.league] || 1.0;
+    const totalCatWeight = SPONSOR_CATEGORIES.reduce((acc, c) => acc + c.mult, 0);
+    const basePool = getLeagueSeasonBonusPool(state.league);
 
     if (!state.finances.sponsorOffersByCat) state.finances.sponsorOffersByCat = {};
 
+    const packages = [
+        { style: 'Sofort-Cash-Paket', signF: 1.45, matchF: 0.65, winF: 0.65, bonusF: 0.85 },
+        { style: 'Allround-Paket', signF: 1.00, matchF: 1.00, winF: 1.00, bonusF: 1.00 },
+        { style: 'Erfolgs- & Titel-Paket', signF: 0.55, matchF: 1.45, winF: 1.75, bonusF: 1.18 }
+    ];
+
     SPONSOR_CATEGORIES.forEach(cat => {
         const pool = (brandsByCat[cat.key] || brandsByCat.main).slice().sort(() => 0.5 - Math.random());
+        const share = cat.mult / totalCatWeight;
 
-        // Angebot 0: Sofort-Cash-Sponsor (Hohes Handgeld, niedrigere Spiel-/Siegprämien)
-        const b0 = pool[0];
-        const offerCash = {
-            id: 'sp_' + cat.key + '_' + Date.now() + '_0',
-            catKey: cat.key,
-            catLabel: cat.label,
-            dealStyle: 'Sofort-Cash-Paket',
-            name: b0.name,
-            c1: b0.c1,
-            c2: b0.c2,
-            baseSignBonus: Math.round(135000 * lm * cat.mult),
-            matchBonus: Math.round(4200 * lm * cat.mult),
-            winBonus: Math.round(7500 * lm * cat.mult)
-        };
-
-        // Angebot 1: Erfolgs- & Prämien-Sponsor (Niedriges Handgeld, sehr hohe Spiel-/Siegprämien)
-        const b1 = pool[1] || pool[0];
-        const offerPerf = {
-            id: 'sp_' + cat.key + '_' + Date.now() + '_1',
-            catKey: cat.key,
-            catLabel: cat.label,
-            dealStyle: 'Erfolgs- & Prämien-Paket',
-            name: b1.name,
-            c1: b1.c1,
-            c2: b1.c2,
-            baseSignBonus: Math.round(52000 * lm * cat.mult),
-            matchBonus: Math.round(9800 * lm * cat.mult),
-            winBonus: Math.round(19500 * lm * cat.mult)
-        };
-
-        state.finances.sponsorOffersByCat[cat.key] = [offerCash, offerPerf];
+        state.finances.sponsorOffersByCat[cat.key] = packages.map((pkg, idx) => {
+            const brand = pool[idx % pool.length];
+            const jitter = 0.94 + (Math.random() * 0.12);
+            return {
+                id: 'sp_' + cat.key + '_' + Date.now() + '_' + idx + '_' + Math.floor(Math.random() * 999),
+                catKey: cat.key,
+                catLabel: cat.label,
+                dealStyle: pkg.style,
+                name: brand.name,
+                c1: brand.c1,
+                c2: brand.c2,
+                baseSignBonus: Math.round(95000 * lm * cat.mult * pkg.signF * jitter),
+                matchBonus: Math.round(6800 * lm * cat.mult * pkg.matchF * jitter),
+                winBonus: Math.round(12500 * lm * cat.mult * pkg.winF * jitter),
+                stayBonus: Math.round(basePool.stay * share * pkg.bonusF * jitter),
+                promBonus: Math.round(basePool.prom * share * pkg.bonusF * jitter),
+                champBonus: Math.round(basePool.champ * share * pkg.bonusF * jitter)
+            };
+        });
     });
 
     if (manualClick) {
@@ -4487,13 +4504,12 @@ function cancelSponsorContract(catKey) {
     updateAllUI();
 }
 
-// Gemischte Bewerber-Stufen (Nachwuchs/Günstig, Liga-Schnitt, Top-Spezialist)
+// Gemischte Bewerber-Stufen (-67% realistischer ausbalanciert für +300k Saison-Plus)
 function refreshStaffCandidates(doSave) {
     const maxStars = LEAGUE_CONFIG[state.league].staffStarsMax || 2.5;
-    const rankMult = LEAGUE_CONFIG[state.league].rank * 0.65;
-    const salMult = LEAGUE_CONFIG[state.league].rank * 0.70;
+    const rankMult = LEAGUE_CONFIG[state.league].rank * 0.2131;
+    const salMult = LEAGUE_CONFIG[state.league].rank * 0.2295;
 
-    // 3 deutlich abgestufte Qualitäts-Tiers
     const tierStars = [
         Math.max(1.0, Math.round((maxStars - 1.0) * 2) / 2),
         Math.max(1.5, Math.round((maxStars - 0.5) * 2) / 2),
@@ -4519,7 +4535,8 @@ function refreshStaffCandidates(doSave) {
                 stars: stars,
                 signFee: baseSignFee,
                 seasonSalary: seasonSalary,
-                seed: fullName + '_' + role.key + '_' + i
+                seed: fullName + '_' + role.key + '_' + i,
+                rebalanced67: true
             };
         });
         state.staff.candidates[role.key] = list;
@@ -4575,7 +4592,8 @@ function hireStaffCandidate(roleKey, candId) {
     state.staff.hired[roleKey] = Object.assign({}, cand, {
         seasonsTotal: seasons,
         seasonsLeft: seasons,
-        paidSignFee: finalSignFee
+        paidSignFee: finalSignFee,
+        rebalanced67: true
     });
 
     recordExpense('Einstellung (' + seasons + ' J.): ' + cand.name + ' (' + role.title + ')', finalSignFee);
@@ -4624,7 +4642,7 @@ function upgradeStadiumBlock(blockId) {
     }
 
     const nextLvl = blk.level + 1;
-    const costMap = { 2: 120000, 3: 280000, 4: 550000, 5: 1100000 };
+    const costMap = { 2: 120000, 3: 280000, 4: 1450000, 5: 3800000 };
     const weeksMap = { 2: 2, 3: 3, 4: 4, 5: 5 };
 
     const cost = costMap[nextLvl] || 250000;
@@ -4671,7 +4689,8 @@ function upgradeInfraFacility(itemKey) {
     }
 
     const nextLvl = curLvl + 1;
-    const cost = Math.round(foundItem.baseCost * Math.pow(1.45, curLvl));
+    const tierExtra = curLvl === 3 ? 2.2 : (curLvl >= 4 ? 3.5 : 1.0);
+    const cost = Math.round(foundItem.baseCost * Math.pow(1.45, curLvl) * tierExtra);
     const finishMd = state.matchday + foundItem.buildWeeks;
 
     state.infra.constructions.push({
@@ -4757,7 +4776,7 @@ function processMatchdayResult(res) {
 
     matchIncome += Math.round(getInfraBonus('match'));
 
-    // Alle aktiven Sponsoren über alle 5 Kategorien vergüten (rein visuell aufs Vereinskonto!)
+    // Alle aktiven Sponsoren über alle 5 Kategorien vergüten (auf Betriebs- & Baukonto)
     const spMult = 1 + getInfraBonus('sponsor') + (state.staff.hired['finanzleiter'] ? 0.10 : 0);
     Object.values(state.finances.activeSponsorsByCat || {}).forEach(sp => {
         if (!sp) return;
@@ -4811,16 +4830,20 @@ function processMatchdayResult(res) {
 function openSeasonEndModal() {
     const cs = state.manager.clubStats;
     const pts = cs.wins * 3 + cs.draws;
+    const isTopLeague = (state.league === '1. Liga');
     const html =
         '<p>Alle <b>' + state.maxMatchdays + ' Spieltage</b> der Saison <b>' + getSeasonString(state.seasonStartYear) + '</b> wurden absolviert!</p>' +
         '<div style="background:#0b0e14;padding:12px;border-radius:8px;border:1px solid var(--border);margin-bottom:12px;">' +
             '<div>Saisonbilanz: <b>' + cs.wins + ' S / ' + cs.draws + ' U / ' + cs.losses + ' N</b> (' + pts + ' Punkte)</div>' +
-            '<div style="margin-top:6px;">Wie schließt du die Saison ab?</div>' +
+            '<div style="margin-top:6px;">Wie schließt du die Saison ab? (Löst Sponsoren-Erfolgsprämien aus)</div>' +
         '</div>' +
         '<div style="display:grid;gap:8px;">' +
-            '<button class="btn" onclick="startNextSeason(\'up\')">Aufstieg in höhere Liga feiern &amp; neue Saison starten</button>' +
-            '<button class="btn btn-blue" onclick="startNextSeason(\'stay\')">Klassenerhalt (in ' + state.league + ' bleiben) &amp; neue Saison</button>' +
-            '<button class="btn btn-warn" onclick="startNextSeason(\'down\')">Abstieg &amp; neue Saison starten</button>' +
+            (isTopLeague
+                ? '<button class="btn" style="background:#eab308;color:#422006;" onclick="startNextSeason(\'champ\')">🏆 Deutscher Meister (Platz 1) &amp; Meisterschafts-Bonus</button>'
+                : '<button class="btn" style="background:#eab308;color:#422006;" onclick="startNextSeason(\'champ\')">🏆 Aufstieg als Meister (Platz 1) &amp; Meisterschafts-Bonus</button>' +
+                  '<button class="btn" onclick="startNextSeason(\'up\')">⬆️ Aufstieg (Platz 2/3) &amp; Aufstiegs-Bonus</button>') +
+            '<button class="btn btn-blue" onclick="startNextSeason(\'stay\')">✅ Klassenerhalt (in ' + state.league + ' bleiben) &amp; Klassenerhalts-Bonus</button>' +
+            '<button class="btn btn-warn" onclick="startNextSeason(\'down\')">⬇️ Abstieg (0 € Erfolgsbonus) &amp; neue Saison</button>' +
             '<button class="btn btn-gray" onclick="closeModal(\'eventModal\')">Noch im Saisonabschluss bleiben</button>' +
         '</div>';
     openEventModal('Saisonabschluss ' + getSeasonString(state.seasonStartYear), html);
@@ -4829,6 +4852,24 @@ function openSeasonEndModal() {
 function startNextSeason(outcome) {
     closeModal('eventModal');
 
+    // 1. Sponsoren-Saison-Erfolgsprämien auszahlen (Klassenerhalt / Aufstieg / Meisterschaft)
+    let seasonSponsorBonus = 0;
+    const spMult = 1 + getInfraBonus('sponsor') + (state.staff.hired['finanzleiter'] ? 0.10 : 0);
+    Object.values(state.finances.activeSponsorsByCat || {}).forEach(sp => {
+        if (!sp) return;
+        let rawB = 0;
+        if (outcome === 'champ') rawB = sp.champBonus || sp.promBonus || 0;
+        else if (outcome === 'up') rawB = sp.promBonus || 0;
+        else if (outcome === 'stay') rawB = sp.stayBonus || 0;
+        seasonSponsorBonus += Math.round(rawB * spMult);
+    });
+
+    if (seasonSponsorBonus > 0) {
+        const outcomeLabel = outcome === 'champ' ? 'Meisterschaft' : (outcome === 'up' ? 'Aufstieg' : 'Klassenerhalt');
+        recordVisualIncome('Sponsoren-Erfolgsprämie (' + outcomeLabel + ' ' + getSeasonString(state.seasonStartYear) + ')', seasonSponsorBonus);
+    }
+
+    // 2. Personal-Jahresgehälter abrechnen & Vertragslaufzeit herunterzählen
     let totalSalaries = 0;
     const expiredStaff = [];
     Object.keys(state.staff.hired || {}).forEach(roleKey => {
@@ -4847,7 +4888,7 @@ function startNextSeason(outcome) {
         recordExpense('Gehälter (Personal-Jahresgehälter ' + getSeasonString(state.seasonStartYear) + ')', totalSalaries);
     }
 
-    // Sponsoren-Vertragslaufzeit um 1 Saison reduzieren & abgelaufene Verträge beenden
+    // 3. Sponsoren-Vertragslaufzeit um 1 Saison reduzieren & abgelaufene Verträge beenden
     const expiredSponsors = [];
     Object.keys(state.finances.activeSponsorsByCat || {}).forEach(catKey => {
         const sp = state.finances.activeSponsorsByCat[catKey];
@@ -4873,9 +4914,11 @@ function startNextSeason(outcome) {
 
     const order = ['4. Liga', '3. Liga', '2. Liga', '1. Liga'];
     let idx = order.indexOf(state.league);
-    if (outcome === 'up' && idx < order.length - 1) {
+    if ((outcome === 'up' || outcome === 'champ') && idx < order.length - 1) {
         state.league = order[idx + 1];
-        state.manager.reputation = Math.min(100, (state.manager.reputation || 10) + 6);
+        state.manager.reputation = Math.min(100, (state.manager.reputation || 10) + (outcome === 'champ' ? 8 : 6));
+    } else if (outcome === 'champ' && idx === order.length - 1) {
+        state.manager.reputation = Math.min(100, (state.manager.reputation || 10) + 10);
     } else if (outcome === 'down' && idx > 0) {
         state.league = order[idx - 1];
         state.manager.reputation = Math.max(1, (state.manager.reputation || 10) - 4);
@@ -4893,9 +4936,15 @@ function startNextSeason(outcome) {
 
     generateRandomToolGoals();
     generateNewSponsorOffers(false);
+    refreshStaffCandidates(false);
     saveState();
     updateAllUI();
-    alert('Willkommen in der Saison ' + getSeasonString(state.seasonStartYear) + ' (' + state.league + ')!' + (expiredSponsors.length > 0 ? '\nAusgelaufene Sponsorenverträge: ' + expiredSponsors.join(', ') : ''));
+
+    let msg = 'Willkommen in der Saison ' + getSeasonString(state.seasonStartYear) + ' (' + state.league + ')!';
+    if (seasonSponsorBonus > 0) msg += '\n• Sponsoren-Erfolgsprämie: +' + formatMoney(seasonSponsorBonus);
+    if (expiredSponsors.length > 0) msg += '\n• Ausgelaufene Sponsoren: ' + expiredSponsors.join(', ');
+    if (expiredStaff.length > 0) msg += '\n• Ausgelaufene Mitarbeiterverträge: ' + expiredStaff.join(', ');
+    alert(msg);
 }
 // ==========================================
 // 10. OBERFLÄCHE (UI) KOMPLETT AKTUALISIEREN
@@ -5010,7 +5059,7 @@ function updateAllUI() {
         ).join('');
     }
 
-    // Kader-Tabelle (inkl. direktem Vertragsrollen-Dropdown!)
+    // Kader-Tabelle
     document.getElementById('squadCount').textContent = state.squad.length;
     const sortedSquad = state.squad.slice().sort((a, b) => {
         const pa = POS_SORT_ORDER[a.pos] || 99;
@@ -5081,7 +5130,7 @@ function updateAllUI() {
         }).join('');
     }
 
-    // 5-Stufige Mannschaftsrat-Pyramide (Kapitän -> Co-Kapitän -> 3 Führungsspieler -> Restliche Spieler -> Jugendspieler)
+    // 5-Stufige Mannschaftsrat-Pyramide
     const cap = state.squad.find(p => p.hierarchy === 'captain');
     const vice = state.squad.find(p => p.hierarchy === 'vice');
     const leaders = state.squad.filter(p => p.hierarchy === 'leader');
@@ -5291,7 +5340,7 @@ function updateAllUI() {
         }).join('');
     }
 
-    // 5 Sponsoren-Kategorien mit dynamischer Laufzeit-Vorschau (1, 2 oder 3 Saisons)
+    // 5 Sponsoren-Kategorien mit 3 Angeboten, Saison-Erfolgsboni & dynamischer Laufzeit (1-3 Saisons)
     document.getElementById('sponsorLeagueTag').textContent = state.league;
     const spCatContainer = document.getElementById('sponsorCategoriesContainer');
     spCatContainer.innerHTML = SPONSOR_CATEGORIES.map(cat => {
@@ -5306,7 +5355,8 @@ function updateAllUI() {
                         '<div>' +
                             '<div style="font-size:0.75rem;color:var(--accent);font-weight:800;text-transform:uppercase;">' + cat.label + '</div>' +
                             '<b style="font-size:1rem;color:#fff;">' + activeSp.name + '</b>' +
-                            '<div style="font-size:0.8rem;color:#cbd5e1;margin-top:3px;">Restlaufzeit: <b style="color:#fde047;">' + activeSp.seasonsLeft + ' / ' + activeSp.seasonsTotal + ' Saison(s)</b> · Pro Spiel: <b>' + formatMoney(activeSp.matchBonus) + '</b> · Sieg: <b>' + formatMoney(activeSp.winBonus) + '</b></div>' +
+                            '<div style="font-size:0.8rem;color:#cbd5e1;margin-top:3px;">Restlaufzeit: <b style="color:#fde047;">' + activeSp.seasonsLeft + ' / ' + activeSp.seasonsTotal + ' Saison(s)</b> · Spiel: <b>' + formatMoney(activeSp.matchBonus) + '</b> · Sieg: <b>' + formatMoney(activeSp.winBonus) + '</b></div>' +
+                            '<div style="font-size:0.74rem;color:var(--text-muted);margin-top:2px;">Saison-Boni: Klassenerhalt <b>' + formatMoney(activeSp.stayBonus || 0) + '</b>' + ((activeSp.promBonus || 0) > 0 ? ' · Aufstieg <b>' + formatMoney(activeSp.promBonus) + '</b>' : '') + ' · Meister <b style="color:#fde047;">' + formatMoney(activeSp.champBonus || 0) + '</b></div>' +
                         '</div>' +
                     '</div>' +
                     '<button class="btn btn-red" style="padding:5px 10px;font-size:0.76rem;" onclick="cancelSponsorContract(\'' + cat.key + '\')">Vertrag auflösen</button>' +
@@ -5315,32 +5365,37 @@ function updateAllUI() {
         }
 
         return '<div style="background:#0b0e14;border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:12px;">' +
-            '<div style="font-size:0.85rem;color:var(--accent);font-weight:800;margin-bottom:8px;">' + cat.label + ' <span style="color:var(--text-muted);font-weight:400;">(Aktuell unbesetzt)</span></div>' +
-            '<div class="grid-2">' +
+            '<div style="font-size:0.85rem;color:var(--accent);font-weight:800;margin-bottom:8px;">' + cat.label + ' <span style="color:var(--text-muted);font-weight:400;">(Aktuell unbesetzt · 3 Angebote)</span></div>' +
+            '<div class="grid-3">' +
             offers.map((o, idx) => {
                 const m2 = getSponsorDurationMultipliers(2);
                 const sign2 = Math.round(o.baseSignBonus * m2.signMult);
                 const match2 = Math.round(o.matchBonus * m2.bonusMult);
                 const win2 = Math.round(o.winBonus * m2.bonusMult);
-                const tagCol = idx === 0 ? '#f59e0b' : '#38bdf8';
-                const tagTxt = o.dealStyle || (idx === 0 ? 'Sofort-Cash-Paket' : 'Erfolgs- & Prämien-Paket');
+                const tagCol = idx === 0 ? '#f59e0b' : (idx === 1 ? '#10b981' : '#38bdf8');
+                const tagTxt = o.dealStyle || (idx === 0 ? 'Sofort-Cash-Paket' : (idx === 1 ? 'Allround-Paket' : 'Erfolgs- & Titel-Paket'));
 
                 return '<div style="background:#151a24;border:1px solid #334155;border-radius:8px;padding:10px;">' +
                     '<div class="sponsor-logo-box">' + getSponsorLogoSVG(o.name, o.c1, o.c2) + '</div>' +
                     '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
                         '<b>' + o.name + '</b>' +
-                        '<span style="font-size:0.68rem;padding:2px 6px;border-radius:4px;background:#0b0e14;color:' + tagCol + ';font-weight:700;">' + tagTxt + '</span>' +
+                        '<span style="font-size:0.67rem;padding:2px 6px;border-radius:4px;background:#0b0e14;color:' + tagCol + ';font-weight:700;">' + tagTxt + '</span>' +
                     '</div>' +
-                    '<div id="preview_' + o.id + '" style="font-size:0.78rem;color:var(--text-muted);margin:5px 0 8px 0;">' +
-                        'Handgeld: <b style="color:#34d399;">' + formatMoney(sign2) + '</b> · Pro Spiel: <b>' + formatMoney(match2) + '</b> · Sieg: <b>' + formatMoney(win2) + '</b>' +
+                    '<div id="preview_' + o.id + '" style="font-size:0.77rem;color:var(--text-muted);margin:5px 0 4px 0;">' +
+                        'Handgeld: <b style="color:#34d399;">' + formatMoney(sign2) + '</b> · Spiel: <b>' + formatMoney(match2) + '</b> · Sieg: <b>' + formatMoney(win2) + '</b>' +
+                    '</div>' +
+                    '<div style="font-size:0.71rem;color:#cbd5e1;background:#0b0e14;padding:4px 6px;border-radius:5px;margin-bottom:8px;">' +
+                        'Saison-Boni: Klassenerhalt <b>' + formatMoney(o.stayBonus || 0) + '</b>' +
+                        ((o.promBonus || 0) > 0 ? ' · Aufstieg <b>' + formatMoney(o.promBonus) + '</b>' : '') +
+                        ' · Meister <b style="color:#fde047;">' + formatMoney(o.champBonus || 0) + '</b>' +
                     '</div>' +
                     '<div style="display:flex;gap:6px;align-items:center;">' +
-                        '<select id="dur_' + o.id + '" class="select" style="margin:0;padding:5px;font-size:0.78rem;width:auto;" onchange="updateSponsorOfferPreview(\'' + o.id + '\')">' +
+                        '<select id="dur_' + o.id + '" class="select" style="margin:0;padding:5px;font-size:0.76rem;width:auto;" onchange="updateSponsorOfferPreview(\'' + o.id + '\')">' +
                             '<option value="1">1 Saison (100%)</option>' +
-                            '<option value="2" selected>2 Saisons (+20% Handgeld)</option>' +
-                            '<option value="3">3 Saisons (+45% Handgeld)</option>' +
+                            '<option value="2" selected>2 Saisons (+20%)</option>' +
+                            '<option value="3">3 Saisons (+45%)</option>' +
                         '</select>' +
-                        '<button class="btn" style="padding:6px 10px;font-size:0.78rem;flex:1;" onclick="acceptSponsorOffer(\'' + cat.key + '\',\'' + o.id + '\')">Abschließen</button>' +
+                        '<button class="btn" style="padding:6px 9px;font-size:0.76rem;flex:1;" onclick="acceptSponsorOffer(\'' + cat.key + '\',\'' + o.id + '\')">Wählen</button>' +
                     '</div>' +
                 '</div>';
             }).join('') +
@@ -5348,7 +5403,7 @@ function updateAllUI() {
         '</div>';
     }).join('');
 
-    // Personal (gefiltert nach dem ausgewählten Abteilungs-Unter-Tab, inkl. gemischter Sterne & Laufzeit)
+    // Personal
     const hiredCount = Object.keys(state.staff.hired).length;
     const activeStaffDept = state.staff.activeDept || 'Führung & Verwaltung';
     const headingEl = document.getElementById('staffDeptHeading');
@@ -5423,7 +5478,7 @@ function updateAllUI() {
 
     const selBlk = state.stadium.blocks.find(b => b.id === selectedStadiumBlockId) || state.stadium.blocks[0];
     const blkCapMap = { 1: '300 (Stehplatz)', 2: '1.000 (Stehplatz-Kurve)', 3: '1.800 (Sitzplatz)', 4: '2.400 (Komfort-Sitzplatz)', 5: '3.000 (VIP-Logen)' };
-    const blkCostMap = { 2: 120000, 3: 280000, 4: 550000, 5: 1100000 };
+    const blkCostMap = { 2: 120000, 3: 280000, 4: 1450000, 5: 3800000 };
     document.getElementById('selectedBlockPanel').innerHTML =
         '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">' +
             '<div>' +
@@ -5501,7 +5556,8 @@ function updateAllUI() {
         const reqRank = LEAGUE_CONFIG[item.minLeague || '4. Liga'].rank;
         const unlockedByLeague = myRank >= reqRank;
         const underConstruction = actInfra.find(c => c.key === item.key);
-        const nextCost = Math.round(item.baseCost * Math.pow(1.45, curLvl));
+        const tierExtra = curLvl === 3 ? 2.2 : (curLvl >= 4 ? 3.5 : 1.0);
+        const nextCost = Math.round(item.baseCost * Math.pow(1.45, curLvl) * tierExtra);
 
         let actionHtml = '';
         if (!unlockedByLeague) {
