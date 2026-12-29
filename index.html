@@ -1364,7 +1364,11 @@
             </div>
 
             <div class="card">
-                <h2>Kontoauszug (Alle Einnahmen &amp; Ausgaben)</h2>
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                    <h2 style="margin:0;border:none;padding:0;">Kontoauszug (Alle Einnahmen &amp; Ausgaben)</h2>
+                    <button class="btn btn-blue" style="padding:5px 10px;font-size:0.78rem;" onclick="recalculateFinancesFromLedger()">🔄 Konto &amp; Sponsoren-Prämien neu berechnen</button>
+                </div>
+
                 <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:10px;">
                     Über den Button <b>✖</b> kannst du einzelne Buchungen wieder entfernen (Beträge werden dabei im Betriebs- &amp; Baukonto und im Scout-Pool sauber zurückgerechnet).
                 </p>
@@ -3129,6 +3133,94 @@ function addManualTransaction() {
     saveState();
     updateAllUI();
     alert('Buchung erfolgreich eingetragen!');
+}
+
+// Rechnet Gesamteinnahmen, Gesamtausgaben, Baukonto & fehlende Sponsoren-Prämien exakt aus dem Kontoauszug neu!
+function recalculateFinancesFromLedger() {
+    // 1. Alte Sponsoren-Liste ins 5-Kategorien-Format retten, falls noch vorhanden
+    if (Array.isArray(state.finances.activeSponsors) && state.finances.activeSponsors.length > 0) {
+        if (!state.finances.activeSponsorsByCat) state.finances.activeSponsorsByCat = {};
+        const catKeys = ['main', 'sleeve', 'kit', 'exclusive', 'stadium'];
+        state.finances.activeSponsors.forEach((oldSp, idx) => {
+            const cKey = oldSp.catKey || catKeys[idx % catKeys.length];
+            if (!state.finances.activeSponsorsByCat[cKey]) {
+                state.finances.activeSponsorsByCat[cKey] = Object.assign({}, oldSp, {
+                    catKey: cKey,
+                    seasonsTotal: oldSp.seasonsTotal || oldSp.durationSeasons || 2,
+                    seasonsLeft: oldSp.seasonsLeft || oldSp.durationSeasons || 2
+                });
+            }
+        });
+        state.finances.activeSponsors = [];
+    }
+
+    // 2. Alle Buchungen chronologisch (von alt nach neu) exakt durchrechnen
+    const chrono = (state.finances.ledger || []).slice().reverse();
+    let calcIn = 0;
+    let calcOut = 0;
+    let calcBaukonto = 0;
+    let calcScoutPool = 0;
+
+    chrono.forEach(entry => {
+        const val = Math.max(0, Math.round(entry.amount || 0));
+        if (entry.type === 'income_visual' || entry.type === 'income') {
+            calcIn += val;
+            calcBaukonto += val;
+        } else if (entry.type === 'income_scout') {
+            calcIn += val;
+            calcScoutPool = Math.max(0, calcScoutPool - val);
+        } else if (entry.type === 'transfer_invest') {
+            calcBaukonto += val;
+            calcScoutPool += val;
+        } else if (entry.type === 'expense_scout') {
+            calcOut += val;
+            calcScoutPool += val;
+        } else if (entry.type === 'expense_ops' || entry.type === 'expense') {
+            calcOut += val;
+            let rem = val;
+            if (calcBaukonto > 0) {
+                if (calcBaukonto >= rem) { calcBaukonto -= rem; rem = 0; }
+                else { rem -= calcBaukonto; calcBaukonto = 0; }
+            }
+            entry.type = 'expense_ops';
+            entry.scoutPart = rem;
+            calcScoutPool += rem;
+        } else if (entry.type === 'info') {
+            calcScoutPool = Math.max(0, calcScoutPool - val);
+        }
+    });
+
+    state.finances.totalIncome = calcIn;
+    state.finances.totalExpense = calcOut;
+    state.finances.visualBalance = calcBaukonto;
+    state.finances.scoutPool = calcScoutPool;
+
+    // 3. Prüfen, ob für bereits gespielte Saisonspiele Sponsoren-Prämien gefehlt haben
+    const activeList = Object.values(state.finances.activeSponsorsByCat || {}).filter(Boolean);
+    const cs = state.manager.clubStats || { games: 0, wins: 0 };
+    const alreadyPaidBonus = (state.finances.ledger || []).some(l => String(l.desc || '').indexOf('Nachzahlung Sponsoren-Spieltagsprämien') !== -1);
+
+    let retroBonus = 0;
+    if (activeList.length > 0 && cs.games > 0 && !alreadyPaidBonus) {
+        const spMult = 1 + getInfraBonus('sponsor') + (state.staff.hired['finanzleiter'] ? 0.10 : 0);
+        activeList.forEach(sp => {
+            const perGame = (sp.matchBonus || 0) * cs.games;
+            const perWin = (sp.winBonus || 0) * (cs.wins || 0);
+            retroBonus += Math.round((perGame + perWin) * spMult);
+        });
+        if (retroBonus > 0) {
+            recordVisualIncome('Nachzahlung Sponsoren-Spieltagsprämien (' + cs.games + ' Spiele / ' + cs.wins + ' Siege)', retroBonus);
+        }
+    }
+
+    saveState();
+    updateAllUI();
+    alert(
+        'Kontoauszug exakt neu berechnet!\n' +
+        '• Gesamtausgaben: ' + formatMoney(state.finances.totalExpense) + '\n' +
+        '• Gesamteinnahmen: ' + formatMoney(state.finances.totalIncome) + '\n' +
+        (retroBonus > 0 ? '• Nachzahlung Sponsoren-Prämien: +' + formatMoney(retroBonus) : '• Sponsoren-Prämien: Aktuell')
+    );
 }
 
 function getStadiumSummary() {
