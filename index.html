@@ -1330,9 +1330,20 @@
                 </div>
                 <div class="card">
                     <div class="label">Betriebs- &amp; Baukonto (Zweckgebunden)</div>
-                    <div style="font-size:1.45rem;font-weight:800;color:var(--primary);margin:6px 0;" id="finVisualBalance">0 €</div>
-                    <div style="font-size:0.78rem;color:var(--text-muted);">Gespeist durch Sponsoren, Spieltage, Saison-Boni &amp; Transferbudget-Investitionen. Deckt <b>nur</b> Bau, Personal &amp; Camps (niemals Spielerkäufe!).</div>
+                    <div style="font-size:1.45rem;font-weight:800;color:var(--primary);margin:6px 0 4px 0;" id="finVisualBalance">0 €</div>
+                    <div style="background:#0b0e14;border:1px solid var(--border);border-radius:7px;padding:7px 9px;margin-bottom:6px;font-size:0.79rem;">
+                        <div style="display:flex;justify-content:space-between;">
+                            <span style="color:var(--text-muted);">Vorgemerkte Jahresgehälter:</span>
+                            <b style="color:var(--warning);" id="finReservedSalaries">-0 €</b>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;margin-top:3px;padding-top:3px;border-top:1px solid #1e2533;">
+                            <span>Frei nach Gehältern:</span>
+                            <b id="finFreeAfterSalaries">0 €</b>
+                        </div>
+                    </div>
+                    <div style="font-size:0.75rem;color:var(--text-muted);">Deckt <b>nur</b> Bau, Personal &amp; Camps (niemals Spielerkäufe!).</div>
                 </div>
+
                 <div class="card">
                     <div class="label">Einnahmen &amp; Ausgaben Gesamt</div>
                     <div style="font-size:1.1rem;font-weight:800;color:#34d399;margin:6px 0 2px 0;">Einnahmen: <span id="finTotalIn">0 €</span></div>
@@ -3085,12 +3096,17 @@ function recalculateFinancesFromLedger(silent) {
         state.finances.activeSponsors = [];
     }
 
-    // Bestehende Mitarbeiter einmalig auf das neue, fairere Gehaltsniveau (-67%) umrechnen
+    // Bestehende Mitarbeiter einmalig auf das neue Gehaltsniveau (-55% vom Ursprungswert) umrechnen
     Object.values(state.staff.hired || {}).forEach(st => {
-        if (st && !st.rebalanced67 && st.seasonSalary) {
-            st.seasonSalary = Math.round(st.seasonSalary * 0.3278);
-            st.signFee = Math.round((st.signFee || 0) * 0.3278);
-            st.rebalanced67 = true;
+        if (!st || !st.seasonSalary) return;
+        if (st.rebalanced67 && !st.rebalanced55) {
+            st.seasonSalary = Math.round((st.seasonSalary / 0.3278) * 0.45);
+            st.signFee = Math.round(((st.signFee || 0) / 0.3278) * 0.45);
+            st.rebalanced55 = true;
+        } else if (!st.rebalanced67 && !st.rebalanced55) {
+            st.seasonSalary = Math.round(st.seasonSalary * 0.45);
+            st.signFee = Math.round((st.signFee || 0) * 0.45);
+            st.rebalanced55 = true;
         }
     });
 
@@ -4507,8 +4523,8 @@ function cancelSponsorContract(catKey) {
 // Gemischte Bewerber-Stufen (-67% realistischer ausbalanciert für +300k Saison-Plus)
 function refreshStaffCandidates(doSave) {
     const maxStars = LEAGUE_CONFIG[state.league].staffStarsMax || 2.5;
-    const rankMult = LEAGUE_CONFIG[state.league].rank * 0.2131;
-    const salMult = LEAGUE_CONFIG[state.league].rank * 0.2295;
+    const rankMult = LEAGUE_CONFIG[state.league].rank * 0.2925;
+    const salMult = LEAGUE_CONFIG[state.league].rank * 0.3150;
 
     const tierStars = [
         Math.max(1.0, Math.round((maxStars - 1.0) * 2) / 2),
@@ -5289,12 +5305,27 @@ function updateAllUI() {
         '</div>';
     }).join('');
 
-    // Finanzen & Kontoauszug
-    document.getElementById('finScoutPool').textContent = formatMoney(state.finances.scoutPool);
+    // Finanzen & Kontoauszug (inkl. vorgemerkter Personal-Jahresgehälter)
+    let reservedSalaries = 0;
+    Object.values(state.staff.hired || {}).forEach(st => {
+        if (st && st.seasonSalary) reservedSalaries += st.seasonSalary;
+    });
     const visBal = state.finances.visualBalance || 0;
+    const freeAfterSal = visBal - reservedSalaries;
+
+    document.getElementById('finScoutPool').textContent = formatMoney(state.finances.scoutPool);
     const visEl = document.getElementById('finVisualBalance');
     visEl.textContent = formatMoney(visBal);
     visEl.style.color = visBal >= 0 ? 'var(--primary)' : 'var(--danger)';
+
+    const resSalEl = document.getElementById('finReservedSalaries');
+    if (resSalEl) resSalEl.textContent = '-' + formatMoney(reservedSalaries);
+    const freeSalEl = document.getElementById('finFreeAfterSalaries');
+    if (freeSalEl) {
+        freeSalEl.textContent = formatMoney(freeAfterSal);
+        freeSalEl.style.color = freeAfterSal >= 0 ? '#34d399' : '#f87171';
+    }
+
     document.getElementById('finTotalIn').textContent = formatMoney(state.finances.totalIncome);
     document.getElementById('finTotalOut').textContent = formatMoney(state.finances.totalExpense);
 
@@ -5597,7 +5628,8 @@ function updateAllUI() {
                 '<span><b>' + state.clubName + '</b> (' + state.league + ')</span>' +
                 '<span>Saison: <b>' + getSeasonString(state.seasonStartYear) + '</b></span>' +
                 '<span>Spieltag: <b style="color:var(--accent);">' + Math.min(state.matchday, state.maxMatchdays) + ' / ' + state.maxMatchdays + '</b></span>' +
-                '<span>Baukonto: <b style="color:' + (visBal >= 0 ? '#34d399' : '#f87171') + ';">' + formatMoney(visBal) + '</b></span>' +
+                '<span>Baukonto: <b style="color:' + (visBal >= 0 ? '#34d399' : '#f87171') + ';">' + formatMoney(visBal) + '</b> (Frei n. Gehalt: <b style="color:' + (freeAfterSal >= 0 ? '#34d399' : '#fbbf24') + ';">' + formatMoney(freeAfterSal) + '</b>)</span>' +
+
                 '<span>Offener Scout-Pool: <b style="color:' + (state.finances.scoutPool > 0 ? '#f87171' : '#34d399') + ';">' + formatMoney(state.finances.scoutPool) + '</b></span>' +
             '</div>' +
             '<button class="btn" onclick="openMatchdayModal()">' + mdBtnLabel + '</button>' +
