@@ -2495,21 +2495,25 @@ let state = createDefaultState();
 // Findet beliebige Arrays in einer älteren JSON-Datei (für Spieler, Saisonziele & Transfers)
 function findArrayInParsed(parsed, candidateArrays, matcherFn) {
     for (let arr of candidateArrays) {
-        if (Array.isArray(arr) && arr.length > 0) return arr;
+        if (Array.isArray(arr) && arr.length > 0 && matcherFn(arr[0])) return arr;
     }
     let found = [];
-    Object.values(parsed).forEach(val => {
-        if (found.length > 0) return;
-        if (Array.isArray(val) && val.length > 0 && matcherFn(val[0])) {
-            found = val;
-        } else if (val && typeof val === 'object') {
-            Object.values(val).forEach(subVal => {
-                if (found.length === 0 && Array.isArray(subVal) && subVal.length > 0 && matcherFn(subVal[0])) {
-                    found = subVal;
-                }
-            });
+    const seen = new Set();
+    function deepSearch(obj) {
+        if (found.length > 0 || !obj || typeof obj !== 'object' || seen.has(obj)) return;
+        seen.add(obj);
+        if (Array.isArray(obj)) {
+            if (obj.length > 0 && matcherFn(obj[0])) {
+                found = obj;
+                return;
+            }
+            for (let i = 0; i < obj.length; i++) deepSearch(obj[i]);
+        } else {
+            const vals = Object.values(obj);
+            for (let i = 0; i < vals.length; i++) deepSearch(vals[i]);
         }
-    });
+    }
+    deepSearch(parsed);
     return found;
 }
 
