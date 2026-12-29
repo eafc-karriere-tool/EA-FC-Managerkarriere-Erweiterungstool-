@@ -386,7 +386,7 @@
             border: 1px solid #eab308;
         }
 
-        /* Mannschaftsrat-Pyramide */
+        /* 5-Stufige Mannschaftsrat-Pyramide */
         .hier-pyramid-wrap {
             display: flex;
             flex-direction: column;
@@ -397,15 +397,16 @@
             background: #0b0e14;
             border: 1px solid var(--border);
             border-radius: 10px;
-            padding: 12px;
+            padding: 11px 12px;
             text-align: center;
         }
-        .hier-tier.pyr-1 { width: 54%; min-width: 280px; border-color: #eab308; }
-        .hier-tier.pyr-2 { width: 70%; min-width: 300px; border-color: var(--accent); }
-        .hier-tier.pyr-3 { width: 86%; min-width: 310px; }
-        .hier-tier.pyr-4 { width: 100%; }
+        .hier-tier.pyr-1 { width: 42%; min-width: 260px; border-color: #eab308; }
+        .hier-tier.pyr-2 { width: 56%; min-width: 280px; border-color: #fbbf24; }
+        .hier-tier.pyr-3 { width: 72%; min-width: 300px; border-color: var(--accent); }
+        .hier-tier.pyr-4 { width: 86%; min-width: 310px; }
+        .hier-tier.pyr-5 { width: 100%; border-color: #10b981; }
         @media (max-width: 760px) {
-            .hier-tier.pyr-1, .hier-tier.pyr-2, .hier-tier.pyr-3, .hier-tier.pyr-4 { width: 100%; }
+            .hier-tier.pyr-1, .hier-tier.pyr-2, .hier-tier.pyr-3, .hier-tier.pyr-4, .hier-tier.pyr-5 { width: 100%; }
         }
         .hier-cards {
             display: flex;
@@ -425,41 +426,41 @@
             text-align: left;
         }
 
-        /* Taktik & Aufstellung */
+        /* Taktik, Schieberegler & Aufstellung mit Rollen/Schwerpunkten */
         .tactic-layout {
             display: grid;
-            grid-template-columns: 1.15fr 1fr;
+            grid-template-columns: 1.25fr 1fr;
             gap: 18px;
         }
-        @media (max-width: 900px) { .tactic-layout { grid-template-columns: 1fr; } }
+        @media (max-width: 960px) { .tactic-layout { grid-template-columns: 1fr; } }
         .pitch-container {
-            background: repeating-linear-gradient(0deg, #166534, #166534 38px, #15803d 38px, #15803d 76px);
+            background: repeating-linear-gradient(0deg, #166534, #166534 44px, #15803d 44px, #15803d 88px);
             border: 3px solid rgba(255,255,255,0.85);
             border-radius: 10px;
             position: relative;
             width: 100%;
-            height: 550px;
+            height: 640px;
             box-shadow: inset 0 0 25px rgba(0,0,0,0.45);
             overflow: hidden;
         }
         .pitch-half-line { position: absolute; top: 50%; left: 0; right: 0; height: 2px; background: rgba(255,255,255,0.75); }
         .pitch-circle {
-            position: absolute; top: 50%; left: 50%; width: 92px; height: 92px;
+            position: absolute; top: 50%; left: 50%; width: 96px; height: 96px;
             border: 2px solid rgba(255,255,255,0.75); border-radius: 50%; transform: translate(-50%, -50%);
         }
         .pitch-box-top {
-            position: absolute; top: 0; left: 50%; width: 185px; height: 68px;
+            position: absolute; top: 0; left: 50%; width: 195px; height: 72px;
             border: 2px solid rgba(255,255,255,0.75); border-top: none; transform: translateX(-50%);
         }
         .pitch-box-bot {
-            position: absolute; bottom: 0; left: 50%; width: 185px; height: 68px;
+            position: absolute; bottom: 0; left: 50%; width: 195px; height: 72px;
             border: 2px solid rgba(255,255,255,0.75); border-bottom: none; transform: translateX(-50%);
         }
         .pitch-slot {
             position: absolute;
             transform: translate(-50%, -50%);
             text-align: center;
-            width: 96px;
+            width: 112px;
             z-index: 5;
         }
         .jersey-chip {
@@ -468,9 +469,9 @@
             color: var(--club-secondary);
             border: 2px solid var(--club-secondary);
             border-radius: 8px;
-            padding: 3px 8px;
+            padding: 2px 7px;
             font-weight: 900;
-            font-size: 0.78rem;
+            font-size: 0.74rem;
             box-shadow: 0 3px 8px rgba(0,0,0,0.7);
             position: relative;
         }
@@ -493,13 +494,39 @@
         }
         .slot-select {
             width: 100%;
-            background: rgba(11, 14, 20, 0.94);
+            background: rgba(11, 14, 20, 0.95);
             color: #fff;
             border: 1px solid #64748b;
             border-radius: 5px;
-            font-size: 0.73rem;
-            padding: 3px;
-            margin-top: 3px;
+            font-size: 0.71rem;
+            padding: 2px 3px;
+            margin-top: 2px;
+        }
+        .slot-role-select {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.94);
+            color: #38bdf8;
+            border: 1px solid #334155;
+            border-radius: 4px;
+            font-size: 0.65rem;
+            padding: 1px 2px;
+            margin-top: 2px;
+        }
+        .slot-focus-select {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.94);
+            color: #fde047;
+            border: 1px solid #334155;
+            border-radius: 4px;
+            font-size: 0.64rem;
+            padding: 1px 2px;
+            margin-top: 1px;
+        }
+        .range-slider {
+            width: 100%;
+            accent-color: var(--primary);
+            cursor: pointer;
+            margin-top: 6px;
         }
 
         /* Stadion 30-Blöcke Oval-Layout */
@@ -745,14 +772,10 @@
                     <p>Hier verwaltest du dein Managerprofil und dokumentierst deine Erfolge.</p>
                     <b>Die wichtigsten Funktionen:</b>
                     <ul>
-                        <li><b>Managerprofil:</b> Bearbeite deinen Namen, dein Geburtsdatum, deine Nationalität und dein Managerbild.</li>
-                        <li><b>Manager-Ruf:</b> Verfolge dein Ansehen und die Zufriedenheit deines Vorstands.</li>
-                        <li><b>Leistungsdaten:</b> Dokumentiere Siege, Unentschieden, Niederlagen, Punkte und Punkte pro Spiel.</li>
-                        <li><b>Saison-Formkurve:</b> Verfolge deine sportliche Entwicklung anhand der Spielergebnisse.</li>
-                        <li><b>Saisonziele:</b> Trage die zwei Ziele aus EA FC ein. Das Tool generiert zusätzlich zwei eigene Ziele.</li>
-                        <li><b>Vereinshistorie:</b> Halte deine bisherigen Managerstationen fest.</li>
-                        <li><b>Trophäenschrank:</b> Trage gewonnene Meisterschaften, Pokale und andere Erfolge ein. Je nach Titel erhältst du einen Ruf-Bonus.</li>
-                        <li><b>Spielstand speichern:</b> Exportiere oder importiere deinen Spielstand als JSON-Datei, um ihn auf verschiedenen Geräten zu nutzen.</li>
+                        <li><b>Managerprofil &amp; Leistungsdaten:</b> Bearbeite deine Daten, verfolge deinen Ruf, die Vorstands-Zufriedenheit, deine Bilanz und die Saison-Formkurve.</li>
+                        <li><b>Saisonziele &amp; Historie:</b> Trage deine Ziele aus EA FC ein, erfülle die Tool-Ziele und verfolge deine bisherigen Stationen.</li>
+                        <li><b>Trophäenschrank:</b> Trage gewonnene Meisterschaften, Pokale und andere Erfolge ein (inkl. Ruf-Bonus).</li>
+                        <li><b>Spielstand Speichern / Laden:</b> Exportiere oder importiere deinen Spielstand als JSON-Datei.</li>
                     </ul>
                 </div>
             </details>
@@ -762,11 +785,11 @@
                 <div class="guide-body">
                     <p>Hier findest du alle wichtigen Funktionen rund um deine Spieler und die sportliche Planung.</p>
                     <ul>
-                        <li><b>Spielerkader:</b> Über „Spieler hinzufügen“ kannst du deine Spieler mit Position, Name, Gesamtstärke, Alter und weiteren Informationen eintragen. Außerdem kannst du Vertragsrollen, Mannschaftshierarchie, Verletzungen und Transferfreigaben festlegen.</li>
-                        <li><b>Mannschaftsrat:</b> Bestimme deinen Kapitän, Co-Kapitän und weitere Führungsspieler. Über „Mannschaftsrat-Gespräch einberufen“ kannst du ein Gespräch starten.</li>
-                        <li><b>Transfers und Leihen:</b> Dokumentiere Spielerkäufe, Verkäufe, Leihen, ablösefreie Zugänge, Jugendspieler und Vertragsauflösungen. Die Vorgänge werden in deiner Transferhistorie festgehalten.</li>
-                        <li><b>Aufstellung und Taktik:</b> Wähle zwischen verschiedenen Taktikvorlagen und Spielstilen. Lege Formation, Spielaufbau und defensive Ausrichtung fest. Stelle deine Startelf und Ersatzbank zusammen, markiere deinen Kapitän und dokumentiere bis zu fünf Einwechslungen pro Spiel.</li>
-                        <li><b>Trainingslager und Saisonvorbereitung:</b> Organisiere dein Sommer- und Wintertrainingslager und lege Vorbereitungsturniere fest. Beachte dabei die Buchungsfristen: Sommer bis zum 3. und Winter bis zum 14. Spieltag.</li>
+                        <li><b>Spielerkader:</b> Lege Spieler mit Position, Stärke, Alter, Vertragsrolle, Hierarchie, Verletzungen und Transferfreigaben fest.</li>
+                        <li><b>Mannschaftsrat:</b> Die 5-stufige Pyramide zeigt Kapitän, Co-Kapitän, bis zu 3 Führungsspieler, restliche Kaderspieler und Jugendspieler.</li>
+                        <li><b>Transfers und Leihen:</b> Dokumentiere Käufe, Verkäufe, Leihen, ablösefreie Zugänge, Jugendspieler und Vertragsauflösungen.</li>
+                        <li><b>Aufstellung und Taktik:</b> Wähle deine Formation, den Spielaufbau, die Defensiv-Höhe per Schieberegler sowie individuelle Spielerrollen &amp; Schwerpunkte und bis zu 5 Auswechslungen pro Spiel.</li>
+                        <li><b>Trainingslager und Saisonvorbereitung:</b> Organisiere Sommer- und Wintertrainingslager (Fristen: Sommer bis 3. Spieltag, Winter bis 14. Spieltag) und Vorbereitungsturniere.</li>
                     </ul>
                 </div>
             </details>
@@ -777,11 +800,9 @@
                     <p>In diesem Bereich behältst du die wirtschaftliche Situation deines Vereins im Blick.</p>
                     <b>Die wichtigsten Funktionen:</b>
                     <ul>
-                        <li><b>Kontoauszug:</b> Sieh dir Einnahmen, Ausgaben und deinen Netto-Saldo an (inkl. Korrektur-Löschfunktion einzelner Buchungen).</li>
-                        <li><b>Scout-Abzugs-Pool:</b> Verwalte offene Beträge und dokumentiere Abzüge über deinen Jugendscout-Trick.</li>
-                        <li><b>Vereinskonto:</b> Kontrolliere dein Vereinsvermögen, Sponsoreneinnahmen und Personalkosten.</li>
-                        <li><b>Manuelle Buchungen:</b> Trage zusätzliche Einnahmen und Ausgaben ein, beispielsweise Prämien, Strafen oder Beraterhonorare.</li>
-                        <li><b>Sponsoren:</b> Hole neue Angebote ein und wähle aus den verfügbaren Sponsoren aus. Sponsoreneinnahmen werden automatisch mit dem offenen Minus-Saldo im Scout-Abzugs-Pool verrechnet. Nicht ausgeglichene Restbeträge werden als Schulden in die nächste Saison übernommen.</li>
+                        <li><b>Vereinskonto (Visuell):</b> Alle Einnahmen (Sponsoren, Spieltagseinnahmen, Turnierprämien) werden hier rein visuell dargestellt und nicht vom Scout-Pool abgezogen.</li>
+                        <li><b>Scout-Abzugs-Pool:</b> Ausgaben erhöhen den offenen Pool für deinen Jugendscout-Trick in EA FC. Nur Spielerverkaufs-Ablösen oder manuelle Buchungen (mit aktiver Verrechnung) reduzieren den Pool.</li>
+                        <li><b>Sponsoren-Verträge:</b> Besetze alle 5 Kategorien (Hauptsponsor, Trikotsponsor, Ausrüster, Exklusiv-Partner, Stadionsponsor) jeweils für 1, 2 oder 3 Saisons.</li>
                     </ul>
                 </div>
             </details>
@@ -789,11 +810,9 @@
             <details class="guide-acc">
                 <summary>5. Personal – Deine Vereinsmitarbeiter</summary>
                 <div class="guide-body">
-                    <p>Hier organisierst du die Vereinsführung und stellst Mitarbeiter ein.</p>
+                    <p>Hier organisierst du deine Vereinsführung und Mitarbeiter in 5 Fachabteilungen.</p>
                     <ul>
-                        <li>Über „Neue Bewerber einladen“ kannst du neue Mitarbeiter anfordern.</li>
-                        <li>Das Tool sieht spezialisierte Posten in 5 Abteilungen vor. Basiskräfte (inkl. Mannschaftsarzt &amp; Physiotherapeut) sind ab der 4. Liga sofort verfügbar; weitere Spezialisten werden durch den Ausbau deiner Infrastruktur-Gebäude und höhere Ligen freigeschaltet.</li>
-                        <li>Die Qualität des verfügbaren Personals hängt von deiner Ligazugehörigkeit und deinem Manager-Ruf ab.</li>
+                        <li>Basiskräfte (inkl. Mannschaftsarzt &amp; Physiotherapeut) stehen ab der 4. Liga sofort bereit; weitere Spezialisten werden durch den Ausbau deiner Infrastruktur-Gebäude freigeschaltet.</li>
                     </ul>
                 </div>
             </details>
@@ -803,8 +822,8 @@
                 <div class="guide-body">
                     <p>Hier kümmerst du dich um den Ausbau deines Vereins.</p>
                     <ul>
-                        <li><b>Stadion:</b> Verwalte insgesamt 30 Stadionblöcke, baue einzelne Blöcke bis zu Stufe 5 aus und wähle zwischen Stehplätzen, Sitzplätzen und VIP-Logen (maximale Stadionkapazität: 90.000 Plätze).</li>
-                        <li><b>Geschäftsstelle &amp; Vereinsgelände:</b> Verbessere deine Vereinsgebäude und schalte mit steigender Ligazugehörigkeit neue Anlagen sowie höhere Ausbaustufen frei. Die höchste Stufe 5 ist an die 1. Liga und eine Europapokalteilnahme gebunden.</li>
+                        <li><b>Stadion:</b> Verwalte 30 Stadionblöcke bis Stufe 5 (Stehplätze, Sitzplätze, VIP-Logen – max. 90.000 Plätze).</li>
+                        <li><b>Vereinsgelände:</b> Verbessere deine Gebäude und schalte höhere Ausbaustufen frei (Stufe 5 in der 1. Liga mit Europapokal).</li>
                     </ul>
                 </div>
             </details>
@@ -812,20 +831,13 @@
             <details class="guide-acc">
                 <summary>7. Empfohlene Reihenfolge für den Einstieg</summary>
                 <div class="guide-body">
-                    <p>Wenn du das Manager Tool zum ersten Mal verwendest, empfiehlt sich diese Reihenfolge:</p>
                     <ol>
-                        <li><b>Startseite:</b> Verein und Karriere einrichten.</li>
+                        <li><b>Startseite:</b> Verein, Liga, Vereinsfarben und Manager einrichten.</li>
                         <li><b>Manager:</b> Managerprofil und Saisonziele vervollständigen.</li>
-                        <li><b>Kader Management:</b> Spieler eintragen, Mannschaftsrat bestimmen und Taktik festlegen.</li>
-                        <li><b>Personal:</b> Mitarbeiter für deinen Verein einstellen.</li>
-                        <li><b>Finanzen:</b> Sponsoren auswählen und Vereinsfinanzen organisieren.</li>
-                        <li><b>Infrastruktur:</b> Stadion und Geschäftsstelle verwalten.</li>
-                        <li><b>Während der Saison:</b> Transfers, Einwechslungen, Ergebnisse und finanzielle Vorgänge regelmäßig dokumentieren.</li>
-                        <li><b>Am Saisonende:</b> Erfolge eintragen, Statistiken prüfen und Spielstand sichern.</li>
+                        <li><b>Kader Management:</b> Spieler eintragen, Hierarchie festlegen und Taktik einstellen.</li>
+                        <li><b>Personal &amp; Finanzen:</b> Mitarbeiter einstellen und alle 5 Sponsoren-Kategorien vergeben.</li>
+                        <li><b>Infrastruktur:</b> Stadion und Vereinsgebäude ausbauen.</li>
                     </ol>
-                    <div class="guide-note">
-                        <b>Wichtig:</b> Das Manager Tool läuft parallel zu deiner EA FC Manager-Karriere. Die Ergebnisse und Veränderungen im Spiel musst du entsprechend im Tool eintragen. Dein Spielstand wird automatisch im Browser gespeichert – für einen Gerätewechsel solltest du zusätzlich eine JSON-Sicherung herunterladen.
-                    </div>
                 </div>
             </details>
         </div>
@@ -1028,7 +1040,7 @@
             <div class="card">
                 <h2>Spielstand Speichern / Laden</h2>
                 <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:12px;">
-                    Sichere hier deine Karriere als JSON-Datei auf deinem Gerät oder lade deinen bestehenden Spielstand (auch aus älteren Tool-Versionen).
+                    Sichere hier deine Karriere als JSON-Datei auf deinem Gerät oder lade deinen bestehenden Spielstand (inkl. 1. FC Stendal).
                 </p>
                 <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
                     <button class="btn" onclick="downloadSaveFile()">Spielstand-Datei herunterladen (.json)</button>
@@ -1069,7 +1081,7 @@
                                 <th>Spieler &amp; Pos</th>
                                 <th>GES / Alter</th>
                                 <th>Spiele &amp; Belastung</th>
-                                <th>Hierarchie &amp; Rolle</th>
+                                <th>Hierarchie &amp; Vertragsrolle</th>
                                 <th>Status &amp; Ausfall</th>
                                 <th>Transfer / Aktion</th>
                             </tr>
@@ -1080,7 +1092,7 @@
             </div>
         </div>
 
-        <!-- 3B: MANNSCHAFTSRAT & HIERARCHIE -->
+        <!-- 3B: MANNSCHAFTSRAT & HIERARCHIE (5 STUFEN PYRAMIDE) -->
         <div id="sub-hierarchie" class="sub-content">
             <div class="card">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
@@ -1088,7 +1100,7 @@
                     <button class="btn btn-warn" onclick="openTeamCouncilModal()">🗣️ Mannschaftsrat-Gespräch einberufen</button>
                 </div>
                 <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:14px;">
-                    Der Mannschaftsrat besteht aus dir (Manager), dem <b>Kapitän</b>, dem <b>Co-Kapitän</b> und bis zu <b>3 Führungsspielern</b>. Du kannst die Rollen direkt hier oder in der Kader-Tabelle zuweisen.
+                    Der Mannschaftsrat besteht aus dir (Manager), dem <b>Kapitän</b>, dem <b>Co-Kapitän</b> und bis zu <b>3 Führungsspielern</b>. Darunter stehen die restlichen Kaderspieler und ganz unten an der Basis die Jugendspieler.
                 </p>
                 <div id="hierarchyPyramidContainer"></div>
             </div>
@@ -1164,30 +1176,50 @@
         <div id="sub-taktik" class="sub-content">
             <div class="card">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-                    <h2 style="margin:0;border:none;padding:0;">Taktische Ausrichtung &amp; Formation</h2>
+                    <h2 style="margin:0;border:none;padding:0;">Taktische Ausrichtung, Formation &amp; Spielerrollen</h2>
                     <button class="btn btn-gray" style="padding:6px 11px;font-size:0.8rem;" onclick="autoFillBestXI()">Beste Elf automatisch aufstellen</button>
                 </div>
 
-                <div class="grid-4" style="margin-bottom:14px;">
+                <div class="grid-3" style="margin-bottom:14px;">
                     <div>
-                        <label class="label">Taktik-Vorlage</label>
-                        <select id="tacPreset" class="select" onchange="applyTacticPreset()">
-                            <option value="custom">Eigene Taktik (Individuell)</option>
-                            <option value="gegenpressing">Gegenpressing (Klopp-Stil)</option>
-                            <option value="tikitaka">Tiki-Taka (Ballbesitz)</option>
-                            <option value="fluegelspiel">Flügelspiel (Breit &amp; Flanken)</option>
-                            <option value="konter">Schneller Konter (Tief stehen)</option>
-                            <option value="parkbus">Abwehrbollwerk (Bus parken)</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="label">Formation</label>
+                        <label class="label">EA FC Formation</label>
                         <select id="tacFormation" class="select" onchange="changeFormation()">
-                            <option value="4-3-3">4-3-3 (Flach)</option>
-                            <option value="4-2-3-1">4-2-3-1 (Eng)</option>
-                            <option value="4-4-2">4-4-2 (Klassisch)</option>
-                            <option value="3-5-2">3-5-2 (Dreierkette)</option>
-                            <option value="5-3-2">5-3-2 (Defensiv)</option>
+                            <optgroup label="Viererkette (4er-Abwehr)">
+                                <option value="4-3-3">4-3-3 (Flach)</option>
+                                <option value="4-3-3 Defensiv">4-3-3 Defensiv (2 ZDM)</option>
+                                <option value="4-3-3 Offensiv">4-3-3 Offensiv (ZOM)</option>
+                                <option value="4-3-3 Holding">4-3-3 Holding (1 ZDM)</option>
+                                <option value="4-3-3 Falsche 9">4-3-3 (Falsche 9)</option>
+                                <option value="4-2-3-1">4-2-3-1 (Eng)</option>
+                                <option value="4-2-3-1 Breit">4-2-3-1 (Breit)</option>
+                                <option value="4-4-2">4-4-2 (Flach)</option>
+                                <option value="4-4-2 Raute">4-4-2 (Raute Eng)</option>
+                                <option value="4-4-2 Raute Breit">4-4-2 (Raute Breit)</option>
+                                <option value="4-4-1-1">4-4-1-1 (Mittelfeld)</option>
+                                <option value="4-2-2-2">4-2-2-2</option>
+                                <option value="4-2-4">4-2-4</option>
+                                <option value="4-1-4-1">4-1-4-1</option>
+                                <option value="4-1-2-1-2">4-1-2-1-2 (Breit)</option>
+                                <option value="4-1-2-1-2 Eng">4-1-2-1-2 (Eng)</option>
+                                <option value="4-5-1">4-5-1 (Flach)</option>
+                                <option value="4-5-1 Offensiv">4-5-1 (Offensiv)</option>
+                                <option value="4-3-2-1">4-3-2-1 (Tannenbaum)</option>
+                            </optgroup>
+                            <optgroup label="Dreierkette (3er-Abwehr)">
+                                <option value="3-5-2">3-5-2</option>
+                                <option value="3-4-3">3-4-3 (Flach)</option>
+                                <option value="3-4-3 Raute">3-4-3 (Raute)</option>
+                                <option value="3-4-1-2">3-4-1-2</option>
+                                <option value="3-4-2-1">3-4-2-1</option>
+                                <option value="3-1-4-2">3-1-4-2</option>
+                            </optgroup>
+                            <optgroup label="Fünferkette (5er-Abwehr)">
+                                <option value="5-3-2">5-3-2</option>
+                                <option value="5-2-3">5-2-3</option>
+                                <option value="5-2-1-2">5-2-1-2</option>
+                                <option value="5-4-1">5-4-1 (Flach)</option>
+                                <option value="5-4-1 Raute">5-4-1 (Raute)</option>
+                            </optgroup>
                         </select>
                     </div>
                     <div>
@@ -1199,19 +1231,18 @@
                         </select>
                     </div>
                     <div>
-                        <label class="label">Defensiv-Stil &amp; Höhe</label>
-                        <select id="tacDefense" class="select" onchange="saveTactics()">
-                            <option value="Ausgewogen (50)">Ausgewogen (Tiefe 50)</option>
-                            <option value="Hohes Pressing (75)">Hohes Pressing (Tiefe 75)</option>
-                            <option value="Tief stehen (30)">Tief stehen (Tiefe 30)</option>
-                        </select>
+                        <label class="label">Defensiv-Höhe: <b id="tacDepthVal" style="color:var(--accent);">50</b> (<span id="tacDepthLabel" style="color:var(--primary);">Ausgewogen</span>)</label>
+                        <input type="range" id="tacDepthSlider" class="range-slider" min="1" max="100" value="50" oninput="onDefenseDepthChange(this.value)">
+                        <div style="display:flex;justify-content:space-between;font-size:0.68rem;color:var(--text-muted);margin-top:2px;">
+                            <span>1 (Tief)</span><span>50 (Ausgewogen)</span><span>70 (Hoch)</span><span>95+ (Aggressiv)</span>
+                        </div>
                     </div>
                 </div>
 
                 <div class="tactic-layout">
                     <div>
                         <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:6px;">
-                            Startelf (Gelb = Feldspieler, Grün = TW, <b>[C]</b> = Kapitän):
+                            Startelf mit <b>Spielerrolle</b> (blau) &amp; <b>Schwerpunkt</b> (gelb) · <b>[C]</b> = Kapitän:
                         </div>
                         <div class="pitch-container" id="tacticPitch">
                             <div class="pitch-half-line"></div>
@@ -1282,7 +1313,7 @@
         <div class="sub-nav">
             <button class="sub-btn active" onclick="switchSubTab('finances', 'sub-konto', this)">Kontoauszug (Übersicht)</button>
             <button class="sub-btn" onclick="switchSubTab('finances', 'sub-manual', this)">Manuelle Buchungen</button>
-            <button class="sub-btn" onclick="switchSubTab('finances', 'sub-sponsors', this)">Sponsoren-Verträge</button>
+            <button class="sub-btn" onclick="switchSubTab('finances', 'sub-sponsors', this)">Sponsoren-Verträge (5 Kategorien)</button>
         </div>
 
         <div id="sub-konto" class="sub-content active">
@@ -1290,28 +1321,28 @@
                 <div class="card">
                     <div class="label">Offener EA FC Scout-Abzugs-Pool</div>
                     <div style="font-size:1.45rem;font-weight:800;color:var(--danger);margin:6px 0;" id="finScoutPool">0 €</div>
-                    <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:8px;">Diesen Betrag im EA FC Spiel über den Jugendscout-Trick abbauen.</div>
+                    <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:8px;">Ausgaben erhöhen diesen Pool. Reduziert wird er nur durch Spielerverkaufs-Ablösen, manuelle Verrechnung oder deinen Scout-Trick im Spiel:</div>
                     <div style="display:flex;gap:6px;">
                         <input type="number" id="scoutReduceInput" class="input" style="margin:0;" placeholder="Abgezogener Betrag">
                         <button class="btn btn-warn" onclick="reduceScoutPool()">Abzug verbuchen</button>
                     </div>
                 </div>
                 <div class="card">
-                    <div class="label">Sponsoren-Guthaben (Verrechnungs-Topf)</div>
-                    <div style="font-size:1.45rem;font-weight:800;color:var(--primary);margin:6px 0;" id="finSponsorCredit">0 €</div>
-                    <div style="font-size:0.78rem;color:var(--text-muted);">Wird automatisch mit neuen Ausgaben (z.B. Personal, Trainingslager, Bau) verrechnet.</div>
+                    <div class="label">Vereinskonto (Visuelle Übersicht)</div>
+                    <div style="font-size:1.45rem;font-weight:800;color:var(--primary);margin:6px 0;" id="finVisualBalance">0 €</div>
+                    <div style="font-size:0.78rem;color:var(--text-muted);">Rein visuelle Gesamtdarstellung deiner Einnahmen (Sponsoren, Spieltage, Prämien) minus Ausgaben. Hat keinen Einfluss auf den Scout-Pool.</div>
                 </div>
                 <div class="card">
-                    <div class="label">Gesamtbilanz (Netto-Saldo)</div>
-                    <div style="font-size:1.45rem;font-weight:800;color:var(--accent);margin:6px 0;" id="finNetBalance">0 €</div>
-                    <div style="font-size:0.78rem;color:var(--text-muted);">Einnahmen: <span id="finTotalIn">0 €</span> | Ausgaben: <span id="finTotalOut">0 €</span></div>
+                    <div class="label">Einnahmen &amp; Ausgaben Gesamt</div>
+                    <div style="font-size:1.1rem;font-weight:800;color:#34d399;margin:6px 0 2px 0;">Einnahmen: <span id="finTotalIn">0 €</span></div>
+                    <div style="font-size:1.1rem;font-weight:800;color:#f87171;">Ausgaben: <span id="finTotalOut">0 €</span></div>
                 </div>
             </div>
 
             <div class="card">
                 <h2>Kontoauszug (Alle Einnahmen &amp; Ausgaben)</h2>
                 <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:10px;">
-                    Über den Button <b>✖</b> kannst du einzelne Buchungen wieder entfernen (der Betrag wird dabei automatisch im Konto &amp; Scout-Pool zurückgerechnet).
+                    Über den Button <b>✖</b> kannst du einzelne Buchungen wieder entfernen (Beträge werden dabei im Vereinskonto und – falls betroffen – im Scout-Pool sauber zurückgerechnet).
                 </p>
                 <div style="overflow-x:auto;">
                     <table>
@@ -1327,15 +1358,16 @@
                 <h2>Manuelle Einnahme oder Ausgabe buchen</h2>
                 <div class="grid-3">
                     <div>
-                        <label class="label">Buchungsart</label>
+                        <label class="label">Buchungsart &amp; Scout-Pool-Verrechnung</label>
                         <select id="manType" class="select">
-                            <option value="expense">Ausgabe (Wird auf Scout-Abzugs-Pool addiert)</option>
-                            <option value="income">Einnahme (Wird auf Sponsoren-Guthaben gebucht)</option>
+                            <option value="expense_scout">Ausgabe (Erhöht Scout-Abzugs-Pool &amp; Vereinskonto)</option>
+                            <option value="income_scout">Einnahme / Gutschrift (Reduziert Scout-Pool &amp; erhöht Vereinskonto)</option>
+                            <option value="income_visual">Einnahme (Nur visuell aufs Vereinskonto – kein Scout-Abzug)</option>
                         </select>
                     </div>
                     <div>
                         <label class="label">Verwendungszweck</label>
-                        <input type="text" id="manDesc" class="input" placeholder="z.B. Prämie, Strafe, TV-Geld...">
+                        <input type="text" id="manDesc" class="input" placeholder="z.B. Transferbudget-Anpassung, Prämie, Strafe...">
                     </div>
                     <div>
                         <label class="label">Betrag (€)</label>
@@ -1348,18 +1380,19 @@
 
         <div id="sub-sponsors" class="sub-content">
             <div class="card">
-                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
-                    <h2 style="margin:0;border:none;padding:0;">Aktive Sponsoren-Verträge (<span id="sponsorLeagueTag">3. Liga</span>)</h2>
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+                    <h2 style="margin:0;border:none;padding:0;">Sponsoren-Verträge (<span id="sponsorLeagueTag">3. Liga</span> · 5 Kategorien)</h2>
                     <button class="btn btn-blue" onclick="generateNewSponsorOffers(true)">Neue Sponsoren-Angebote einholen</button>
                 </div>
-                <div class="grid-3" id="activeSponsorsGrid" style="margin-bottom:18px;"></div>
-                <h3 style="font-size:1rem;color:var(--text-muted);margin-bottom:10px;">Verfügbare Angebote auf dem Markt</h3>
-                <div class="grid-3" id="sponsorOffersGrid"></div>
+                <p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:14px;">
+                    Du kannst für <b>jede der 5 Kategorien</b> (Hauptsponsor, Trikotsponsor, Ausrüster, Exklusiv-Partner, Stadionsponsor) einen eigenen Partner unter Vertrag nehmen und dabei die Laufzeit (<b>1, 2 oder 3 Saisons</b>) wählen. Alle Sponsoreneinnahmen laufen rein visuell auf dein Vereinskonto.
+                </p>
+                <div id="sponsorCategoriesContainer"></div>
             </div>
         </div>
     </div>
 
-    <!-- 5. PERSONAL (MIT DEN 5 GEWOHNTEN UNTER-TABS) -->
+    <!-- 5. PERSONAL (MIT DEN 5 ABTEILUNGS-UNTER-TABS) -->
     <div id="tab-staff" class="tab-content">
         <div class="sub-nav">
             <button class="sub-btn active" onclick="switchStaffDept('Führung & Verwaltung', this)">Führung &amp; Verwaltung</button>
@@ -1545,6 +1578,14 @@ const LEAGUE_CONFIG = {
     '2. Liga': { rank: 3, maxInfraLevel: 4, staffStarsMax: 3.5, sponsorPool: 'large', winBonus: 60000, drawBonus: 20000, ticketPrice: 28 },
     '1. Liga': { rank: 4, maxInfraLevel: 5, staffStarsMax: 5.0, sponsorPool: 'xl', winBonus: 250000, drawBonus: 85000, ticketPrice: 42 }
 };
+
+const SPONSOR_CATEGORIES = [
+    { key: 'main', label: 'Hauptsponsor (Brust)', mult: 1.4 },
+    { key: 'sleeve', label: 'Trikotsponsor (Ärmel / Rücken)', mult: 0.85 },
+    { key: 'kit', label: 'Ausrüster (Trikots & Equipment)', mult: 0.95 },
+    { key: 'exclusive', label: 'Exklusiv-Partner', mult: 0.75 },
+    { key: 'stadium', label: 'Stadionsponsor (Arena-Partner)', mult: 1.15 }
+];
 const INFRA_DEPARTMENTS = {
     'infra-geschaeftsstelle': {
         title: 'Geschäftsstelle & Verwaltung',
@@ -1627,7 +1668,7 @@ const STAFF_ROLES = [
     { key: 'chefscout', dept: 'Trainerstab & Scouting', title: 'Chefscout (Lizenzabteilung)', outfit: 'suit', reqBuilding: 'scouting_zentrum', reqLevel: 1, reqText: 'Scouting- & Analyse-Zentrum (Stufe 1 · ab 2. Liga)', desc: 'Pflichtposten für den Scouting-Abzugs-Pool.' },
     { key: 'standardspezialist', dept: 'Trainerstab & Scouting', title: 'Standardspezialist', outfit: 'tracksuit', reqBuilding: 'trainingshalle', reqLevel: 1, reqText: 'Indoor-Trainingshalle (Stufe 1 · ab 2. Liga)', desc: 'Trainiert Freistöße, Ecken und Elfmeter.' },
 
-    // Medizin & Gesundheit (Arzt & Physio sofort ab 4. Liga verfügbar!)
+    // Medizin & Gesundheit
     { key: 'arzt', dept: 'Medizin & Gesundheit', title: 'Mannschaftsarzt', outfit: 'medic', reqBuilding: 'sportarzt', reqLevel: 1, reqText: 'Mannschaftsarzt-Praxis (Stufe 1)', desc: 'Behandelt überlastete Spieler (Rot) im Kader.' },
     { key: 'physio', dept: 'Medizin & Gesundheit', title: 'Physiotherapeut', outfit: 'medic', reqBuilding: 'physiotherapie', reqLevel: 1, reqText: 'Physiotherapie-Abteilung (Stufe 1)', desc: 'Regeneriert müde Spieler (Orange) im Kader.' },
     { key: 'rehatrainer', dept: 'Medizin & Gesundheit', title: 'Reha- & Aufbautrainer', outfit: 'tracksuit', reqBuilding: 'schwimmbad', reqLevel: 1, reqText: 'Reha- & Hydrotherapie-Becken (Stufe 1 · ab 2. Liga)', desc: 'Verkürzt Verletzungspausen verletzter Spieler.' },
@@ -1655,46 +1696,215 @@ const TRAINING_CAMPS = [
     { id: 'camp_usa', name: 'Metropolen- & Welt-Tour (USA / Asien)', scenery: 'city', minLeague: '1. Liga', cost: 850000, fitness: '+38% Fitness', rep: '+7% Ruf', injury: '-8% Verletzung' }
 ];
 
+// Alle 30 originalen EA FC Formationen (3er-, 4er- und 5er-Kette)
 const FORMATIONS = {
     '4-3-3': [
-        { role: 'TW', x: 50, y: 90 }, { role: 'LV', x: 16, y: 72 }, { role: 'IV', x: 38, y: 75 }, { role: 'IV', x: 62, y: 75 }, { role: 'RV', x: 84, y: 72 },
-        { role: 'ZM', x: 26, y: 50 }, { role: 'ZDM', x: 50, y: 55 }, { role: 'ZM', x: 74, y: 50 },
-        { role: 'LF', x: 18, y: 24 }, { role: 'ST', x: 50, y: 18 }, { role: 'RF', x: 82, y: 24 }
+        { role: 'TW', x: 50, y: 91 }, { role: 'LV', x: 15, y: 74 }, { role: 'IV', x: 38, y: 77 }, { role: 'IV', x: 62, y: 77 }, { role: 'RV', x: 85, y: 74 },
+        { role: 'ZM', x: 25, y: 51 }, { role: 'ZM', x: 50, y: 54 }, { role: 'ZM', x: 75, y: 51 },
+        { role: 'LF', x: 18, y: 23 }, { role: 'ST', x: 50, y: 17 }, { role: 'RF', x: 82, y: 23 }
+    ],
+    '4-3-3 Defensiv': [
+        { role: 'TW', x: 50, y: 91 }, { role: 'LV', x: 15, y: 74 }, { role: 'IV', x: 38, y: 77 }, { role: 'IV', x: 62, y: 77 }, { role: 'RV', x: 85, y: 74 },
+        { role: 'ZDM', x: 34, y: 58 }, { role: 'ZDM', x: 66, y: 58 }, { role: 'ZM', x: 50, y: 42 },
+        { role: 'LF', x: 18, y: 23 }, { role: 'ST', x: 50, y: 17 }, { role: 'RF', x: 82, y: 23 }
+    ],
+    '4-3-3 Offensiv': [
+        { role: 'TW', x: 50, y: 91 }, { role: 'LV', x: 15, y: 74 }, { role: 'IV', x: 38, y: 77 }, { role: 'IV', x: 62, y: 77 }, { role: 'RV', x: 85, y: 74 },
+        { role: 'ZM', x: 32, y: 55 }, { role: 'ZM', x: 68, y: 55 }, { role: 'ZOM', x: 50, y: 38 },
+        { role: 'LF', x: 18, y: 23 }, { role: 'ST', x: 50, y: 17 }, { role: 'RF', x: 82, y: 23 }
+    ],
+    '4-3-3 Holding': [
+        { role: 'TW', x: 50, y: 91 }, { role: 'LV', x: 15, y: 74 }, { role: 'IV', x: 38, y: 77 }, { role: 'IV', x: 62, y: 77 }, { role: 'RV', x: 85, y: 74 },
+        { role: 'ZDM', x: 50, y: 59 }, { role: 'ZM', x: 30, y: 45 }, { role: 'ZM', x: 70, y: 45 },
+        { role: 'LF', x: 18, y: 23 }, { role: 'ST', x: 50, y: 17 }, { role: 'RF', x: 82, y: 23 }
+    ],
+    '4-3-3 Falsche 9': [
+        { role: 'TW', x: 50, y: 91 }, { role: 'LV', x: 15, y: 74 }, { role: 'IV', x: 38, y: 77 }, { role: 'IV', x: 62, y: 77 }, { role: 'RV', x: 85, y: 74 },
+        { role: 'ZDM', x: 50, y: 59 }, { role: 'ZM', x: 31, y: 46 }, { role: 'ZM', x: 69, y: 46 },
+        { role: 'LF', x: 18, y: 22 }, { role: 'ZOM', x: 50, y: 26 }, { role: 'RF', x: 82, y: 22 }
     ],
     '4-2-3-1': [
-        { role: 'TW', x: 50, y: 90 }, { role: 'LV', x: 16, y: 72 }, { role: 'IV', x: 38, y: 75 }, { role: 'IV', x: 62, y: 75 }, { role: 'RV', x: 84, y: 72 },
-        { role: 'ZDM', x: 36, y: 56 }, { role: 'ZDM', x: 64, y: 56 },
-        { role: 'LM', x: 18, y: 36 }, { role: 'ZOM', x: 50, y: 36 }, { role: 'RM', x: 82, y: 36 }, { role: 'ST', x: 50, y: 17 }
+        { role: 'TW', x: 50, y: 91 }, { role: 'LV', x: 15, y: 74 }, { role: 'IV', x: 38, y: 77 }, { role: 'IV', x: 62, y: 77 }, { role: 'RV', x: 85, y: 74 },
+        { role: 'ZDM', x: 35, y: 58 }, { role: 'ZDM', x: 65, y: 58 },
+        { role: 'ZOM', x: 22, y: 37 }, { role: 'ZOM', x: 50, y: 37 }, { role: 'ZOM', x: 78, y: 37 }, { role: 'ST', x: 50, y: 17 }
+    ],
+    '4-2-3-1 Breit': [
+        { role: 'TW', x: 50, y: 91 }, { role: 'LV', x: 15, y: 74 }, { role: 'IV', x: 38, y: 77 }, { role: 'IV', x: 62, y: 77 }, { role: 'RV', x: 85, y: 74 },
+        { role: 'ZDM', x: 35, y: 58 }, { role: 'ZDM', x: 65, y: 58 },
+        { role: 'LM', x: 15, y: 38 }, { role: 'ZOM', x: 50, y: 37 }, { role: 'RM', x: 85, y: 38 }, { role: 'ST', x: 50, y: 17 }
     ],
     '4-4-2': [
-        { role: 'TW', x: 50, y: 90 }, { role: 'LV', x: 16, y: 72 }, { role: 'IV', x: 38, y: 75 }, { role: 'IV', x: 62, y: 75 }, { role: 'RV', x: 84, y: 72 },
-        { role: 'LM', x: 16, y: 46 }, { role: 'ZM', x: 38, y: 48 }, { role: 'ZM', x: 62, y: 48 }, { role: 'RM', x: 84, y: 46 },
-        { role: 'ST', x: 36, y: 20 }, { role: 'ST', x: 64, y: 20 }
-    ],
-    '3-5-2': [
-        { role: 'TW', x: 50, y: 90 }, { role: 'IV', x: 25, y: 74 }, { role: 'IV', x: 50, y: 76 }, { role: 'IV', x: 75, y: 74 },
-        { role: 'LM', x: 12, y: 48 }, { role: 'ZDM', x: 35, y: 54 }, { role: 'ZOM', x: 50, y: 38 }, { role: 'ZDM', x: 65, y: 54 }, { role: 'RM', x: 88, y: 48 },
+        { role: 'TW', x: 50, y: 91 }, { role: 'LV', x: 15, y: 74 }, { role: 'IV', x: 38, y: 77 }, { role: 'IV', x: 62, y: 77 }, { role: 'RV', x: 85, y: 74 },
+        { role: 'LM', x: 15, y: 47 }, { role: 'ZM', x: 38, y: 49 }, { role: 'ZM', x: 62, y: 49 }, { role: 'RM', x: 85, y: 47 },
         { role: 'ST', x: 36, y: 19 }, { role: 'ST', x: 64, y: 19 }
     ],
+    '4-4-2 Raute': [
+        { role: 'TW', x: 50, y: 91 }, { role: 'LV', x: 15, y: 74 }, { role: 'IV', x: 38, y: 77 }, { role: 'IV', x: 62, y: 77 }, { role: 'RV', x: 85, y: 74 },
+        { role: 'ZDM', x: 50, y: 60 }, { role: 'ZM', x: 28, y: 46 }, { role: 'ZM', x: 72, y: 46 }, { role: 'ZOM', x: 50, y: 33 },
+        { role: 'ST', x: 36, y: 18 }, { role: 'ST', x: 64, y: 18 }
+    ],
+    '4-4-2 Raute Breit': [
+        { role: 'TW', x: 50, y: 91 }, { role: 'LV', x: 15, y: 74 }, { role: 'IV', x: 38, y: 77 }, { role: 'IV', x: 62, y: 77 }, { role: 'RV', x: 85, y: 74 },
+        { role: 'ZDM', x: 50, y: 60 }, { role: 'LM', x: 15, y: 46 }, { role: 'RM', x: 85, y: 46 }, { role: 'ZOM', x: 50, y: 33 },
+        { role: 'ST', x: 36, y: 18 }, { role: 'ST', x: 64, y: 18 }
+    ],
+    '4-4-1-1': [
+        { role: 'TW', x: 50, y: 91 }, { role: 'LV', x: 15, y: 74 }, { role: 'IV', x: 38, y: 77 }, { role: 'IV', x: 62, y: 77 }, { role: 'RV', x: 85, y: 74 },
+        { role: 'LM', x: 15, y: 48 }, { role: 'ZM', x: 38, y: 50 }, { role: 'ZM', x: 62, y: 50 }, { role: 'RM', x: 85, y: 48 },
+        { role: 'ZOM', x: 50, y: 32 }, { role: 'ST', x: 50, y: 16 }
+    ],
+    '4-2-2-2': [
+        { role: 'TW', x: 50, y: 91 }, { role: 'LV', x: 15, y: 74 }, { role: 'IV', x: 38, y: 77 }, { role: 'IV', x: 62, y: 77 }, { role: 'RV', x: 85, y: 74 },
+        { role: 'ZDM', x: 35, y: 57 }, { role: 'ZDM', x: 65, y: 57 }, { role: 'ZOM', x: 24, y: 37 }, { role: 'ZOM', x: 76, y: 37 },
+        { role: 'ST', x: 36, y: 18 }, { role: 'ST', x: 64, y: 18 }
+    ],
+    '4-2-4': [
+        { role: 'TW', x: 50, y: 91 }, { role: 'LV', x: 15, y: 74 }, { role: 'IV', x: 38, y: 77 }, { role: 'IV', x: 62, y: 77 }, { role: 'RV', x: 85, y: 74 },
+        { role: 'ZM', x: 36, y: 51 }, { role: 'ZM', x: 64, y: 51 },
+        { role: 'LF', x: 15, y: 24 }, { role: 'ST', x: 38, y: 18 }, { role: 'ST', x: 62, y: 18 }, { role: 'RF', x: 85, y: 24 }
+    ],
+    '4-1-4-1': [
+        { role: 'TW', x: 50, y: 91 }, { role: 'LV', x: 15, y: 74 }, { role: 'IV', x: 38, y: 77 }, { role: 'IV', x: 62, y: 77 }, { role: 'RV', x: 85, y: 74 },
+        { role: 'ZDM', x: 50, y: 60 }, { role: 'LM', x: 15, y: 42 }, { role: 'ZM', x: 38, y: 42 }, { role: 'ZM', x: 62, y: 42 }, { role: 'RM', x: 85, y: 42 },
+        { role: 'ST', x: 50, y: 17 }
+    ],
+    '4-1-2-1-2': [
+        { role: 'TW', x: 50, y: 91 }, { role: 'LV', x: 15, y: 74 }, { role: 'IV', x: 38, y: 77 }, { role: 'IV', x: 62, y: 77 }, { role: 'RV', x: 85, y: 74 },
+        { role: 'ZDM', x: 50, y: 60 }, { role: 'LM', x: 15, y: 45 }, { role: 'RM', x: 85, y: 45 }, { role: 'ZOM', x: 50, y: 33 },
+        { role: 'ST', x: 36, y: 18 }, { role: 'ST', x: 64, y: 18 }
+    ],
+    '4-1-2-1-2 Eng': [
+        { role: 'TW', x: 50, y: 91 }, { role: 'LV', x: 15, y: 74 }, { role: 'IV', x: 38, y: 77 }, { role: 'IV', x: 62, y: 77 }, { role: 'RV', x: 85, y: 74 },
+        { role: 'ZDM', x: 50, y: 60 }, { role: 'ZM', x: 30, y: 46 }, { role: 'ZM', x: 70, y: 46 }, { role: 'ZOM', x: 50, y: 33 },
+        { role: 'ST', x: 36, y: 18 }, { role: 'ST', x: 64, y: 18 }
+    ],
+    '4-5-1': [
+        { role: 'TW', x: 50, y: 91 }, { role: 'LV', x: 15, y: 74 }, { role: 'IV', x: 38, y: 77 }, { role: 'IV', x: 62, y: 77 }, { role: 'RV', x: 85, y: 74 },
+        { role: 'LM', x: 15, y: 48 }, { role: 'ZM', x: 50, y: 52 }, { role: 'RM', x: 85, y: 48 },
+        { role: 'ZOM', x: 32, y: 34 }, { role: 'ZOM', x: 68, y: 34 }, { role: 'ST', x: 50, y: 17 }
+    ],
+    '4-5-1 Offensiv': [
+        { role: 'TW', x: 50, y: 91 }, { role: 'LV', x: 15, y: 74 }, { role: 'IV', x: 38, y: 77 }, { role: 'IV', x: 62, y: 77 }, { role: 'RV', x: 85, y: 74 },
+        { role: 'LM', x: 15, y: 45 }, { role: 'ZM', x: 34, y: 48 }, { role: 'ZM', x: 50, y: 48 }, { role: 'ZM', x: 66, y: 48 }, { role: 'RM', x: 85, y: 45 },
+        { role: 'ST', x: 50, y: 17 }
+    ],
+    '4-3-2-1': [
+        { role: 'TW', x: 50, y: 91 }, { role: 'LV', x: 15, y: 74 }, { role: 'IV', x: 38, y: 77 }, { role: 'IV', x: 62, y: 77 }, { role: 'RV', x: 85, y: 74 },
+        { role: 'ZM', x: 26, y: 52 }, { role: 'ZM', x: 50, y: 55 }, { role: 'ZM', x: 74, y: 52 },
+        { role: 'ZOM', x: 33, y: 33 }, { role: 'ZOM', x: 67, y: 33 }, { role: 'ST', x: 50, y: 17 }
+    ],
+    '3-5-2': [
+        { role: 'TW', x: 50, y: 91 }, { role: 'IV', x: 24, y: 76 }, { role: 'IV', x: 50, y: 78 }, { role: 'IV', x: 76, y: 76 },
+        { role: 'LM', x: 12, y: 48 }, { role: 'ZDM', x: 36, y: 56 }, { role: 'ZOM', x: 50, y: 36 }, { role: 'ZDM', x: 64, y: 56 }, { role: 'RM', x: 88, y: 48 },
+        { role: 'ST', x: 36, y: 18 }, { role: 'ST', x: 64, y: 18 }
+    ],
+    '3-4-3': [
+        { role: 'TW', x: 50, y: 91 }, { role: 'IV', x: 24, y: 76 }, { role: 'IV', x: 50, y: 78 }, { role: 'IV', x: 76, y: 76 },
+        { role: 'LM', x: 13, y: 48 }, { role: 'ZM', x: 38, y: 50 }, { role: 'ZM', x: 62, y: 50 }, { role: 'RM', x: 87, y: 48 },
+        { role: 'LF', x: 20, y: 23 }, { role: 'ST', x: 50, y: 17 }, { role: 'RF', x: 80, y: 23 }
+    ],
+    '3-4-3 Raute': [
+        { role: 'TW', x: 50, y: 91 }, { role: 'IV', x: 24, y: 76 }, { role: 'IV', x: 50, y: 78 }, { role: 'IV', x: 76, y: 76 },
+        { role: 'ZDM', x: 50, y: 59 }, { role: 'LM', x: 14, y: 46 }, { role: 'RM', x: 86, y: 46 }, { role: 'ZOM', x: 50, y: 34 },
+        { role: 'LF', x: 20, y: 22 }, { role: 'ST', x: 50, y: 16 }, { role: 'RF', x: 80, y: 22 }
+    ],
+    '3-4-1-2': [
+        { role: 'TW', x: 50, y: 91 }, { role: 'IV', x: 24, y: 76 }, { role: 'IV', x: 50, y: 78 }, { role: 'IV', x: 76, y: 76 },
+        { role: 'LM', x: 13, y: 48 }, { role: 'ZM', x: 38, y: 52 }, { role: 'ZM', x: 62, y: 52 }, { role: 'RM', x: 87, y: 48 },
+        { role: 'ZOM', x: 50, y: 34 }, { role: 'ST', x: 36, y: 18 }, { role: 'ST', x: 64, y: 18 }
+    ],
+    '3-4-2-1': [
+        { role: 'TW', x: 50, y: 91 }, { role: 'IV', x: 24, y: 76 }, { role: 'IV', x: 50, y: 78 }, { role: 'IV', x: 76, y: 76 },
+        { role: 'LM', x: 13, y: 49 }, { role: 'ZM', x: 38, y: 52 }, { role: 'ZM', x: 62, y: 52 }, { role: 'RM', x: 87, y: 49 },
+        { role: 'ZOM', x: 34, y: 33 }, { role: 'ZOM', x: 66, y: 33 }, { role: 'ST', x: 50, y: 17 }
+    ],
+    '3-1-4-2': [
+        { role: 'TW', x: 50, y: 91 }, { role: 'IV', x: 24, y: 76 }, { role: 'IV', x: 50, y: 78 }, { role: 'IV', x: 76, y: 76 },
+        { role: 'ZDM', x: 50, y: 60 }, { role: 'LM', x: 13, y: 42 }, { role: 'ZM', x: 37, y: 42 }, { role: 'ZM', x: 63, y: 42 }, { role: 'RM', x: 87, y: 42 },
+        { role: 'ST', x: 36, y: 18 }, { role: 'ST', x: 64, y: 18 }
+    ],
     '5-3-2': [
-        { role: 'TW', x: 50, y: 90 }, { role: 'LV', x: 12, y: 66 }, { role: 'IV', x: 31, y: 75 }, { role: 'IV', x: 50, y: 77 }, { role: 'IV', x: 69, y: 75 }, { role: 'RV', x: 88, y: 66 },
-        { role: 'ZM', x: 28, y: 48 }, { role: 'ZDM', x: 50, y: 52 }, { role: 'ZM', x: 72, y: 48 },
-        { role: 'ST', x: 36, y: 20 }, { role: 'ST', x: 64, y: 20 }
+        { role: 'TW', x: 50, y: 91 }, { role: 'LV', x: 11, y: 67 }, { role: 'IV', x: 31, y: 76 }, { role: 'IV', x: 50, y: 78 }, { role: 'IV', x: 69, y: 76 }, { role: 'RV', x: 89, y: 67 },
+        { role: 'ZM', x: 28, y: 48 }, { role: 'ZM', x: 50, y: 51 }, { role: 'ZM', x: 72, y: 48 },
+        { role: 'ST', x: 36, y: 19 }, { role: 'ST', x: 64, y: 19 }
+    ],
+    '5-2-3': [
+        { role: 'TW', x: 50, y: 91 }, { role: 'LV', x: 11, y: 67 }, { role: 'IV', x: 31, y: 76 }, { role: 'IV', x: 50, y: 78 }, { role: 'IV', x: 69, y: 76 }, { role: 'RV', x: 89, y: 67 },
+        { role: 'ZM', x: 36, y: 50 }, { role: 'ZM', x: 64, y: 50 },
+        { role: 'LF', x: 20, y: 23 }, { role: 'ST', x: 50, y: 17 }, { role: 'RF', x: 80, y: 23 }
+    ],
+    '5-2-1-2': [
+        { role: 'TW', x: 50, y: 91 }, { role: 'LV', x: 11, y: 67 }, { role: 'IV', x: 31, y: 76 }, { role: 'IV', x: 50, y: 78 }, { role: 'IV', x: 69, y: 76 }, { role: 'RV', x: 89, y: 67 },
+        { role: 'ZM', x: 35, y: 51 }, { role: 'ZM', x: 65, y: 51 }, { role: 'ZOM', x: 50, y: 34 },
+        { role: 'ST', x: 36, y: 18 }, { role: 'ST', x: 64, y: 18 }
+    ],
+    '5-4-1': [
+        { role: 'TW', x: 50, y: 91 }, { role: 'LV', x: 11, y: 67 }, { role: 'IV', x: 31, y: 76 }, { role: 'IV', x: 50, y: 78 }, { role: 'IV', x: 69, y: 76 }, { role: 'RV', x: 89, y: 67 },
+        { role: 'LM', x: 15, y: 44 }, { role: 'ZM', x: 38, y: 46 }, { role: 'ZM', x: 62, y: 46 }, { role: 'RM', x: 85, y: 44 },
+        { role: 'ST', x: 50, y: 18 }
+    ],
+    '5-4-1 Raute': [
+        { role: 'TW', x: 50, y: 91 }, { role: 'LV', x: 11, y: 67 }, { role: 'IV', x: 31, y: 76 }, { role: 'IV', x: 50, y: 78 }, { role: 'IV', x: 69, y: 76 }, { role: 'RV', x: 89, y: 67 },
+        { role: 'ZDM', x: 50, y: 58 }, { role: 'LM', x: 15, y: 44 }, { role: 'RM', x: 85, y: 44 }, { role: 'ZOM', x: 50, y: 33 },
+        { role: 'ST', x: 50, y: 17 }
     ]
 };
 
-const TACTIC_PRESETS = {
-    'gegenpressing': { formation: '4-3-3', buildUp: 'Konter', defense: 'Hohes Pressing (75)' },
-    'tikitaka': { formation: '4-2-3-1', buildUp: 'Kurzpassspiel', defense: 'Hohes Pressing (75)' },
-    'fluegelspiel': { formation: '4-4-2', buildUp: 'Ausgewogen', defense: 'Ausgewogen (50)' },
-    'konter': { formation: '5-3-2', buildUp: 'Konter', defense: 'Tief stehen (30)' },
-    'parkbus': { formation: '5-3-2', buildUp: 'Ausgewogen', defense: 'Tief stehen (30)' }
+// EA FC Spielerrollen & Schwerpunkte je Position
+const EAFC_ROLES_AND_FOCUS = {
+    'TW': {
+        roles: ['Torwart', 'Mitspielender Torwart'],
+        focuses: ['Verteidigen', 'Ausgewogen']
+    },
+    'IV': {
+        roles: ['Verteidiger', 'Stopper', 'Ballspielender Verteidiger'],
+        focuses: ['Verteidigen', 'Ausgewogen', 'Aufbau']
+    },
+    'LV': {
+        roles: ['Außenverteidiger', 'Flügelverteidiger', 'Offensiver Flügelverteidiger', 'Falscher Verteidiger'],
+        focuses: ['Verteidigen', 'Ausgewogen', 'Unterstützen', 'Angriff']
+    },
+    'RV': {
+        roles: ['Außenverteidiger', 'Flügelverteidiger', 'Offensiver Flügelverteidiger', 'Falscher Verteidiger'],
+        focuses: ['Verteidigen', 'Ausgewogen', 'Unterstützen', 'Angriff']
+    },
+    'ZDM': {
+        roles: ['Abräumer', 'Tiefliegender Spielmacher', 'Zentraler Mittelfeldspieler', 'Box-to-Box'],
+        focuses: ['Verteidigen', 'Ausgewogen', 'Aufbau', 'Unterstützen']
+    },
+    'ZM': {
+        roles: ['Box-to-Box', 'Abräumer', 'Tiefliegender Spielmacher', 'Spielmacher', 'Halbflügel'],
+        focuses: ['Verteidigen', 'Ausgewogen', 'Unterstützen', 'Angriff']
+    },
+    'ZOM': {
+        roles: ['Spielmacher', 'Schattenstürmer', 'Halbflügel', 'Klassischer Zehner'],
+        focuses: ['Ausgewogen', 'Umherstreifen', 'Angriff', 'Aufbau']
+    },
+    'LM': {
+        roles: ['Flügelspieler', 'Breiter Mittelfeldspieler', 'Innenstürmer', 'Breiter Spielmacher'],
+        focuses: ['Verteidigen', 'Ausgewogen', 'Unterstützen', 'Angriff']
+    },
+    'RM': {
+        roles: ['Flügelspieler', 'Breiter Mittelfeldspieler', 'Innenstürmer', 'Breiter Spielmacher'],
+        focuses: ['Verteidigen', 'Ausgewogen', 'Unterstützen', 'Angriff']
+    },
+    'LF': {
+        roles: ['Flügelspieler', 'Innenstürmer', 'Breiter Spielmacher'],
+        focuses: ['Ausgewogen', 'Unterstützen', 'Angriff', 'Umherstreifen']
+    },
+    'RF': {
+        roles: ['Flügelspieler', 'Innenstürmer', 'Breiter Spielmacher'],
+        focuses: ['Ausgewogen', 'Unterstützen', 'Angriff', 'Umherstreifen']
+    },
+    'ST': {
+        roles: ['Stoßstürmer', 'Knipser', 'Zielspieler', 'Falsche 9'],
+        focuses: ['Angriff', 'Ausgewogen', 'Unterstützen', 'Abgeschlossen']
+    }
 };
 
 const POS_SORT_ORDER = {
     'TW': 1, 'IV': 2, 'LV': 3, 'RV': 4, 'ZDM': 5, 'ZM': 6, 'ZOM': 7, 'LM': 8, 'RM': 9, 'LF': 10, 'RF': 11, 'ST': 12
 };
-
 // ==========================================
 // 2. GRAFIK-ENGINE (STUDIO-AVATARE, 3D-GEBÄUDE & PANORAMEN)
 // ==========================================
@@ -1867,6 +2077,7 @@ function getPersonAvatarSVG(seedInput, outfitType) {
         hairSVG +
         '</svg>';
 }
+
 function getCampLandscapeSVG(scenery) {
     if (scenery === 'alps') {
         return '<svg viewBox="0 0 360 142" xmlns="http://w3.org">' +
@@ -1927,20 +2138,17 @@ function getCampLandscapeSVG(scenery) {
             '<rect x="20" y="52" width="6" height="6" fill="#fde047"/><rect x="31" y="52" width="6" height="6" fill="#ffffff"/><rect x="41" y="52" width="6" height="6" fill="#fde047"/>' +
             '<rect x="20" y="64" width="6" height="6" fill="#ffffff"/><rect x="31" y="64" width="6" height="6" fill="#fde047"/><rect x="41" y="64" width="6" height="6" fill="#ffffff"/>' +
             '<rect x="20" y="76" width="6" height="6" fill="#fde047"/><rect x="41" y="76" width="6" height="6" fill="#fde047"/>' +
-
             '<rect x="58" y="22" width="46" height="84" fill="#0f172a" stroke="#334155" stroke-width="0.9"/>' +
             '<rect x="65" y="29" width="7" height="7" fill="#fde047"/><rect x="77" y="29" width="7" height="7" fill="#ffffff"/><rect x="89" y="29" width="7" height="7" fill="#fde047"/>' +
             '<rect x="65" y="41" width="7" height="7" fill="#ffffff"/><rect x="77" y="41" width="7" height="7" fill="#ffffff"/><rect x="89" y="41" width="7" height="7" fill="#fde047"/>' +
             '<rect x="65" y="53" width="7" height="7" fill="#fde047"/><rect x="77" y="53" width="7" height="7" fill="#fde047"/><rect x="89" y="53" width="7" height="7" fill="#ffffff"/>' +
             '<rect x="65" y="65" width="7" height="7" fill="#ffffff"/><rect x="89" y="65" width="7" height="7" fill="#fde047"/>' +
             '<rect x="77" y="77" width="7" height="7" fill="#fde047"/><rect x="89" y="77" width="7" height="7" fill="#ffffff"/>' +
-
             '<rect x="110" y="34" width="42" height="72" fill="#1e293b"/>' +
             '<rect x="116" y="41" width="7" height="7" fill="#fde047"/><rect x="128" y="41" width="7" height="7" fill="#fde047"/><rect x="139" y="41" width="7" height="7" fill="#ffffff"/>' +
             '<rect x="116" y="53" width="7" height="7" fill="#ffffff"/><rect x="139" y="53" width="7" height="7" fill="#ffffff"/>' +
             '<rect x="116" y="65" width="7" height="7" fill="#fde047"/><rect x="128" y="65" width="7" height="7" fill="#ffffff"/><rect x="139" y="65" width="7" height="7" fill="#fde047"/>' +
             '<rect x="128" y="77" width="7" height="7" fill="#fde047"/>' +
-
             '<rect x="158" y="14" width="54" height="92" fill="#0f172a" stroke="#334155" stroke-width="1.1"/>' +
             '<line x1="185" y1="4" x2="185" y2="14" stroke="#94a3b8" stroke-width="2.2"/><circle cx="185" cy="4" r="2.2" fill="#ef4444"/>' +
             '<rect x="165" y="21" width="8" height="7" fill="#ffffff"/><rect x="178" y="21" width="8" height="7" fill="#fde047"/><rect x="191" y="21" width="8" height="7" fill="#ffffff"/><rect x="201" y="21" width="6" height="7" fill="#ffffff"/>' +
@@ -1949,18 +2157,15 @@ function getCampLandscapeSVG(scenery) {
             '<rect x="165" y="57" width="8" height="7" fill="#fde047"/><rect x="178" y="57" width="8" height="7" fill="#ffffff"/><rect x="201" y="57" width="6" height="7" fill="#ffffff"/>' +
             '<rect x="178" y="69" width="8" height="7" fill="#fde047"/><rect x="191" y="69" width="8" height="7" fill="#fde047"/>' +
             '<rect x="165" y="81" width="8" height="7" fill="#ffffff"/><rect x="201" y="81" width="6" height="7" fill="#fde047"/>' +
-
             '<rect x="218" y="32" width="44" height="74" fill="#1e293b"/>' +
             '<rect x="225" y="39" width="7" height="7" fill="#fde047"/><rect x="237" y="39" width="7" height="7" fill="#ffffff"/><rect x="249" y="39" width="7" height="7" fill="#ffffff"/>' +
             '<rect x="225" y="51" width="7" height="7" fill="#ffffff"/><rect x="237" y="51" width="7" height="7" fill="#fde047"/><rect x="249" y="51" width="7" height="7" fill="#fde047"/>' +
             '<rect x="225" y="63" width="7" height="7" fill="#ffffff"/><rect x="249" y="63" width="7" height="7" fill="#fde047"/>' +
             '<rect x="237" y="75" width="7" height="7" fill="#fde047"/>' +
-
             '<rect x="268" y="44" width="78" height="62" fill="#0f172a"/>' +
             '<rect x="275" y="51" width="7" height="6" fill="#fde047"/><rect x="288" y="51" width="7" height="6" fill="#ffffff"/><rect x="301" y="51" width="7" height="6" fill="#fde047"/><rect x="314" y="51" width="7" height="6" fill="#ffffff"/><rect x="327" y="51" width="7" height="6" fill="#fde047"/>' +
             '<rect x="275" y="63" width="7" height="6" fill="#ffffff"/><rect x="301" y="63" width="7" height="6" fill="#ffffff"/><rect x="327" y="63" width="7" height="6" fill="#fde047"/>' +
             '<rect x="288" y="75" width="7" height="6" fill="#fde047"/><rect x="314" y="75" width="7" height="6" fill="#fde047"/>' +
-
             '<rect y="102" width="360" height="40" fill="#064e3b"/>' +
             '<polygon points="56,106 304,106 320,136 40,136" fill="#10b981" stroke="#ffffff" stroke-width="1.6"/>' +
             '<line x1="180" y1="106" x2="180" y2="136" stroke="#ffffff" stroke-width="1.5"/>' +
@@ -1982,7 +2187,6 @@ function getCampLandscapeSVG(scenery) {
             '</svg>';
     }
 }
-
 function getInfraVisualSVG(key, level) {
     const c = getClubColors();
     const lvl = Math.max(0, Math.min(5, level || 0));
@@ -2246,11 +2450,12 @@ function createDefaultState() {
         freeAgentsUsed: 0,
         transfers: [],
         tactics: {
-            preset: 'custom',
             formation: '4-3-3',
             buildUp: 'Ausgewogen',
-            defense: 'Ausgewogen (50)',
+            defenseDepth: 50,
             startingXI: [null, null, null, null, null, null, null, null, null, null, null],
+            slotRoles: ['', '', '', '', '', '', '', '', '', '', ''],
+            slotFocuses: ['', '', '', '', '', '', '', '', '', '', ''],
             bench: [null, null, null, null, null, null, null],
             matchSubs: []
         },
@@ -2261,12 +2466,12 @@ function createDefaultState() {
         },
         finances: {
             scoutPool: 0,
-            sponsorCredit: 0,
+            visualBalance: 0,
             totalIncome: 0,
             totalExpense: 0,
             ledger: [],
-            activeSponsors: [],
-            sponsorOffers: []
+            activeSponsorsByCat: {},
+            sponsorOffersByCat: {}
         },
         staff: {
             activeDept: 'Führung & Verwaltung',
@@ -2287,12 +2492,33 @@ function createDefaultState() {
 
 let state = createDefaultState();
 
+// Findet beliebige Arrays in einer älteren JSON-Datei (für Spieler, Saisonziele & Transfers)
+function findArrayInParsed(parsed, candidateArrays, matcherFn) {
+    for (let arr of candidateArrays) {
+        if (Array.isArray(arr) && arr.length > 0) return arr;
+    }
+    let found = [];
+    Object.values(parsed).forEach(val => {
+        if (found.length > 0) return;
+        if (Array.isArray(val) && val.length > 0 && matcherFn(val[0])) {
+            found = val;
+        } else if (val && typeof val === 'object') {
+            Object.values(val).forEach(subVal => {
+                if (found.length === 0 && Array.isArray(subVal) && subVal.length > 0 && matcherFn(subVal[0])) {
+                    found = subVal;
+                }
+            });
+        }
+    });
+    return found;
+}
+
 // Übersetzt sowohl das alte "club"-Format (z.B. 1. FC Stendal) als auch das neue Format zu 100 % verlustfrei!
 function normalizeLoadedData(parsed) {
     const def = createDefaultState();
     const res = Object.assign({}, def, parsed);
 
-    // 1. Altes "club"-Objekt unterstützen (z.B. 1. FC Stendal)
+    // 1. Altes "club"-Objekt unterstützen (1. FC Stendal)
     if (parsed.club && typeof parsed.club === 'object') {
         if (parsed.club.name) res.clubName = parsed.club.name;
         if (parsed.club.league) res.league = parsed.club.league;
@@ -2326,52 +2552,69 @@ function normalizeLoadedData(parsed) {
     }
 
     if (!Array.isArray(res.manager.history)) res.manager.history = [];
-    if (Array.isArray(pm.goals) && (!Array.isArray(parsed.goals) || parsed.goals.length === 0)) {
-        res.goals = pm.goals;
-    }
-    if (Array.isArray(pm.trophies) && (!Array.isArray(parsed.trophies) || parsed.trophies.length === 0)) {
-        res.trophies = pm.trophies;
-    }
-    if (!Array.isArray(res.goals)) res.goals = def.goals;
-    if (!Array.isArray(res.trophies)) res.trophies = [];
 
-    // 3. Finanzen & alter scoutDeductionPool / toolBudget
+    // 3. Saisonziele aus allen Ebenen rekonstruieren (1. FC Stendal!)
+    const rawGoals = findArrayInParsed(parsed, [
+        parsed.goals,
+        pm.goals,
+        parsed.club && parsed.club.goals,
+        parsed.seasonGoals,
+        pm.seasonGoals
+    ], item => item && typeof item === 'object' && (item.text || item.title || item.description || item.goal) && !item.pos);
+
+    if (rawGoals.length > 0) {
+        res.goals = rawGoals.map((g, idx) => {
+            const rawType = String(g.type || g.source || g.category || '').toLowerCase();
+            const isEafc = rawType.indexOf('eafc') !== -1 || rawType.indexOf('ea') !== -1 || rawType.indexOf('board') !== -1 || rawType.indexOf('vorstand') !== -1;
+            return {
+                id: g.id || (Date.now() + idx),
+                type: isEafc ? 'eafc' : 'tool',
+                text: g.text || g.title || g.description || g.goal || 'Saisonziel',
+                done: Boolean(g.done || g.completed || g.achieved)
+            };
+        });
+    } else {
+        res.goals = def.goals;
+    }
+
+    // Trophäen
+    const rawTrophies = findArrayInParsed(parsed, [
+        parsed.trophies,
+        pm.trophies,
+        parsed.club && parsed.club.trophies
+    ], item => item && typeof item === 'object' && (item.title || item.name) && (item.svgType || item.season || item.trophyType));
+    res.trophies = Array.isArray(rawTrophies) ? rawTrophies : [];
+
+    // 4. Finanzen (Visuelles Vereinskonto & separater Scout-Pool)
     res.finances = Object.assign({}, def.finances, parsed.finances || {});
     if (parsed.club && typeof parsed.club === 'object') {
         if (typeof parsed.club.scoutDeductionPool === 'number' && !res.finances.scoutPool) {
             res.finances.scoutPool = parsed.club.scoutDeductionPool;
         }
-        if (typeof parsed.club.toolBudget === 'number' && parsed.club.toolBudget > 0 && !res.finances.sponsorCredit) {
-            res.finances.sponsorCredit = parsed.club.toolBudget;
+        if (typeof parsed.club.toolBudget === 'number' && res.finances.visualBalance === 0) {
+            res.finances.visualBalance = parsed.club.toolBudget;
         }
     }
     if (!Array.isArray(res.finances.ledger)) res.finances.ledger = [];
-    if (!Array.isArray(res.finances.activeSponsors)) res.finances.activeSponsors = [];
-    if (!Array.isArray(res.finances.sponsorOffers)) res.finances.sponsorOffers = [];
+    if (!res.finances.activeSponsorsByCat || typeof res.finances.activeSponsorsByCat !== 'object') {
+        res.finances.activeSponsorsByCat = {};
+    }
+    if (!res.finances.sponsorOffersByCat || typeof res.finances.sponsorOffersByCat !== 'object') {
+        res.finances.sponsorOffersByCat = {};
+    }
 
-    // Gesamteinnahmen / Ausgaben aus Ledger rekonstruieren, falls 0
     if (res.finances.ledger.length > 0 && res.finances.totalIncome === 0 && res.finances.totalExpense === 0) {
         res.finances.ledger.forEach(item => {
-            if (item.type === 'income') res.finances.totalIncome += (item.amount || 0);
-            else if (item.type === 'expense') res.finances.totalExpense += (item.amount || 0);
+            if (item.type === 'income' || item.type === 'income_visual' || item.type === 'income_scout') {
+                res.finances.totalIncome += (item.amount || 0);
+            } else if (item.type === 'expense' || item.type === 'expense_scout') {
+                res.finances.totalExpense += (item.amount || 0);
+            }
         });
     }
 
-    // 4. Taktik, Kader, Transfers & Trainingslager
-    res.tactics = Object.assign({}, def.tactics, parsed.tactics || {});
-    if (!Array.isArray(res.tactics.startingXI) || res.tactics.startingXI.length !== 11) {
-        res.tactics.startingXI = def.tactics.startingXI;
-    }
-    if (!Array.isArray(res.tactics.bench) || res.tactics.bench.length !== 7) {
-        res.tactics.bench = def.tactics.bench;
-    }
-    if (!Array.isArray(res.tactics.matchSubs)) res.tactics.matchSubs = [];
-
-    res.camps = Object.assign({}, def.camps, parsed.camps || {});
-
-    // Findet deine Spielerliste automatisch (egal ob unter squad, players, club.squad, etc.)
-    let rawPlayers = [];
-    const candidateArrays = [
+    // 5. Spieler-Kader aus allen Ebenen rekonstruieren (inkl. Henrik Friis & alle Felder!)
+    const rawPlayers = findArrayInParsed(parsed, [
         parsed.squad,
         parsed.players,
         parsed.roster,
@@ -2379,26 +2622,7 @@ function normalizeLoadedData(parsed) {
         parsed.club && parsed.club.players,
         parsed.squad && parsed.squad.players,
         parsed.squad && parsed.squad.list
-    ];
-    for (let arr of candidateArrays) {
-        if (Array.isArray(arr) && arr.length > 0) {
-            rawPlayers = arr;
-            break;
-        }
-    }
-    if (rawPlayers.length === 0) {
-        Object.values(parsed).forEach(val => {
-            if (Array.isArray(val) && val.length > 0 && val[0] && val[0].name && val[0].pos) {
-                rawPlayers = val;
-            } else if (val && typeof val === 'object') {
-                Object.values(val).forEach(subVal => {
-                    if (Array.isArray(subVal) && subVal.length > 0 && subVal[0] && subVal[0].name && subVal[0].pos) {
-                        rawPlayers = subVal;
-                    }
-                });
-            }
-        });
-    }
+    ], item => item && typeof item === 'object' && item.name && item.pos);
 
     res.squad = rawPlayers.map((p, idx) => ({
         id: p.id || (Date.now() + idx),
@@ -2416,24 +2640,59 @@ function normalizeLoadedData(parsed) {
         customPhoto: p.customPhoto || ''
     }));
 
+    // 6. Bereits getätigte Transfers rekonstruieren (Käufe, Verkäufe, Jugendspieler, Leihen!)
+    const rawTransfers = findArrayInParsed(parsed, [
+        parsed.transfers,
+        parsed.transferHistory,
+        parsed.club && parsed.club.transfers,
+        parsed.club && parsed.club.transferHistory,
+        parsed.squad && parsed.squad.transfers
+    ], item => item && typeof item === 'object' && (item.type || item.transferType) && (item.name || item.playerName));
 
-    if (!Array.isArray(res.squad)) res.squad = [];
-    res.squad.forEach(p => {
-        if (typeof p.apps !== 'number') p.apps = 0;
-        if (typeof p.load !== 'number') p.load = 10;
-        if (typeof p.injuryGames !== 'number') p.injuryGames = 0;
-        if (!p.hierarchy) p.hierarchy = 'regular';
-        if (!p.avatarSeed) p.avatarSeed = p.name + '_' + p.id;
-    });
-    if (!Array.isArray(res.transfers)) res.transfers = [];
+    res.transfers = rawTransfers.map((t, idx) => ({
+        id: t.id || (Date.now() + 5000 + idx),
+        season: t.season || getSeasonString(res.seasonStartYear),
+        type: t.type || t.transferType || 'Transfer',
+        pos: t.pos || t.position || 'ZM',
+        rating: Number(t.rating || t.ovr || 66),
+        age: Number(t.age || 22),
+        name: t.name || t.playerName || 'Spieler',
+        club: t.club || t.partnerClub || t.fromClub || t.toClub || '-',
+        fee: Number(t.fee || t.amount || t.sum || 0)
+    }));
 
-    // 5. Personal
+    // 7. Taktik, Rollen, Schwerpunkte & Defensiv-Höhe (Schieberegler)
+    res.tactics = Object.assign({}, def.tactics, parsed.tactics || {});
+    if (!FORMATIONS[res.tactics.formation]) res.tactics.formation = '4-3-3';
+    if (typeof res.tactics.defenseDepth !== 'number') {
+        const oldDef = String(res.tactics.defense || '');
+        if (oldDef.indexOf('75') !== -1) res.tactics.defenseDepth = 75;
+        else if (oldDef.indexOf('30') !== -1) res.tactics.defenseDepth = 30;
+        else res.tactics.defenseDepth = 50;
+    }
+    if (!Array.isArray(res.tactics.startingXI) || res.tactics.startingXI.length !== 11) {
+        res.tactics.startingXI = def.tactics.startingXI;
+    }
+    if (!Array.isArray(res.tactics.slotRoles) || res.tactics.slotRoles.length !== 11) {
+        res.tactics.slotRoles = def.tactics.slotRoles;
+    }
+    if (!Array.isArray(res.tactics.slotFocuses) || res.tactics.slotFocuses.length !== 11) {
+        res.tactics.slotFocuses = def.tactics.slotFocuses;
+    }
+    if (!Array.isArray(res.tactics.bench) || res.tactics.bench.length !== 7) {
+        res.tactics.bench = def.tactics.bench;
+    }
+    if (!Array.isArray(res.tactics.matchSubs)) res.tactics.matchSubs = [];
+
+    res.camps = Object.assign({}, def.camps, parsed.camps || {});
+
+    // 8. Personal
     res.staff = Object.assign({}, def.staff, parsed.staff || {});
     if (!res.staff.activeDept) res.staff.activeDept = 'Führung & Verwaltung';
     if (!res.staff.hired || typeof res.staff.hired !== 'object') res.staff.hired = {};
     if (!res.staff.candidates || typeof res.staff.candidates !== 'object') res.staff.candidates = {};
 
-    // 6. Stadion & Infrastruktur
+    // 9. Stadion & Infrastruktur
     res.stadium = Object.assign({}, def.stadium, parsed.stadium || {});
     if (Array.isArray(parsed.stadiumBlocks) && parsed.stadiumBlocks.length === 30) {
         res.stadium.blocks = parsed.stadiumBlocks;
@@ -2451,7 +2710,7 @@ function normalizeLoadedData(parsed) {
     res.infra.levels = mergedLvls;
     if (!Array.isArray(res.infra.constructions)) res.infra.constructions = [];
 
-    // 7. Saison-Leistungskurve rückwirkend aufbauen
+    // 10. Saison-Leistungskurve rückwirkend aufbauen
     if (!Array.isArray(res.seasonResults)) res.seasonResults = [];
     const cs = res.manager.clubStats;
     const totalRecorded = (cs.wins || 0) + (cs.draws || 0) + (cs.losses || 0);
@@ -2537,7 +2796,7 @@ function resetStaffAndCostsForNewSystem() {
     const keptLedger = [];
     (state.finances.ledger || []).forEach(entry => {
         const desc = String(entry.desc || '');
-        if (entry.type === 'expense' && (desc.indexOf('Einstellung:') === 0 || desc.indexOf('Gehälter (') === 0)) {
+        if ((entry.type === 'expense' || entry.type === 'expense_scout') && (desc.indexOf('Einstellung:') === 0 || desc.indexOf('Gehälter (') === 0)) {
             refunded += (entry.amount || 0);
         } else {
             keptLedger.push(entry);
@@ -2547,14 +2806,15 @@ function resetStaffAndCostsForNewSystem() {
     state.finances.ledger = keptLedger;
     state.finances.totalExpense = Math.max(0, (state.finances.totalExpense || 0) - refunded);
     state.finances.scoutPool = Math.max(0, (state.finances.scoutPool || 0) - refunded);
+    state.finances.visualBalance = (state.finances.visualBalance || 0) + refunded;
     state.staff.hired = {};
     refreshStaffCandidates(true);
     saveState();
     updateAllUI();
-    alert('Personal zurückgesetzt! ' + formatMoney(refunded) + ' an Einstellungs-Kosten wurden im Kontoauszug & Scout-Pool zurückgerechnet. Du kannst deine Mitarbeiter jetzt nach dem neuen Gebäude-Stufensystem neu einstellen.');
+    alert('Personal zurückgesetzt! ' + formatMoney(refunded) + ' an Einstellungs-Kosten wurden im Kontoauszug & Scout-Pool zurückgerechnet.');
 }
 // ==========================================
-// 4. HILFSFUNKTIONEN & FINANZEN-LOGIK
+// 4. HILFSFUNKTIONEN & KORREKTE FINANZEN-LOGIK
 // ==========================================
 function formatMoney(num) {
     return Math.round(num || 0).toLocaleString('de-DE') + ' €';
@@ -2631,77 +2891,79 @@ function jumpToBuilding(buildingKey) {
     }
 }
 
+// Ausgaben: Erhöhen den offenen EA FC Scout-Abzugs-Pool & belasten das visuelle Vereinskonto
 function recordExpense(desc, amount) {
     const val = Math.max(0, Math.round(amount));
     if (val <= 0) return;
 
     state.finances.totalExpense += val;
-    let remainingToScout = val;
-
-    if (state.finances.sponsorCredit > 0) {
-        if (state.finances.sponsorCredit >= remainingToScout) {
-            state.finances.sponsorCredit -= remainingToScout;
-            remainingToScout = 0;
-        } else {
-            remainingToScout -= state.finances.sponsorCredit;
-            state.finances.sponsorCredit = 0;
-        }
-    }
-
-    if (remainingToScout > 0) {
-        state.finances.scoutPool += remainingToScout;
-    }
+    state.finances.visualBalance -= val;
+    state.finances.scoutPool += val;
 
     state.finances.ledger.unshift({
         id: 'led_' + Date.now() + '_' + Math.floor(Math.random() * 9999),
         time: 'Saison ' + getSeasonString(state.seasonStartYear) + ' · ST ' + state.matchday,
         desc: desc,
-        type: 'expense',
+        type: 'expense_scout',
         amount: val
     });
 }
 
-function recordIncome(desc, amount) {
+// Normale Einnahmen (Sponsoren, Spieltag, Prämien): NUR visuell aufs Vereinskonto – KEIN Scout-Pool-Abzug!
+function recordVisualIncome(desc, amount) {
     const val = Math.max(0, Math.round(amount));
     if (val <= 0) return;
 
     state.finances.totalIncome += val;
-    state.finances.sponsorCredit += val;
+    state.finances.visualBalance += val;
 
     state.finances.ledger.unshift({
         id: 'led_' + Date.now() + '_' + Math.floor(Math.random() * 9999),
         time: 'Saison ' + getSeasonString(state.seasonStartYear) + ' · ST ' + state.matchday,
         desc: desc,
-        type: 'income',
+        type: 'income_visual',
         amount: val
     });
 }
 
-// Einzelne Buchung im Kontoauszug entfernen & Betrag sauber zurückrechnen
+// Scout-Pool-Gutschrift (NUR bei Spielerverkaufs-Ablöse oder expliziter manueller Buchung!)
+function recordScoutPoolCredit(desc, amount) {
+    const val = Math.max(0, Math.round(amount));
+    if (val <= 0) return;
+
+    state.finances.totalIncome += val;
+    state.finances.visualBalance += val;
+    state.finances.scoutPool = Math.max(0, state.finances.scoutPool - val);
+
+    state.finances.ledger.unshift({
+        id: 'led_' + Date.now() + '_' + Math.floor(Math.random() * 9999),
+        time: 'Saison ' + getSeasonString(state.seasonStartYear) + ' · ST ' + state.matchday,
+        desc: desc,
+        type: 'income_scout',
+        amount: val
+    });
+}
+
+// Einzelne Buchung im Kontoauszug entfernen & exakt zurückrechnen
 function deleteLedgerEntry(index) {
     const entry = state.finances.ledger[index];
     if (!entry) return;
     if (!confirm('Buchung "' + entry.desc + '" (' + formatMoney(entry.amount) + ') wirklich löschen und den Betrag zurückrechnen?')) return;
 
     const val = entry.amount || 0;
-    if (entry.type === 'expense') {
+    if (entry.type === 'expense_scout' || entry.type === 'expense') {
         state.finances.totalExpense = Math.max(0, (state.finances.totalExpense || 0) - val);
-        if ((state.finances.scoutPool || 0) >= val) {
-            state.finances.scoutPool -= val;
-        } else {
-            const rest = val - (state.finances.scoutPool || 0);
-            state.finances.scoutPool = 0;
-            state.finances.sponsorCredit = (state.finances.sponsorCredit || 0) + rest;
-        }
-    } else if (entry.type === 'income') {
+        state.finances.visualBalance += val;
+        state.finances.scoutPool = Math.max(0, (state.finances.scoutPool || 0) - val);
+    } else if (entry.type === 'income_scout') {
         state.finances.totalIncome = Math.max(0, (state.finances.totalIncome || 0) - val);
-        if ((state.finances.sponsorCredit || 0) >= val) {
-            state.finances.sponsorCredit -= val;
-        } else {
-            const rest = val - (state.finances.sponsorCredit || 0);
-            state.finances.sponsorCredit = 0;
-            state.finances.scoutPool = (state.finances.scoutPool || 0) + rest;
-        }
+        state.finances.visualBalance -= val;
+        state.finances.scoutPool = (state.finances.scoutPool || 0) + val;
+    } else if (entry.type === 'income_visual' || entry.type === 'income') {
+        state.finances.totalIncome = Math.max(0, (state.finances.totalIncome || 0) - val);
+        state.finances.visualBalance -= val;
+    } else if (entry.type === 'info') {
+        state.finances.scoutPool = (state.finances.scoutPool || 0) + val;
     }
 
     state.finances.ledger.splice(index, 1);
@@ -2737,8 +2999,9 @@ function addManualTransaction() {
         alert('Bitte Verwendungszweck und positiven Betrag eingeben.');
         return;
     }
-    if (type === 'expense') recordExpense(desc, amount);
-    else recordIncome(desc, amount);
+    if (type === 'expense_scout') recordExpense(desc, amount);
+    else if (type === 'income_scout') recordScoutPoolCredit(desc, amount);
+    else recordVisualIncome(desc, amount);
 
     document.getElementById('manDesc').value = '';
     document.getElementById('manAmount').value = '';
@@ -2831,7 +3094,7 @@ function applyCareerSetup() {
         state.manager.contractEndYear = year + 3;
     }
 
-    if (state.finances.sponsorOffers.length === 0) {
+    if (Object.keys(state.finances.sponsorOffersByCat || {}).length === 0) {
         generateNewSponsorOffers(false);
     }
     if (Object.keys(state.staff.candidates).length === 0) {
@@ -2915,7 +3178,7 @@ function calculateBoardSatisfaction() {
     score += goalsDone * 6;
     if (state.finances.scoutPool > 1500000) score -= 12;
     else if (state.finances.scoutPool > 500000) score -= 5;
-    if (state.finances.sponsorCredit > 200000) score += 5;
+    if (state.finances.visualBalance > 200000) score += 5;
 
     score = Math.max(15, Math.min(100, score));
     let label = 'Zufrieden';
@@ -3109,11 +3372,11 @@ function uploadSaveFile() {
 
         try {
             state = normalizeLoadedData(data);
-            if (state.finances.sponsorOffers.length === 0) generateNewSponsorOffers(false);
+            if (Object.keys(state.finances.sponsorOffersByCat || {}).length === 0) generateNewSponsorOffers(false);
             if (Object.keys(state.staff.candidates).length === 0) refreshStaffCandidates(false);
             saveState();
             updateAllUI();
-            alert('Spielstand für "' + state.clubName + '" (Spieltag ' + state.matchday + ') erfolgreich geladen!');
+            alert('Spielstand für "' + state.clubName + '" (' + state.squad.length + ' Spieler, ' + state.transfers.length + ' Transfers, ' + state.goals.length + ' Ziele) erfolgreich geladen!');
         } catch (err) {
             console.error(err);
             alert('Fehler beim Übernehmen des Spielstands: ' + err.message);
@@ -3295,6 +3558,14 @@ function setPlayerHierarchy(id, newHier) {
         }
     }
     p.hierarchy = newHier;
+    saveState();
+    updateAllUI();
+}
+
+function setPlayerContractRole(id, newRole) {
+    const p = state.squad.find(x => x.id === id);
+    if (!p) return;
+    p.role = newRole;
     saveState();
     updateAllUI();
 }
@@ -3488,10 +3759,11 @@ function executeTransfer() {
         state.freeAgentsUsed = (state.freeAgentsUsed || 0) + 1;
     }
 
+    // Spielerverkauf reduziert den Scout-Abzugs-Pool; Spielerkauf & Abfindung erhöhen ihn
     if (type === 'Spielerkauf') {
         if (fee > 0) recordExpense('Transferkauf: ' + playerName + ' (' + club + ')', fee);
     } else if (type === 'Spielerverkauf') {
-        if (fee > 0) recordIncome('Transferverkauf: ' + playerName + ' (an ' + club + ')', fee);
+        if (fee > 0) recordScoutPoolCredit('Transferverkauf: ' + playerName + ' (an ' + club + ')', fee);
     } else if (type === 'Vertragsauflösung') {
         if (fee > 0) recordExpense('Vertragsauflösung Abfindung: ' + playerName, fee);
     }
@@ -3586,11 +3858,11 @@ function recordPrepMatchResult(matchIdx, res) {
         const wins = state.prepTournament.matches.filter(x => x.result === 'W').length;
         const wonTrophy = (m.result === 'W' && wins >= 2);
         const payout = wonTrophy ? state.prepTournament.prize : Math.round(state.prepTournament.prize * 0.45);
-        recordIncome('Preisgeld Vorbereitungsturnier (' + (wonTrophy ? 'Turniersieg!' : 'Teilnahme') + ')', payout);
+        recordVisualIncome('Preisgeld Vorbereitungsturnier (' + (wonTrophy ? 'Turniersieg!' : 'Teilnahme') + ')', payout);
         if (wonTrophy) {
             state.manager.reputation = Math.min(100, (state.manager.reputation || 10) + 2);
         }
-        alert('Vorbereitungsturnier abgeschlossen! Du erhältst ' + formatMoney(payout) + ' Preisgeld.');
+        alert('Vorbereitungsturnier abgeschlossen! Du erhältst ' + formatMoney(payout) + ' Preisgeld (visuell aufs Vereinskonto).');
     }
     saveState();
     updateAllUI();
@@ -3644,37 +3916,48 @@ function bookTrainingCamp(campId, seasonPeriod) {
     alert('Trainingslager "' + camp.name + '" gebucht! Die Mannschaft ist topfit (-' + fitReduce + '% Belastung, +' + repGain + '% Ruf).');
 }
 // ==========================================
-// 8. AUFSTELLUNG, TAKTIK, BELASTUNG & PERSONAL
+// 8. AUFSTELLUNG, TAKTIK, ROLLEN, SPONSOREN & PERSONAL
 // ==========================================
-function applyTacticPreset() {
-    const key = document.getElementById('tacPreset').value;
-    state.tactics.preset = key;
-    if (TACTIC_PRESETS[key]) {
-        const pr = TACTIC_PRESETS[key];
-        state.tactics.formation = pr.formation;
-        state.tactics.buildUp = pr.buildUp;
-        state.tactics.defense = pr.defense;
-        document.getElementById('tacFormation').value = pr.formation;
-        document.getElementById('tacBuildUp').value = pr.buildUp;
-        document.getElementById('tacDefense').value = pr.defense;
-    }
+function getDefenseDepthLabel(val) {
+    const v = Number(val) || 50;
+    if (v <= 30) return 'Tief';
+    if (v <= 60) return 'Ausgewogen';
+    if (v <= 85) return 'Hoch';
+    return 'Aggressiv';
+}
+
+function onDefenseDepthChange(val) {
+    const num = Math.max(1, Math.min(100, parseInt(val, 10) || 50));
+    state.tactics.defenseDepth = num;
+    const valEl = document.getElementById('tacDepthVal');
+    const lblEl = document.getElementById('tacDepthLabel');
+    if (valEl) valEl.textContent = num;
+    if (lblEl) lblEl.textContent = getDefenseDepthLabel(num);
     saveState();
-    updateAllUI();
 }
 
 function changeFormation() {
-    state.tactics.preset = 'custom';
-    document.getElementById('tacPreset').value = 'custom';
     state.tactics.formation = document.getElementById('tacFormation').value;
+    state.tactics.slotRoles = ['', '', '', '', '', '', '', '', '', '', ''];
+    state.tactics.slotFocuses = ['', '', '', '', '', '', '', '', '', '', ''];
     saveState();
     updateAllUI();
 }
 
 function saveTactics() {
-    state.tactics.preset = 'custom';
-    document.getElementById('tacPreset').value = 'custom';
     state.tactics.buildUp = document.getElementById('tacBuildUp').value;
-    state.tactics.defense = document.getElementById('tacDefense').value;
+    saveState();
+}
+
+function setSlotRole(slotIdx, roleVal) {
+    if (!Array.isArray(state.tactics.slotRoles)) state.tactics.slotRoles = ['', '', '', '', '', '', '', '', '', '', ''];
+    state.tactics.slotRoles[slotIdx] = roleVal;
+    saveState();
+}
+
+function setSlotFocus(slotIdx, focusVal) {
+    if (!Array.isArray(state.tactics.slotFocuses)) state.tactics.slotFocuses = ['', '', '', '', '', '', '', '', '', '', ''];
+    state.tactics.slotFocuses[slotIdx] = focusVal;
     saveState();
 }
 
@@ -3781,7 +4064,6 @@ function resetMatchSubs() {
     updateAllUI();
 }
 
-// Erhöhte realistische Belastung pro Spiel (damit Physio & Arzt regelmäßig gebraucht werden!)
 function applyMatchLoadAndApps(isPrepMatch) {
     const startSet = new Set(state.tactics.startingXI.filter(id => id !== null));
     const subInSet = new Set((state.tactics.matchSubs || []).map(s => s.inId));
@@ -3817,12 +4099,11 @@ function applyMatchLoadAndApps(isPrepMatch) {
             let baseGain = isSubOnly ? (9 + Math.floor(Math.random() * 6)) : (16 + Math.floor(Math.random() * 9));
             if (p.pos === 'TW') baseGain = Math.round(baseGain * 0.45);
             if (p.age >= 32) baseGain += 4;
-            if (state.tactics.defense && state.tactics.defense.indexOf('Hohes Pressing') !== -1) baseGain += 3;
+            if ((state.tactics.defenseDepth || 50) >= 70) baseGain += 3;
 
             const netGain = Math.max(4, baseGain - Math.round(fitBonus * 0.45));
             p.load = Math.min(100, (p.load || 0) + netGain);
 
-            // Verletzungsrisiko bei hoher Belastung (> 72%)
             if (p.load > 72 && !isPrepMatch) {
                 const risk = Math.max(0.03, ((p.load - 68) / 100) - injProtect);
                 if (Math.random() < risk) {
@@ -3833,7 +4114,6 @@ function applyMatchLoadAndApps(isPrepMatch) {
                 }
             }
         } else {
-            // Regeneration auf der Bank / Tribüne
             const rec = 16 + Math.round(fitBonus * 0.6);
             p.load = Math.max(0, (p.load || 0) - rec);
         }
@@ -3842,40 +4122,61 @@ function applyMatchLoadAndApps(isPrepMatch) {
     state.tactics.matchSubs = [];
 }
 
+// 5 Sponsoren-Kategorien mit Angeboten generieren
 function generateNewSponsorOffers(manualClick) {
-    const brands = [
-        { name: 'RheinEnergie AG', c1: '#dc2626', c2: '#ffffff' },
-        { name: 'Bitburger Braugruppe', c1: '#b45309', c2: '#fef08a' },
-        { name: 'Hager Group', c1: '#0284c7', c2: '#38bdf8' },
-        { name: 'Globus Markthallen', c1: '#ea580c', c2: '#fed7aa' },
-        { name: 'Karlsberg UrPils', c1: '#15803d', c2: '#bbf7d0' },
-        { name: 'Deutsche Vermögensberatung', c1: '#1e3a8a', c2: '#facc15' },
-        { name: 'Sparkasse Finanzgruppe', c1: '#ef4444', c2: '#111827' },
-        { name: 'Continental Reifen', c1: '#ca8a04', c2: '#111827' },
-        { name: 'Lufthansa Aviation', c1: '#1e293b', c2: '#eab308' },
-        { name: 'SAP Cloud Solutions', c1: '#0369a1', c2: '#bae6fd' },
-        { name: 'Bosch Mobility', c1: '#334155', c2: '#ef4444' },
-        { name: 'Allianz Arena Partner', c1: '#1d4ed8', c2: '#93c5fd' }
-    ];
+    const brandsByCat = {
+        main: [
+            { name: 'RheinEnergie AG', c1: '#dc2626', c2: '#ffffff' },
+            { name: 'Deutsche Vermögensberatung', c1: '#1e3a8a', c2: '#facc15' },
+            { name: 'SAP Cloud Solutions', c1: '#0369a1', c2: '#bae6fd' },
+            { name: 'Lufthansa Aviation', c1: '#1e293b', c2: '#eab308' }
+        ],
+        sleeve: [
+            { name: 'Bitburger Braugruppe', c1: '#b45309', c2: '#fef08a' },
+            { name: 'Karlsberg UrPils', c1: '#15803d', c2: '#bbf7d0' },
+            { name: 'Globus Markthallen', c1: '#ea580c', c2: '#fed7aa' }
+        ],
+        kit: [
+            { name: 'Adidas Sport', c1: '#111827', c2: '#ffffff' },
+            { name: 'Puma Football', c1: '#b91c1c', c2: '#fef08a' },
+            { name: 'Nike Athletics', c1: '#0f172a', c2: '#38bdf8' },
+            { name: 'Jako Teamwear', c1: '#0284c7', c2: '#e0f2fe' }
+        ],
+        exclusive: [
+            { name: 'Hager Group', c1: '#0284c7', c2: '#38bdf8' },
+            { name: 'Bosch Mobility', c1: '#334155', c2: '#ef4444' },
+            { name: 'Continental Reifen', c1: '#ca8a04', c2: '#111827' }
+        ],
+        stadium: [
+            { name: 'Sparkasse Arena Partner', c1: '#ef4444', c2: '#111827' },
+            { name: 'Allianz Stadium Group', c1: '#1d4ed8', c2: '#93c5fd' },
+            { name: 'Volksbank Stadion-Partner', c1: '#0369a1', c2: '#f97316' }
+        ]
+    };
 
-    const multMap = { '4. Liga': 0.45, '3. Liga': 1.0, '2. Liga': 2.8, '1. Liga': 8.5 };
-    const m = multMap[state.league] || 1.0;
-    const shuffled = brands.slice().sort(() => 0.5 - Math.random());
+    const leagueMultMap = { '4. Liga': 0.45, '3. Liga': 1.0, '2. Liga': 2.8, '1. Liga': 8.5 };
+    const lm = leagueMultMap[state.league] || 1.0;
 
-    state.finances.sponsorOffers = shuffled.slice(0, 4).map((b, idx) => {
-        const signBonus = Math.round((95000 + idx * 35000) * m);
-        const matchBonus = Math.round((8500 + idx * 3000) * m);
-        const winBonus = Math.round((14000 + idx * 5000) * m);
-        return {
-            id: 'sp_' + Date.now() + '_' + idx,
-            name: b.name,
-            c1: b.c1,
-            c2: b.c2,
-            signBonus: signBonus,
-            matchBonus: matchBonus,
-            winBonus: winBonus,
-            durationSeasons: 2
-        };
+    if (!state.finances.sponsorOffersByCat) state.finances.sponsorOffersByCat = {};
+
+    SPONSOR_CATEGORIES.forEach(cat => {
+        const pool = (brandsByCat[cat.key] || brandsByCat.main).slice().sort(() => 0.5 - Math.random());
+        state.finances.sponsorOffersByCat[cat.key] = pool.slice(0, 2).map((b, idx) => {
+            const baseSign = Math.round((75000 + idx * 25000) * lm * cat.mult);
+            const matchBonus = Math.round((6500 + idx * 2000) * lm * cat.mult);
+            const winBonus = Math.round((11000 + idx * 3500) * lm * cat.mult);
+            return {
+                id: 'sp_' + cat.key + '_' + Date.now() + '_' + idx,
+                catKey: cat.key,
+                catLabel: cat.label,
+                name: b.name,
+                c1: b.c1,
+                c2: b.c2,
+                baseSignBonus: baseSign,
+                matchBonus: matchBonus,
+                winBonus: winBonus
+            };
+        });
     });
 
     if (manualClick) {
@@ -3884,32 +4185,44 @@ function generateNewSponsorOffers(manualClick) {
     }
 }
 
-function acceptSponsorOffer(offerId) {
-    if (state.finances.activeSponsors.length >= 3) {
-        alert('Du hast bereits das Maximum von 3 aktiven Sponsoren-Verträgen!');
+function acceptSponsorOffer(catKey, offerId) {
+    if (!state.finances.activeSponsorsByCat) state.finances.activeSponsorsByCat = {};
+    if (state.finances.activeSponsorsByCat[catKey]) {
+        alert('In dieser Kategorie läuft bereits ein aktiver Vertrag! Kündige ihn zuerst, wenn du wechseln möchtest.');
         return;
     }
-    const idx = state.finances.sponsorOffers.findIndex(o => o.id === offerId);
-    if (idx === -1) return;
-    const offer = state.finances.sponsorOffers[idx];
 
-    state.finances.activeSponsors.push(offer);
-    state.finances.sponsorOffers.splice(idx, 1);
+    const offers = (state.finances.sponsorOffersByCat && state.finances.sponsorOffersByCat[catKey]) || [];
+    const offer = offers.find(o => o.id === offerId);
+    if (!offer) return;
 
+    const durSel = document.getElementById('dur_' + offerId);
+    const seasons = durSel ? (parseInt(durSel.value, 10) || 1) : 1;
+
+    // Längere Laufzeit bringt leicht höheres Handgeld
+    const durMult = seasons === 3 ? 1.25 : (seasons === 2 ? 1.12 : 1.0);
     const finMult = 1 + getInfraBonus('sponsor') + (state.staff.hired['finanzleiter'] ? 0.10 : 0);
-    const totalSign = Math.round(offer.signBonus * finMult);
-    recordIncome('Sponsor-Unterschriftsprämie: ' + offer.name, totalSign);
+    const totalSign = Math.round(offer.baseSignBonus * durMult * finMult);
+
+    state.finances.activeSponsorsByCat[catKey] = Object.assign({}, offer, {
+        seasonsTotal: seasons,
+        seasonsLeft: seasons,
+        signedBonusPaid: totalSign
+    });
+
+    // Rein visuelle Einnahme aufs Vereinskonto (KEIN Scout-Pool-Abzug!)
+    recordVisualIncome('Sponsor-Unterschrift (' + offer.catLabel + ' · ' + seasons + ' J.): ' + offer.name, totalSign);
 
     saveState();
     updateAllUI();
-    alert('Sponsorenvertrag mit "' + offer.name + '" abgeschlossen! +' + formatMoney(totalSign) + ' gutgeschrieben.');
+    alert('Sponsorenvertrag über ' + seasons + ' Saison(s) mit "' + offer.name + '" abgeschlossen! +' + formatMoney(totalSign) + ' visuell auf deinem Vereinskonto verbucht.');
 }
 
-function cancelSponsorContract(sponsorId) {
-    const sp = state.finances.activeSponsors.find(s => s.id === sponsorId);
+function cancelSponsorContract(catKey) {
+    const sp = state.finances.activeSponsorsByCat && state.finances.activeSponsorsByCat[catKey];
     if (!sp) return;
-    if (!confirm('Vertrag mit "' + sp.name + '" vorzeitig auflösen?')) return;
-    state.finances.activeSponsors = state.finances.activeSponsors.filter(s => s.id !== sponsorId);
+    if (!confirm('Vertrag mit "' + sp.name + '" (' + sp.catLabel + ') vorzeitig auflösen?')) return;
+    delete state.finances.activeSponsorsByCat[catKey];
     saveState();
     updateAllUI();
 }
@@ -4142,15 +4455,17 @@ function processMatchdayResult(res) {
 
     matchIncome += Math.round(getInfraBonus('match'));
 
+    // Alle aktiven Sponsoren über alle 5 Kategorien vergüten (rein visuell aufs Vereinskonto!)
     const spMult = 1 + getInfraBonus('sponsor') + (state.staff.hired['finanzleiter'] ? 0.10 : 0);
-    (state.finances.activeSponsors || []).forEach(sp => {
+    Object.values(state.finances.activeSponsorsByCat || {}).forEach(sp => {
+        if (!sp) return;
         let spPay = sp.matchBonus || 0;
         if (res === 'S') spPay += (sp.winBonus || 0);
         matchIncome += Math.round(spPay * spMult);
     });
 
     if (matchIncome > 0) {
-        recordIncome('Spieltag ' + state.matchday + ' (' + (isHome ? 'Heimspiel' : 'Auswärts') + ' · ' + res + ')', matchIncome);
+        recordVisualIncome('Spieltag ' + state.matchday + ' (' + (isHome ? 'Heimspiel' : 'Auswärts') + ' · ' + res + ')', matchIncome);
     }
 
     if (res === 'S' && state.matchday % 3 === 0) {
@@ -4220,6 +4535,18 @@ function startNextSeason(outcome) {
         recordExpense('Gehälter (Personal-Jahresgehälter ' + getSeasonString(state.seasonStartYear) + ')', totalSalaries);
     }
 
+    // Sponsoren-Vertragslaufzeit um 1 Saison reduzieren & abgelaufene Verträge beenden
+    const expiredSponsors = [];
+    Object.keys(state.finances.activeSponsorsByCat || {}).forEach(catKey => {
+        const sp = state.finances.activeSponsorsByCat[catKey];
+        if (!sp) return;
+        sp.seasonsLeft = (sp.seasonsLeft || 1) - 1;
+        if (sp.seasonsLeft <= 0) {
+            expiredSponsors.push(sp.name + ' (' + sp.catLabel + ')');
+            delete state.finances.activeSponsorsByCat[catKey];
+        }
+    });
+
     const cs = state.manager.clubStats;
     const pts = cs.wins * 3 + cs.draws;
     const ppg = cs.games > 0 ? (pts / cs.games).toFixed(2).replace('.', ',') : '0,00';
@@ -4253,9 +4580,10 @@ function startNextSeason(outcome) {
     state.squad.forEach(p => { p.load = 10; p.injuryGames = 0; });
 
     generateRandomToolGoals();
+    generateNewSponsorOffers(false);
     saveState();
     updateAllUI();
-    alert('Willkommen in der Saison ' + getSeasonString(state.seasonStartYear) + ' (' + state.league + ')! Offene Beträge im Scout-Abzugs-Pool wurden übertragen.');
+    alert('Willkommen in der Saison ' + getSeasonString(state.seasonStartYear) + ' (' + state.league + ')!' + (expiredSponsors.length > 0 ? '\nAusgelaufene Sponsorenverträge: ' + expiredSponsors.join(', ') : ''));
 }
 // ==========================================
 // 10. OBERFLÄCHE (UI) KOMPLETT AKTUALISIEREN
@@ -4370,7 +4698,7 @@ function updateAllUI() {
         ).join('');
     }
 
-    // Kader-Tabelle
+    // Kader-Tabelle (inkl. direktem Vertragsrollen-Dropdown!)
     document.getElementById('squadCount').textContent = state.squad.length;
     const sortedSquad = state.squad.slice().sort((a, b) => {
         const pa = POS_SORT_ORDER[a.pos] || 99;
@@ -4402,6 +4730,8 @@ function updateAllUI() {
                 medBtns = '<button class="btn btn-red" style="padding:3px 7px;font-size:0.72rem;margin-top:4px;" onclick="treatPlayerWithStaff(' + p.id + ', \'arzt\')">Arzt</button>';
             }
 
+            const curRole = p.role || 'Wichtig';
+
             return '<tr>' +
                 '<td><div style="display:flex;align-items:center;gap:9px;">' +
                     '<div class="avatar-box avatar-sm">' + avHtml + '</div>' +
@@ -4410,14 +4740,20 @@ function updateAllUI() {
                 '<td><b>' + p.rating + '</b> GES<br><span style="font-size:0.76rem;color:var(--text-muted);">' + p.age + ' Jahre</span></td>' +
                 '<td><b>' + (p.apps || 0) + '</b> Spiele<br><span class="load-pill ' + loadCls + '">Belastung: ' + load + '%</span> ' + medBtns + '</td>' +
                 '<td>' +
-                    '<select class="select" style="margin:0 0 4px 0;padding:4px;font-size:0.78rem;" onchange="setPlayerHierarchy(' + p.id + ', this.value)">' +
+                    '<select class="select" style="margin:0 0 4px 0;padding:4px;font-size:0.77rem;" onchange="setPlayerHierarchy(' + p.id + ', this.value)">' +
                         '<option value="captain"' + (p.hierarchy === 'captain' ? ' selected' : '') + '>Kapitän [C]</option>' +
                         '<option value="vice"' + (p.hierarchy === 'vice' ? ' selected' : '') + '>Co-Kapitän [VC]</option>' +
                         '<option value="leader"' + (p.hierarchy === 'leader' ? ' selected' : '') + '>Führungsspieler</option>' +
                         '<option value="regular"' + (p.hierarchy === 'regular' ? ' selected' : '') + '>Normaler Spieler</option>' +
                         '<option value="youth"' + (p.hierarchy === 'youth' ? ' selected' : '') + '>Jugendspieler</option>' +
                     '</select>' +
-                    '<div style="font-size:0.74rem;color:var(--text-muted);">Rolle: ' + (p.role || 'Wichtig') + '</div>' +
+                    '<select class="select" style="margin:0;padding:4px;font-size:0.77rem;color:#38bdf8;" onchange="setPlayerContractRole(' + p.id + ', this.value)">' +
+                        '<option value="Schlüsselspieler"' + (curRole === 'Schlüsselspieler' ? ' selected' : '') + '>Rolle: Schlüsselspieler</option>' +
+                        '<option value="Wichtig"' + (curRole === 'Wichtig' ? ' selected' : '') + '>Rolle: Wichtig</option>' +
+                        '<option value="Rotation"' + (curRole === 'Rotation' ? ' selected' : '') + '>Rolle: Rotation</option>' +
+                        '<option value="Perspektiv"' + (curRole === 'Perspektiv' ? ' selected' : '') + '>Rolle: Perspektiv</option>' +
+                        '<option value="Sporadisch"' + (curRole === 'Sporadisch' ? ' selected' : '') + '>Rolle: Sporadisch</option>' +
+                    '</select>' +
                 '</td>' +
                 '<td>' +
                     (p.injuryGames > 0
@@ -4433,7 +4769,7 @@ function updateAllUI() {
         }).join('');
     }
 
-    // Mannschaftsrat-Pyramide (echte Pyramidenform von schmal oben nach breit unten)
+    // 5-Stufige Mannschaftsrat-Pyramide (Kapitän -> Co-Kapitän -> 3 Führungsspieler -> Restliche Spieler -> Jugendspieler)
     const cap = state.squad.find(p => p.hierarchy === 'captain');
     const vice = state.squad.find(p => p.hierarchy === 'vice');
     const leaders = state.squad.filter(p => p.hierarchy === 'leader');
@@ -4450,16 +4786,19 @@ function updateAllUI() {
 
     document.getElementById('hierarchyPyramidContainer').innerHTML =
         '<div class="hier-pyramid-wrap">' +
-            '<div class="hier-tier pyr-1"><b style="color:#fde047;">▲ 1. Kapitän &amp; Co-Kapitän (Spitze)</b><div class="hier-cards">' +
-                renderTierChips([cap, vice].filter(Boolean), 'Noch kein Kapitän / Co-Kapitän bestimmt.') +
+            '<div class="hier-tier pyr-1"><b style="color:#fde047;">▲ 1. Kapitän</b><div class="hier-cards">' +
+                renderTierChips(cap ? [cap] : [], 'Noch kein Kapitän bestimmt.') +
             '</div></div>' +
-            '<div class="hier-tier pyr-2"><b style="color:var(--accent);">2. Führungsspieler (max. 3 im Mannschaftsrat · aktuell ' + leaders.length + '/3)</b><div class="hier-cards">' +
-                renderTierChips(leaders, 'Keine Führungsspieler zugewiesen.') +
+            '<div class="hier-tier pyr-2"><b style="color:#fbbf24;">2. Co-Kapitän</b><div class="hier-cards">' +
+                renderTierChips(vice ? [vice] : [], 'Noch kein Co-Kapitän bestimmt.') +
             '</div></div>' +
-            '<div class="hier-tier pyr-3"><b>3. Etablierte Kaderspieler (' + regulars.length + ')</b><div class="hier-cards">' +
+            '<div class="hier-tier pyr-3"><b style="color:var(--accent);">3. Weitere Führungsspieler (max. 3 im Mannschaftsrat · ' + leaders.length + '/3)</b><div class="hier-cards">' +
+                renderTierChips(leaders, 'Keine weiteren Führungsspieler zugewiesen.') +
+            '</div></div>' +
+            '<div class="hier-tier pyr-4"><b>4. Restliche Kaderspieler (' + regulars.length + ')</b><div class="hier-cards">' +
                 renderTierChips(regulars, 'Keine Spieler in dieser Stufe.') +
             '</div></div>' +
-            '<div class="hier-tier pyr-4"><b style="color:#34d399;">4. Jugend- &amp; Perspektivspieler (Kader-Basis · ' + youths.length + ')</b><div class="hier-cards">' +
+            '<div class="hier-tier pyr-5"><b style="color:#34d399;">5. Jugendspieler (Jugendmannschaft / Basis · ' + youths.length + ')</b><div class="hier-cards">' +
                 renderTierChips(youths, 'Keine Jugendspieler im Kader.') +
             '</div></div>' +
         '</div>';
@@ -4479,11 +4818,13 @@ function updateAllUI() {
         ).join('');
     }
 
-    // Taktik & Spielfeld
-    document.getElementById('tacPreset').value = state.tactics.preset || 'custom';
+    // Taktik, Schieberegler & Spielfeld mit Spielerrollen + Schwerpunkten
     document.getElementById('tacFormation').value = state.tactics.formation || '4-3-3';
     document.getElementById('tacBuildUp').value = state.tactics.buildUp || 'Ausgewogen';
-    document.getElementById('tacDefense').value = state.tactics.defense || 'Ausgewogen (50)';
+    const curDepth = state.tactics.defenseDepth || 50;
+    document.getElementById('tacDepthSlider').value = curDepth;
+    document.getElementById('tacDepthVal').textContent = curDepth;
+    document.getElementById('tacDepthLabel').textContent = getDefenseDepthLabel(curDepth);
 
     const slots = FORMATIONS[state.tactics.formation] || FORMATIONS['4-3-3'];
     const fitPlayers = state.squad.filter(p => (p.injuryGames || 0) === 0);
@@ -4498,12 +4839,21 @@ function updateAllUI() {
             '<option value="' + p.id + '"' + (p.id === selId ? ' selected' : '') + '>' + p.pos + ' ' + p.name + ' (' + p.rating + ')</option>'
         ).join('');
 
+        const rfData = EAFC_ROLES_AND_FOCUS[sl.role] || EAFC_ROLES_AND_FOCUS['ZM'];
+        const savedRole = (state.tactics.slotRoles && state.tactics.slotRoles[idx]) || rfData.roles[0];
+        const savedFocus = (state.tactics.slotFocuses && state.tactics.slotFocuses[idx]) || rfData.focuses[0];
+
+        const roleOpts = rfData.roles.map(r => '<option value="' + r + '"' + (r === savedRole ? ' selected' : '') + '>' + r + '</option>').join('');
+        const focusOpts = rfData.focuses.map(f => '<option value="' + f + '"' + (f === savedFocus ? ' selected' : '') + '>' + f + '</option>').join('');
+
         return '<div class="pitch-slot" style="left:' + sl.x + '%;top:' + sl.y + '%;">' +
             '<div class="jersey-chip ' + (isGk ? 'is-gk' : '') + '">' +
                 (selPlayer ? (selPlayer.pos + ' · ' + selPlayer.rating) : sl.role) +
                 (isCap ? '<span class="cap-armband">C</span>' : '') +
             '</div>' +
             '<select class="slot-select" onchange="setStartingSlot(' + idx + ', this.value)">' + opts + '</select>' +
+            '<select class="slot-role-select" title="Spielerrolle" onchange="setSlotRole(' + idx + ', this.value)">' + roleOpts + '</select>' +
+            '<select class="slot-focus-select" title="Schwerpunkt" onchange="setSlotFocus(' + idx + ', this.value)">' + focusOpts + '</select>' +
         '</div>';
     }).join('');
 
@@ -4580,9 +4930,10 @@ function updateAllUI() {
 
     // Finanzen & Kontoauszug
     document.getElementById('finScoutPool').textContent = formatMoney(state.finances.scoutPool);
-    document.getElementById('finSponsorCredit').textContent = formatMoney(state.finances.sponsorCredit);
-    const net = (state.finances.totalIncome || 0) - (state.finances.totalExpense || 0);
-    document.getElementById('finNetBalance').textContent = formatMoney(net);
+    const visBal = state.finances.visualBalance || 0;
+    const visEl = document.getElementById('finVisualBalance');
+    visEl.textContent = formatMoney(visBal);
+    visEl.style.color = visBal >= 0 ? 'var(--primary)' : 'var(--danger)';
     document.getElementById('finTotalIn').textContent = formatMoney(state.finances.totalIncome);
     document.getElementById('finTotalOut').textContent = formatMoney(state.finances.totalExpense);
 
@@ -4591,43 +4942,66 @@ function updateAllUI() {
         ledBody.innerHTML = '<tr><td colspan="5" style="color:var(--text-muted);text-align:center;">Noch keine Buchungen vorhanden.</td></tr>';
     } else {
         ledBody.innerHTML = state.finances.ledger.map((l, idx) => {
-            const col = l.type === 'income' ? '#34d399' : (l.type === 'expense' ? '#f87171' : '#38bdf8');
-            const sign = l.type === 'income' ? '+' : (l.type === 'expense' ? '-' : 'ℹ ');
-            const typLabel = l.type === 'income' ? 'Einnahme' : (l.type === 'expense' ? 'Ausgabe' : 'Scout-Abzug');
+            const isExp = (l.type === 'expense_scout' || l.type === 'expense');
+            const isScoutCred = (l.type === 'income_scout');
+            const isInfo = (l.type === 'info');
+            const col = isExp ? '#f87171' : (isInfo ? '#38bdf8' : '#34d399');
+            const sign = isExp ? '-' : (isInfo ? 'ℹ ' : '+');
+            const typLabel = isExp ? 'Ausgabe (+Scout-Pool)' : (isScoutCred ? 'Einnahme (-Scout-Pool)' : (isInfo ? 'Scout-Abzug' : 'Einnahme (Visuell)'));
             return '<tr>' +
                 '<td style="font-size:0.78rem;color:var(--text-muted);">' + l.time + '</td>' +
                 '<td>' + l.desc + '</td>' +
-                '<td>' + typLabel + '</td>' +
+                '<td style="font-size:0.78rem;">' + typLabel + '</td>' +
                 '<td style="color:' + col + ';font-weight:800;">' + sign + formatMoney(l.amount) + '</td>' +
                 '<td><button class="cap-btn" style="color:#f87171;" title="Buchung löschen & Betrag zurückrechnen" onclick="deleteLedgerEntry(' + idx + ')">✖</button></td>' +
             '</tr>';
         }).join('');
     }
 
-    // Sponsoren
+    // 5 Sponsoren-Kategorien mit Laufzeit-Auswahl (1, 2 oder 3 Saisons)
     document.getElementById('sponsorLeagueTag').textContent = state.league;
-    const actSpGrid = document.getElementById('activeSponsorsGrid');
-    if (state.finances.activeSponsors.length === 0) {
-        actSpGrid.innerHTML = '<div style="color:var(--text-muted);font-size:0.85rem;grid-column:1/-1;">Noch keine aktiven Sponsoren. Wähle unten bis zu 3 Verträge aus!</div>';
-    } else {
-        actSpGrid.innerHTML = state.finances.activeSponsors.map(s =>
-            '<div style="background:#0b0e14;border:1px solid var(--primary);border-radius:10px;padding:12px;">' +
-                '<div class="sponsor-logo-box">' + getSponsorLogoSVG(s.name, s.c1, s.c2) + '</div>' +
-                '<b>' + s.name + '</b>' +
-                '<div style="font-size:0.8rem;color:var(--text-muted);margin:5px 0;">Spiel-Prämie: <b>' + formatMoney(s.matchBonus) + '</b> · Sieg-Bonus: <b>' + formatMoney(s.winBonus) + '</b></div>' +
-                '<button class="btn btn-red" style="padding:4px 9px;font-size:0.75rem;" onclick="cancelSponsorContract(\'' + s.id + '\')">Vertrag kündigen</button>' +
-            '</div>'
-        ).join('');
-    }
+    const spCatContainer = document.getElementById('sponsorCategoriesContainer');
+    spCatContainer.innerHTML = SPONSOR_CATEGORIES.map(cat => {
+        const activeSp = state.finances.activeSponsorsByCat && state.finances.activeSponsorsByCat[cat.key];
+        const offers = (state.finances.sponsorOffersByCat && state.finances.sponsorOffersByCat[cat.key]) || [];
 
-    document.getElementById('sponsorOffersGrid').innerHTML = state.finances.sponsorOffers.map(o =>
-        '<div style="background:#0b0e14;border:1px solid var(--border);border-radius:10px;padding:12px;">' +
-            '<div class="sponsor-logo-box">' + getSponsorLogoSVG(o.name, o.c1, o.c2) + '</div>' +
-            '<b>' + o.name + '</b>' +
-            '<div style="font-size:0.8rem;color:var(--text-muted);margin:5px 0;">Handgeld: <b style="color:#34d399;">' + formatMoney(o.signBonus) + '</b><br>Pro Spiel: ' + formatMoney(o.matchBonus) + ' · Sieg: ' + formatMoney(o.winBonus) + '</div>' +
-            '<button class="btn" style="padding:6px 11px;font-size:0.78rem;" onclick="acceptSponsorOffer(\'' + o.id + '\')">Vertrag unterschreiben</button>' +
-        '</div>'
-    ).join('');
+        if (activeSp) {
+            return '<div style="background:#0b0e14;border:1px solid var(--primary);border-radius:10px;padding:12px;margin-bottom:12px;">' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">' +
+                    '<div style="display:flex;align-items:center;gap:12px;flex:1;min-width:240px;">' +
+                        '<div class="sponsor-logo-box" style="width:160px;margin:0;">' + getSponsorLogoSVG(activeSp.name, activeSp.c1, activeSp.c2) + '</div>' +
+                        '<div>' +
+                            '<div style="font-size:0.75rem;color:var(--accent);font-weight:800;text-transform:uppercase;">' + cat.label + '</div>' +
+                            '<b style="font-size:1rem;color:#fff;">' + activeSp.name + '</b>' +
+                            '<div style="font-size:0.8rem;color:#cbd5e1;margin-top:3px;">Restlaufzeit: <b style="color:#fde047;">' + activeSp.seasonsLeft + ' / ' + activeSp.seasonsTotal + ' Saison(s)</b> · Pro Spiel: <b>' + formatMoney(activeSp.matchBonus) + '</b> · Sieg: <b>' + formatMoney(activeSp.winBonus) + '</b></div>' +
+                        '</div>' +
+                    '</div>' +
+                    '<button class="btn btn-red" style="padding:5px 10px;font-size:0.76rem;" onclick="cancelSponsorContract(\'' + cat.key + '\')">Vertrag auflösen</button>' +
+                '</div>' +
+            '</div>';
+        }
+
+        return '<div style="background:#0b0e14;border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:12px;">' +
+            '<div style="font-size:0.85rem;color:var(--accent);font-weight:800;margin-bottom:8px;">' + cat.label + ' <span style="color:var(--text-muted);font-weight:400;">(Aktuell unbesetzt)</span></div>' +
+            '<div class="grid-2">' +
+            offers.map(o =>
+                '<div style="background:#151a24;border:1px solid #334155;border-radius:8px;padding:10px;">' +
+                    '<div class="sponsor-logo-box">' + getSponsorLogoSVG(o.name, o.c1, o.c2) + '</div>' +
+                    '<b>' + o.name + '</b>' +
+                    '<div style="font-size:0.78rem;color:var(--text-muted);margin:4px 0 8px 0;">Basis-Handgeld: <b style="color:#34d399;">' + formatMoney(o.baseSignBonus) + '</b> · Pro Spiel: ' + formatMoney(o.matchBonus) + ' · Sieg: ' + formatMoney(o.winBonus) + '</div>' +
+                    '<div style="display:flex;gap:6px;align-items:center;">' +
+                        '<select id="dur_' + o.id + '" class="select" style="margin:0;padding:5px;font-size:0.78rem;width:auto;">' +
+                            '<option value="1">1 Saison</option>' +
+                            '<option value="2" selected>2 Saisons (+12%)</option>' +
+                            '<option value="3">3 Saisons (+25%)</option>' +
+                        '</select>' +
+                        '<button class="btn" style="padding:6px 10px;font-size:0.78rem;flex:1;" onclick="acceptSponsorOffer(\'' + cat.key + '\',\'' + o.id + '\')">Abschließen</button>' +
+                    '</div>' +
+                '</div>'
+            ).join('') +
+            '</div>' +
+        '</div>';
+    }).join('');
 
     // Personal (gefiltert nach dem ausgewählten Abteilungs-Unter-Tab)
     const hiredCount = Object.keys(state.staff.hired).length;
@@ -4802,7 +5176,7 @@ function updateAllUI() {
         '</div>';
     }).join('');
 
-    // Sticky Footer
+    // Sticky Footer (ohne Sponsoren-Topf!)
     const mdBtnLabel = state.matchday > state.maxMatchdays
         ? 'Saisonabschluss durchführen'
         : 'Spieltag ' + state.matchday + ' / ' + state.maxMatchdays + ' spielen & auswerten';
@@ -4813,8 +5187,8 @@ function updateAllUI() {
                 '<span><b>' + state.clubName + '</b> (' + state.league + ')</span>' +
                 '<span>Saison: <b>' + getSeasonString(state.seasonStartYear) + '</b></span>' +
                 '<span>Spieltag: <b style="color:var(--accent);">' + Math.min(state.matchday, state.maxMatchdays) + ' / ' + state.maxMatchdays + '</b></span>' +
-                '<span>Scout-Pool: <b style="color:' + (state.finances.scoutPool > 0 ? '#f87171' : '#34d399') + ';">' + formatMoney(state.finances.scoutPool) + '</b></span>' +
-                '<span>Sponsoren-Topf: <b style="color:var(--primary);">' + formatMoney(state.finances.sponsorCredit) + '</b></span>' +
+                '<span>Vereinskonto: <b style="color:' + (visBal >= 0 ? '#34d399' : '#f87171') + ';">' + formatMoney(visBal) + '</b></span>' +
+                '<span>Offener Scout-Pool: <b style="color:' + (state.finances.scoutPool > 0 ? '#f87171' : '#34d399') + ';">' + formatMoney(state.finances.scoutPool) + '</b></span>' +
             '</div>' +
             '<button class="btn" onclick="openMatchdayModal()">' + mdBtnLabel + '</button>' +
         '</div>';
@@ -4824,7 +5198,7 @@ function updateAllUI() {
 // 11. START-INITIALISIERUNG
 // ==========================================
 loadState();
-if (state.finances.sponsorOffers.length === 0) {
+if (Object.keys(state.finances.sponsorOffersByCat || {}).length === 0) {
     generateNewSponsorOffers(false);
 }
 if (Object.keys(state.staff.candidates).length === 0) {
