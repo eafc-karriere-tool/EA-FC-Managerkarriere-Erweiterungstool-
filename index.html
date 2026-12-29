@@ -2367,7 +2367,26 @@ function normalizeLoadedData(parsed) {
     }
     if (!Array.isArray(res.tactics.matchSubs)) res.tactics.matchSubs = [];
 
-    res.camps = Object.assign({}, def.camps, parsed.camps || {});
+        res.camps = Object.assign({}, def.camps, parsed.camps || {});
+    const rawPlayers = Array.isArray(parsed.squad) ? parsed.squad
+        : (Array.isArray(parsed.players) ? parsed.players
+        : (Array.isArray(parsed.roster) ? parsed.roster : []));
+    res.squad = rawPlayers.map((p, idx) => ({
+        id: p.id || (Date.now() + idx),
+        name: p.name || p.playerName || 'Spieler ' + (idx + 1),
+        pos: p.pos || p.position || 'ZM',
+        rating: Number(p.rating || p.ovr || p.overall || 66),
+        age: Number(p.age || 23),
+        apps: Number(p.apps || p.appearances || p.games || 0),
+        load: Number(typeof p.load === 'number' ? p.load : (typeof p.fatigue === 'number' ? p.fatigue : 10)),
+        injuryGames: Number(p.injuryGames || p.injuredGames || 0),
+        hierarchy: p.hierarchy || (p.isCaptain ? 'captain' : (p.isViceCaptain ? 'vice' : 'regular')),
+        role: p.role || p.contractRole || 'Wichtig',
+        transferList: p.transferList || (p.onTransferList ? 'Ja' : 'Nein'),
+        avatarSeed: p.avatarSeed || ((p.name || 'Spieler') + '_' + (p.id || idx)),
+        customPhoto: p.customPhoto || ''
+    }));
+
     if (!Array.isArray(res.squad)) res.squad = [];
     res.squad.forEach(p => {
         if (typeof p.apps !== 'number') p.apps = 0;
