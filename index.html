@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EA FC 26 Managerkarriere – Erweiterungstool</title>
+    <title>EA FC Managerkarriere – Erweiterungstool</title>
     <style>
         :root {
             --bg-dark: #0b0e14;
@@ -264,7 +264,7 @@
             background: #0b0e14;
         }
         .infra-visual-box svg, .infra-visual-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        /* Transfermarkt Profil */
+        /* Manager Profil & Karten */
         .tm-header {
             background: linear-gradient(135deg, #0f2942, #1a365d);
             border: 1px solid #2b6cb0;
@@ -387,16 +387,30 @@
         }
 
         /* Mannschaftsrat-Pyramide */
+        .hier-pyramid-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
         .hier-tier {
             background: #0b0e14;
             border: 1px solid var(--border);
             border-radius: 10px;
             padding: 12px;
-            margin-bottom: 10px;
+            text-align: center;
+        }
+        .hier-tier.pyr-1 { width: 54%; min-width: 280px; border-color: #eab308; }
+        .hier-tier.pyr-2 { width: 70%; min-width: 300px; border-color: var(--accent); }
+        .hier-tier.pyr-3 { width: 86%; min-width: 310px; }
+        .hier-tier.pyr-4 { width: 100%; }
+        @media (max-width: 760px) {
+            .hier-tier.pyr-1, .hier-tier.pyr-2, .hier-tier.pyr-3, .hier-tier.pyr-4 { width: 100%; }
         }
         .hier-cards {
             display: flex;
             flex-wrap: wrap;
+            justify-content: center;
             gap: 10px;
             margin-top: 8px;
         }
@@ -408,6 +422,7 @@
             border: 1px solid #334155;
             padding: 6px 10px;
             border-radius: 8px;
+            text-align: left;
         }
 
         /* Taktik & Aufstellung */
@@ -603,7 +618,7 @@
             justify-content: space-between;
             font-size: 0.84rem;
             padding: 3px 0;
-            border-bottom: 1px solid #1e293b;
+            border-bottom: 1px solid #1e2533;
         }
         .st-cap-total {
             display: flex;
@@ -673,7 +688,7 @@
                 <span id="hCol2" style="background:#111827;"></span>
                 <span id="hCol3" style="background:#10b981;"></span>
             </span>
-            EA FC 26 Managerkarriere – Erweiterungstool
+            EA FC Managerkarriere – Erweiterungstool
         </h1>
         <div style="display:flex;align-items:center;gap:6px;font-size:0.78rem;color:var(--text-muted);">
             <span>Vereinsfarben:</span>
@@ -734,7 +749,7 @@
                         <li><b>Manager-Ruf:</b> Verfolge dein Ansehen und die Zufriedenheit deines Vorstands.</li>
                         <li><b>Leistungsdaten:</b> Dokumentiere Siege, Unentschieden, Niederlagen, Punkte und Punkte pro Spiel.</li>
                         <li><b>Saison-Formkurve:</b> Verfolge deine sportliche Entwicklung anhand der Spielergebnisse.</li>
-                        <li><b>Saisonziele:</b> Trage die zwei Ziele aus EA FC 26 ein. Das Tool generiert zusätzlich zwei eigene Ziele.</li>
+                        <li><b>Saisonziele:</b> Trage die zwei Ziele aus EA FC ein. Das Tool generiert zusätzlich zwei eigene Ziele.</li>
                         <li><b>Vereinshistorie:</b> Halte deine bisherigen Managerstationen fest.</li>
                         <li><b>Trophäenschrank:</b> Trage gewonnene Meisterschaften, Pokale und andere Erfolge ein. Je nach Titel erhältst du einen Ruf-Bonus.</li>
                         <li><b>Spielstand speichern:</b> Exportiere oder importiere deinen Spielstand als JSON-Datei, um ihn auf verschiedenen Geräten zu nutzen.</li>
@@ -777,7 +792,7 @@
                     <p>Hier organisierst du die Vereinsführung und stellst Mitarbeiter ein.</p>
                     <ul>
                         <li>Über „Neue Bewerber einladen“ kannst du neue Mitarbeiter anfordern.</li>
-                        <li>Das Tool sieht insgesamt 23 Spezialisten-Posten vor. Basiskräfte (inkl. Mannschaftsarzt &amp; Physiotherapeut) sind ab der 4. Liga sofort verfügbar; weitere Spezialisten werden durch den Ausbau deiner Infrastruktur-Gebäude und höhere Ligen freigeschaltet.</li>
+                        <li>Das Tool sieht spezialisierte Posten in 5 Abteilungen vor. Basiskräfte (inkl. Mannschaftsarzt &amp; Physiotherapeut) sind ab der 4. Liga sofort verfügbar; weitere Spezialisten werden durch den Ausbau deiner Infrastruktur-Gebäude und höhere Ligen freigeschaltet.</li>
                         <li>Die Qualität des verfügbaren Personals hängt von deiner Ligazugehörigkeit und deinem Manager-Ruf ab.</li>
                     </ul>
                 </div>
@@ -862,7 +877,7 @@
             <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
                 <div class="avatar-box avatar-lg" id="tmAvatarBox"></div>
                 <div>
-                    <span class="tm-badge">Transfermarkt.de Manager-Profil</span>
+                    <span class="tm-badge">Manager-Profil</span>
                     <h2 style="margin:6px 0 4px 0;color:#fff;font-size:1.45rem;border:none;padding:0;" id="tmName">Max Mustermann</h2>
                     <div style="font-size:0.9rem;color:#cbd5e1;">
                         Aktueller Verein: <b id="tmClub">1. FC Saarbrücken</b> (<span id="tmLeague">3. Liga</span>)
@@ -884,125 +899,146 @@
             </div>
         </div>
 
-        <div class="grid-2">
+        <div class="sub-nav">
+            <button class="sub-btn active" onclick="switchSubTab('manager', 'mgr-sub-profil', this)">Managerprofil &amp; Leistungsdaten</button>
+            <button class="sub-btn" onclick="switchSubTab('manager', 'mgr-sub-ziele', this)">Saisonziele &amp; Historie</button>
+            <button class="sub-btn" onclick="switchSubTab('manager', 'mgr-sub-pokale', this)">Trophäenschrank</button>
+            <button class="sub-btn" onclick="switchSubTab('manager', 'mgr-sub-save', this)">Spielstand Speichern / Laden</button>
+        </div>
+
+        <!-- 2A: MANAGERPROFIL & LEISTUNGSDATEN -->
+        <div id="mgr-sub-profil" class="sub-content active">
+            <div class="grid-2">
+                <div class="card">
+                    <h2>Managerprofil</h2>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                        <div style="font-size:0.88rem;line-height:1.75;">
+                            <div><span style="color:var(--text-muted);">Name:</span> <b id="profName">Max Mustermann</b></div>
+                            <div><span style="color:var(--text-muted);">Geburtsdatum:</span> <b id="profBirth">15.04.1988</b></div>
+                            <div><span style="color:var(--text-muted);">Nationalität:</span> <b id="profNat">Deutschland</b></div>
+                            <div><span style="color:var(--text-muted);">Vertragsende:</span> <b id="profContract">30.06.2028</b></div>
+                        </div>
+                        <button class="btn btn-gray" style="padding:6px 10px;font-size:0.78rem;" onclick="editManagerProfilePrompt()">Daten bearbeiten</button>
+                    </div>
+
+                    <div style="margin-top:12px;">
+                        <div style="display:flex;justify-content:space-between;font-size:0.85rem;">
+                            <span>Manager-Ruf &amp; Bekanntheit</span>
+                            <b id="repText" style="color:var(--warning);">10% (Unbekannter Neuling)</b>
+                        </div>
+                        <div class="progress-bg">
+                            <div class="progress-fill" id="repBar" style="width:10%;"></div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--border);">
+                        <div style="display:flex;justify-content:space-between;font-size:0.85rem;">
+                            <span>Vorstands-Zufriedenheit (Live)</span>
+                            <b id="boardSatText" style="color:var(--primary);">75% (Zufrieden)</b>
+                        </div>
+                        <div class="progress-bg">
+                            <div class="progress-fill" id="boardSatBar" style="width:75%;background:var(--primary);"></div>
+                        </div>
+                        <div id="boardSatHint" style="font-size:0.76rem;color:var(--text-muted);margin-top:4px;"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Leistungsdaten beim aktuellen Verein</h2>
+                    <table>
+                        <thead>
+                            <tr><th>Spiele</th><th>Siege</th><th>Unentsch.</th><th>Niederl.</th><th>Punkte</th><th>Pkt./Spiel</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr id="statsRow"><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0,00</td></tr>
+                        </tbody>
+                    </table>
+                    <div style="margin-top:14px;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                            <span style="font-size:0.82rem;font-weight:700;color:var(--accent);">Saison-Leistungskurve (Punkte-Schnitt je Spieltag)</span>
+                            <span style="font-size:0.74rem;color:var(--text-muted);" id="formChartTrendLabel">Noch keine Spiele</span>
+                        </div>
+                        <div id="seasonFormChartBox" style="background:#0b0e14;border:1px solid var(--border);border-radius:8px;padding:8px;min-height:92px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2B: SAISONZIELE & HISTORIE -->
+        <div id="mgr-sub-ziele" class="sub-content">
             <div class="card">
-                <h2>Managerprofil</h2>
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                    <div style="font-size:0.88rem;line-height:1.75;">
-                        <div><span style="color:var(--text-muted);">Name:</span> <b id="profName">Max Mustermann</b></div>
-                        <div><span style="color:var(--text-muted);">Geburtsdatum:</span> <b id="profBirth">15.04.1988</b></div>
-                        <div><span style="color:var(--text-muted);">Nationalität:</span> <b id="profNat">Deutschland</b></div>
-                        <div><span style="color:var(--text-muted);">Vertragsende:</span> <b id="profContract">30.06.2028</b></div>
+                <h2>Saisonziele (EA FC Vorgaben &amp; Eigene Tool-Ziele)</h2>
+                <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;">Trage hier die 2 Ziele aus EA FC ein. Das Tool generiert zusätzlich 2 eigene Ziele.</p>
+                <div class="grid-2" style="margin-bottom:12px;">
+                    <div style="display:flex;gap:8px;">
+                        <input type="text" id="eafcGoalInput" class="input" style="margin:0;" placeholder="EA FC Ziel eingeben (z.B. Aufstieg schaffen)">
+                        <button class="btn btn-blue" onclick="addEafcGoal()">Hinzufügen</button>
                     </div>
-                    <button class="btn btn-gray" style="padding:6px 10px;font-size:0.78rem;" onclick="editManagerProfilePrompt()">Daten bearbeiten</button>
-                </div>
-
-                <div style="margin-top:12px;">
-                    <div style="display:flex;justify-content:space-between;font-size:0.85rem;">
-                        <span>Manager-Ruf &amp; Bekanntheit</span>
-                        <b id="repText" style="color:var(--warning);">10% (Unbekannter Neuling)</b>
-                    </div>
-                    <div class="progress-bg">
-                        <div class="progress-fill" id="repBar" style="width:10%;"></div>
+                    <div>
+                        <button class="btn btn-gray" onclick="generateRandomToolGoals()">Neue Zufalls-Ziele vom Tool generieren</button>
                     </div>
                 </div>
-
-                <div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--border);">
-                    <div style="display:flex;justify-content:space-between;font-size:0.85rem;">
-                        <span>Vorstands-Zufriedenheit (Live)</span>
-                        <b id="boardSatText" style="color:var(--primary);">75% (Zufrieden)</b>
-                    </div>
-                    <div class="progress-bg">
-                        <div class="progress-fill" id="boardSatBar" style="width:75%;background:var(--primary);"></div>
-                    </div>
-                    <div id="boardSatHint" style="font-size:0.76rem;color:var(--text-muted);margin-top:4px;"></div>
-                </div>
+                <div id="seasonGoalsList"></div>
             </div>
 
             <div class="card">
-                <h2>Leistungsdaten beim aktuellen Verein</h2>
-                <table>
-                    <thead>
-                        <tr><th>Spiele</th><th>Siege</th><th>Unentsch.</th><th>Niederl.</th><th>Punkte</th><th>Pkt./Spiel</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr id="statsRow"><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0,00</td></tr>
-                    </tbody>
-                </table>
-                <div style="margin-top:14px;">
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                        <span style="font-size:0.82rem;font-weight:700;color:var(--accent);">Saison-Leistungskurve (Punkte-Schnitt je Spieltag)</span>
-                        <span style="font-size:0.74rem;color:var(--text-muted);" id="formChartTrendLabel">Noch keine Spiele</span>
+                <h2>Vereinshistorie (Bisherige Stationen)</h2>
+                <div style="overflow-x:auto;">
+                    <table>
+                        <thead><tr><th>Verein</th><th>Von</th><th>Bis</th><th>Spiele</th><th>Bilanz (S/U/N)</th><th>Pkt./Spiel</th></tr></thead>
+                        <tbody id="managerHistoryBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2C: TROPHÄENSCHRANK -->
+        <div id="mgr-sub-pokale" class="sub-content">
+            <div class="card">
+                <h2>Trophäenschrank</h2>
+                <div class="grid-3" style="margin-bottom:14px;background:#0b0e14;padding:12px;border-radius:8px;">
+                    <div>
+                        <label class="label">Wettbewerb / Kategorie (für Ruf-Bonus)</label>
+                        <select id="trophyCatSelect" class="select" onchange="onTrophyCatChange()">
+                            <option value="league1">1. Liga Meisterschaft (+15% Ruf)</option>
+                            <option value="cup">Nationaler Pokalsieg (+12% Ruf)</option>
+                            <option value="cl">Champions League Sieger (+25% Ruf)</option>
+                            <option value="el">Europa / Conference League (+18% Ruf)</option>
+                            <option value="league2">2. Liga Meisterschaft (+8% Ruf)</option>
+                            <option value="league3">3. Liga / 4. Liga Meisterschaft (+6% Ruf)</option>
+                            <option value="supercup">Supercup / Sonstiger Pokal (+4% Ruf)</option>
+                        </select>
                     </div>
-                    <div id="seasonFormChartBox" style="background:#0b0e14;border:1px solid var(--border);border-radius:8px;padding:8px;min-height:92px;"></div>
+                    <div>
+                        <label class="label">Titelbezeichnung</label>
+                        <input type="text" id="trophyTitleInput" class="input" value="Deutscher Meister">
+                    </div>
+                    <div>
+                        <label class="label">Eigenes Pokal-Foto (optional)</label>
+                        <input type="file" id="trophyFileInput" class="input" accept="image/*" style="padding:6px;">
+                    </div>
                 </div>
+                <button class="btn" onclick="addTrophy()">Trophäe &amp; Ruf-Bonus hinzufügen</button>
+                <div class="grid-4" id="trophyGrid" style="margin-top:16px;"></div>
             </div>
         </div>
 
-        <div class="card">
-            <h2>Saisonziele (EA FC 26 Vorgaben &amp; Eigene Tool-Ziele)</h2>
-            <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;">Trage hier die 2 Ziele aus EA FC 26 ein. Das Tool generiert zusätzlich 2 eigene Ziele.</p>
-            <div class="grid-2" style="margin-bottom:12px;">
-                <div style="display:flex;gap:8px;">
-                    <input type="text" id="eafcGoalInput" class="input" style="margin:0;" placeholder="EA FC 26 Ziel eingeben (z.B. Aufstieg schaffen)">
-                    <button class="btn btn-blue" onclick="addEafcGoal()">Hinzufügen</button>
+        <!-- 2D: SPIELSTAND SPEICHERN / LADEN -->
+        <div id="mgr-sub-save" class="sub-content">
+            <div class="card">
+                <h2>Spielstand Speichern / Laden</h2>
+                <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:12px;">
+                    Sichere hier deine Karriere als JSON-Datei auf deinem Gerät oder lade deinen bestehenden Spielstand (auch aus älteren Tool-Versionen).
+                </p>
+                <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+                    <button class="btn" onclick="downloadSaveFile()">Spielstand-Datei herunterladen (.json)</button>
+                    <input type="file" id="saveFileInput" accept=".json" style="background:#1e2533;padding:6px;border-radius:6px;color:#fff;font-size:0.82rem;">
+                    <button class="btn btn-blue" onclick="uploadSaveFile()">Spielstand-Datei laden</button>
+                    <button class="btn btn-red" onclick="resetCompleteGame()">Kompletten Spielstand zurücksetzen</button>
                 </div>
-                <div>
-                    <button class="btn btn-gray" onclick="generateRandomToolGoals()">Neue Zufalls-Ziele vom Tool generieren</button>
-                </div>
-            </div>
-            <div id="seasonGoalsList"></div>
-        </div>
-
-        <div class="card">
-            <h2>Vereinshistorie (Bisherige Stationen)</h2>
-            <div style="overflow-x:auto;">
-                <table>
-                    <thead><tr><th>Verein</th><th>Von</th><th>Bis</th><th>Spiele</th><th>Bilanz (S/U/N)</th><th>Pkt./Spiel</th></tr></thead>
-                    <tbody id="managerHistoryBody"></tbody>
-                </table>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>Trophäenschrank</h2>
-            <div class="grid-3" style="margin-bottom:14px;background:#0b0e14;padding:12px;border-radius:8px;">
-                <div>
-                    <label class="label">Wettbewerb / Kategorie (für Ruf-Bonus)</label>
-                    <select id="trophyCatSelect" class="select" onchange="onTrophyCatChange()">
-                        <option value="league1">1. Liga Meisterschaft (+15% Ruf)</option>
-                        <option value="cup">Nationaler Pokalsieg (+12% Ruf)</option>
-                        <option value="cl">Champions League Sieger (+25% Ruf)</option>
-                        <option value="el">Europa / Conference League (+18% Ruf)</option>
-                        <option value="league2">2. Liga Meisterschaft (+8% Ruf)</option>
-                        <option value="league3">3. Liga / 4. Liga Meisterschaft (+6% Ruf)</option>
-                        <option value="supercup">Supercup / Sonstiger Pokal (+4% Ruf)</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="label">Titelbezeichnung</label>
-                    <input type="text" id="trophyTitleInput" class="input" value="Deutscher Meister">
-                </div>
-                <div>
-                    <label class="label">Eigenes Pokal-Foto (optional)</label>
-                    <input type="file" id="trophyFileInput" class="input" accept="image/*" style="padding:6px;">
-                </div>
-            </div>
-            <button class="btn" onclick="addTrophy()">Trophäe &amp; Ruf-Bonus hinzufügen</button>
-            <div class="grid-4" id="trophyGrid" style="margin-top:16px;"></div>
-        </div>
-
-        <div class="card">
-            <h2>Spielstand Speichern / Laden</h2>
-            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-                <button class="btn" onclick="downloadSaveFile()">Spielstand-Datei herunterladen (.json)</button>
-                <input type="file" id="saveFileInput" accept=".json" style="background:#1e2533;padding:6px;border-radius:6px;color:#fff;font-size:0.82rem;">
-                <button class="btn btn-blue" onclick="uploadSaveFile()">Spielstand-Datei laden</button>
-                <button class="btn btn-red" onclick="resetCompleteGame()">Kompletten Spielstand zurücksetzen</button>
             </div>
         </div>
     </div>
-
     <!-- 3. KADER MANAGEMENT -->
     <div id="tab-squad" class="tab-content">
         <div class="sub-nav">
@@ -1057,6 +1093,7 @@
                 <div id="hierarchyPyramidContainer"></div>
             </div>
         </div>
+
         <!-- 3C: TRANSFERS & LEIHEN -->
         <div id="sub-transfers" class="sub-content">
             <div class="card">
@@ -1197,7 +1234,7 @@
                                 <button class="btn btn-gray" style="padding:4px 8px;font-size:0.75rem;" onclick="resetMatchSubs()">Zurücksetzen</button>
                             </div>
                             <p style="font-size:0.78rem;color:var(--text-muted);margin:0 0 8px 0;">
-                                Dokumentiere hier deine Wechsel aus EA FC 26. Eingewechselte Spieler erhalten ebenfalls Einsätze &amp; Teil-Belastung!
+                                Dokumentiere hier deine Wechsel aus EA FC. Eingewechselte Spieler erhalten ebenfalls Einsätze &amp; Teil-Belastung!
                             </p>
                             <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:6px;align-items:center;">
                                 <select id="subOutSelect" class="select" style="margin:0;font-size:0.8rem;"></select>
@@ -1253,7 +1290,7 @@
                 <div class="card">
                     <div class="label">Offener EA FC Scout-Abzugs-Pool</div>
                     <div style="font-size:1.45rem;font-weight:800;color:var(--danger);margin:6px 0;" id="finScoutPool">0 €</div>
-                    <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:8px;">Diesen Betrag im EA FC 26 Spiel über den Jugendscout-Trick abbauen.</div>
+                    <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:8px;">Diesen Betrag im EA FC Spiel über den Jugendscout-Trick abbauen.</div>
                     <div style="display:flex;gap:6px;">
                         <input type="number" id="scoutReduceInput" class="input" style="margin:0;" placeholder="Abgezogener Betrag">
                         <button class="btn btn-warn" onclick="reduceScoutPool()">Abzug verbuchen</button>
@@ -1322,13 +1359,21 @@
         </div>
     </div>
 
-    <!-- 5. PERSONAL -->
+    <!-- 5. PERSONAL (MIT DEN 5 GEWOHNTEN UNTER-TABS) -->
     <div id="tab-staff" class="tab-content">
+        <div class="sub-nav">
+            <button class="sub-btn active" onclick="switchStaffDept('Führung & Verwaltung', this)">Führung &amp; Verwaltung</button>
+            <button class="sub-btn" onclick="switchStaffDept('Trainerstab & Scouting', this)">Trainerstab &amp; Scouting</button>
+            <button class="sub-btn" onclick="switchStaffDept('Medizin & Gesundheit', this)">Medizin &amp; Gesundheit</button>
+            <button class="sub-btn" onclick="switchStaffDept('Nachwuchsleistungszentrum (NLZ)', this)">Nachwuchs (NLZ)</button>
+            <button class="sub-btn" onclick="switchStaffDept('Stadion & Betrieb', this)">Stadion &amp; Betrieb</button>
+        </div>
+
         <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
-                <h2 style="margin:0;border:none;padding:0;">Personal &amp; Mitarbeiterstab (<span id="staffHiredCount">0</span>/23 besetzt)</h2>
+                <h2 style="margin:0;border:none;padding:0;" id="staffDeptHeading">Führung &amp; Verwaltung (<span id="staffHiredCount">0</span>/26 Gesamt besetzt)</h2>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                    <button class="btn btn-blue" onclick="refreshStaffCandidates()">Neue Bewerber einladen (alle Posten)</button>
+                    <button class="btn btn-blue" onclick="refreshStaffCandidates()">Neue Bewerber einladen</button>
                     <button class="btn btn-warn" onclick="resetStaffAndCostsForNewSystem()">🔄 Personal &amp; Einstellungs-Kosten zurücksetzen</button>
                 </div>
             </div>
@@ -2154,13 +2199,12 @@ function getSponsorLogoSVG(name, primaryCol, accentCol) {
         '</svg>';
 }
 // ==========================================
-// 3. SPIELSTAND & SPEICHER-LOGIK (v10 + MIGRATION)
+// 3. SPIELSTAND & UNIVERSAL-IMPORT (1. FC STENDAL + v10)
 // ==========================================
 function buildDefaultInfraLevels() {
     const lvls = {};
     Object.values(INFRA_DEPARTMENTS).forEach(dept => {
         dept.items.forEach(item => {
-            // 4. und 3. Liga Gebäude starten bereits auf Ausbaustufe 1!
             lvls[item.key] = (item.minLeague === '4. Liga' || item.minLeague === '3. Liga') ? 1 : 0;
         });
     });
@@ -2225,6 +2269,7 @@ function createDefaultState() {
             sponsorOffers: []
         },
         staff: {
+            activeDept: 'Führung & Verwaltung',
             hired: {},
             candidates: {}
         },
@@ -2242,6 +2287,140 @@ function createDefaultState() {
 
 let state = createDefaultState();
 
+// Übersetzt sowohl das alte "club"-Format (z.B. 1. FC Stendal) als auch das neue Format zu 100 % verlustfrei!
+function normalizeLoadedData(parsed) {
+    const def = createDefaultState();
+    const res = Object.assign({}, def, parsed);
+
+    // 1. Altes "club"-Objekt unterstützen (z.B. 1. FC Stendal)
+    if (parsed.club && typeof parsed.club === 'object') {
+        if (parsed.club.name) res.clubName = parsed.club.name;
+        if (parsed.club.league) res.league = parsed.club.league;
+        if (typeof parsed.club.europeanCup === 'boolean') res.euroCup = parsed.club.europeanCup;
+        if (parsed.club.seasonStartYear) res.seasonStartYear = parsed.club.seasonStartYear;
+        if (parsed.club.matchday) res.matchday = parsed.club.matchday;
+        if (parsed.club.customMaxMatchdays) res.maxMatchdays = parsed.club.customMaxMatchdays;
+        if (parsed.club.colors) {
+            res.clubColors = Object.assign({}, def.clubColors, parsed.club.colors);
+        }
+    } else {
+        res.clubColors = Object.assign({}, def.clubColors, parsed.clubColors || {});
+    }
+
+    // 2. Manager-Daten & alte "stats"-Struktur zusammenführen
+    const pm = parsed.manager || {};
+    res.manager = Object.assign({}, def.manager, pm);
+    if (pm.birthDate && !pm.birth) res.manager.birth = pm.birthDate;
+    if (pm.nationality && !pm.nat) res.manager.nat = pm.nationality;
+    if (pm.customPhoto === null) res.manager.customPhoto = '';
+
+    if (pm.stats && typeof pm.stats === 'object') {
+        res.manager.clubStats = {
+            games: pm.stats.played || pm.stats.games || 0,
+            wins: pm.stats.won || pm.stats.wins || 0,
+            draws: pm.stats.drawn || pm.stats.draws || 0,
+            losses: pm.stats.lost || pm.stats.losses || 0
+        };
+    } else {
+        res.manager.clubStats = Object.assign({}, def.manager.clubStats, pm.clubStats || {});
+    }
+
+    if (!Array.isArray(res.manager.history)) res.manager.history = [];
+    if (Array.isArray(pm.goals) && (!Array.isArray(parsed.goals) || parsed.goals.length === 0)) {
+        res.goals = pm.goals;
+    }
+    if (Array.isArray(pm.trophies) && (!Array.isArray(parsed.trophies) || parsed.trophies.length === 0)) {
+        res.trophies = pm.trophies;
+    }
+    if (!Array.isArray(res.goals)) res.goals = def.goals;
+    if (!Array.isArray(res.trophies)) res.trophies = [];
+
+    // 3. Finanzen & alter scoutDeductionPool / toolBudget
+    res.finances = Object.assign({}, def.finances, parsed.finances || {});
+    if (parsed.club && typeof parsed.club === 'object') {
+        if (typeof parsed.club.scoutDeductionPool === 'number' && !res.finances.scoutPool) {
+            res.finances.scoutPool = parsed.club.scoutDeductionPool;
+        }
+        if (typeof parsed.club.toolBudget === 'number' && parsed.club.toolBudget > 0 && !res.finances.sponsorCredit) {
+            res.finances.sponsorCredit = parsed.club.toolBudget;
+        }
+    }
+    if (!Array.isArray(res.finances.ledger)) res.finances.ledger = [];
+    if (!Array.isArray(res.finances.activeSponsors)) res.finances.activeSponsors = [];
+    if (!Array.isArray(res.finances.sponsorOffers)) res.finances.sponsorOffers = [];
+
+    // Gesamteinnahmen / Ausgaben aus Ledger rekonstruieren, falls 0
+    if (res.finances.ledger.length > 0 && res.finances.totalIncome === 0 && res.finances.totalExpense === 0) {
+        res.finances.ledger.forEach(item => {
+            if (item.type === 'income') res.finances.totalIncome += (item.amount || 0);
+            else if (item.type === 'expense') res.finances.totalExpense += (item.amount || 0);
+        });
+    }
+
+    // 4. Taktik, Kader, Transfers & Trainingslager
+    res.tactics = Object.assign({}, def.tactics, parsed.tactics || {});
+    if (!Array.isArray(res.tactics.startingXI) || res.tactics.startingXI.length !== 11) {
+        res.tactics.startingXI = def.tactics.startingXI;
+    }
+    if (!Array.isArray(res.tactics.bench) || res.tactics.bench.length !== 7) {
+        res.tactics.bench = def.tactics.bench;
+    }
+    if (!Array.isArray(res.tactics.matchSubs)) res.tactics.matchSubs = [];
+
+    res.camps = Object.assign({}, def.camps, parsed.camps || {});
+    if (!Array.isArray(res.squad)) res.squad = [];
+    res.squad.forEach(p => {
+        if (typeof p.apps !== 'number') p.apps = 0;
+        if (typeof p.load !== 'number') p.load = 10;
+        if (typeof p.injuryGames !== 'number') p.injuryGames = 0;
+        if (!p.hierarchy) p.hierarchy = 'regular';
+        if (!p.avatarSeed) p.avatarSeed = p.name + '_' + p.id;
+    });
+    if (!Array.isArray(res.transfers)) res.transfers = [];
+
+    // 5. Personal
+    res.staff = Object.assign({}, def.staff, parsed.staff || {});
+    if (!res.staff.activeDept) res.staff.activeDept = 'Führung & Verwaltung';
+    if (!res.staff.hired || typeof res.staff.hired !== 'object') res.staff.hired = {};
+    if (!res.staff.candidates || typeof res.staff.candidates !== 'object') res.staff.candidates = {};
+
+    // 6. Stadion & Infrastruktur
+    res.stadium = Object.assign({}, def.stadium, parsed.stadium || {});
+    if (Array.isArray(parsed.stadiumBlocks) && parsed.stadiumBlocks.length === 30) {
+        res.stadium.blocks = parsed.stadiumBlocks;
+    }
+    if (!Array.isArray(res.stadium.blocks) || res.stadium.blocks.length !== 30) {
+        res.stadium.blocks = def.stadium.blocks;
+    }
+
+    res.infra = Object.assign({}, def.infra, parsed.infra || {});
+    const baseLvls = buildDefaultInfraLevels();
+    const mergedLvls = Object.assign({}, baseLvls, res.infra.levels || {});
+    Object.keys(baseLvls).forEach(k => {
+        if ((mergedLvls[k] || 0) < baseLvls[k]) mergedLvls[k] = baseLvls[k];
+    });
+    res.infra.levels = mergedLvls;
+    if (!Array.isArray(res.infra.constructions)) res.infra.constructions = [];
+
+    // 7. Saison-Leistungskurve rückwirkend aufbauen
+    if (!Array.isArray(res.seasonResults)) res.seasonResults = [];
+    const cs = res.manager.clubStats;
+    const totalRecorded = (cs.wins || 0) + (cs.draws || 0) + (cs.losses || 0);
+    if (totalRecorded > 0 && res.seasonResults.length < totalRecorded) {
+        const rebuilt = [];
+        let wLeft = cs.wins || 0, dLeft = cs.draws || 0, lLeft = cs.losses || 0;
+        let mdCounter = 1;
+        while (wLeft > 0 || dLeft > 0 || lLeft > 0) {
+            if (wLeft > 0) { rebuilt.push({ md: mdCounter++, pts: 3, res: 'S' }); wLeft--; }
+            if (dLeft > 0) { rebuilt.push({ md: mdCounter++, pts: 1, res: 'U' }); dLeft--; }
+            if (lLeft > 0) { rebuilt.push({ md: mdCounter++, pts: 0, res: 'N' }); lLeft--; }
+        }
+        res.seasonResults = rebuilt;
+    }
+
+    return res;
+}
+
 function loadState() {
     let raw = localStorage.getItem(SAVE_KEY);
     if (!raw) {
@@ -2255,56 +2434,7 @@ function loadState() {
 
     try {
         const parsed = JSON.parse(raw);
-        const def = createDefaultState();
-        state = Object.assign({}, def, parsed);
-        state.clubColors = Object.assign({}, def.clubColors, parsed.clubColors || {});
-        state.manager = Object.assign({}, def.manager, parsed.manager || {});
-        state.manager.clubStats = Object.assign({}, def.manager.clubStats, (parsed.manager && parsed.manager.clubStats) || {});
-        state.tactics = Object.assign({}, def.tactics, parsed.tactics || {});
-        state.camps = Object.assign({}, def.camps, parsed.camps || {});
-        state.finances = Object.assign({}, def.finances, parsed.finances || {});
-        state.staff = Object.assign({}, def.staff, parsed.staff || {});
-        state.stadium = Object.assign({}, def.stadium, parsed.stadium || {});
-        state.infra = Object.assign({}, def.infra, parsed.infra || {});
-
-        // Alle 4. und 3. Liga Gebäude mindestens auf Ausbaustufe 1 sichern (für bestehende Spielstände)
-        const baseLvls = buildDefaultInfraLevels();
-        const mergedLvls = Object.assign({}, baseLvls, state.infra.levels || {});
-        Object.keys(baseLvls).forEach(k => {
-            if ((mergedLvls[k] || 0) < baseLvls[k]) {
-                mergedLvls[k] = baseLvls[k];
-            }
-        });
-        state.infra.levels = mergedLvls;
-        if (!Array.isArray(state.infra.constructions)) state.infra.constructions = [];
-
-        if (!Array.isArray(state.seasonResults)) state.seasonResults = [];
-
-        // Rückwirkendes Auffüllen des Saison-Formkurven-Diagramms aus der bisherigen Saisonbilanz
-        const cs = state.manager.clubStats || { games: 0, wins: 0, draws: 0, losses: 0 };
-        const totalRecorded = cs.wins + cs.draws + cs.losses;
-        if (totalRecorded > 0 && state.seasonResults.length < totalRecorded) {
-            const rebuilt = [];
-            let wLeft = cs.wins, dLeft = cs.draws, lLeft = cs.losses;
-            let mdCounter = 1;
-            // Gleichmäßige Verteilung der bisherigen Ergebnisse auf die Spieltage
-            while (wLeft > 0 || dLeft > 0 || lLeft > 0) {
-                if (wLeft > 0) { rebuilt.push({ md: mdCounter++, pts: 3, res: 'S' }); wLeft--; }
-                if (dLeft > 0) { rebuilt.push({ md: mdCounter++, pts: 1, res: 'U' }); dLeft--; }
-                if (lLeft > 0) { rebuilt.push({ md: mdCounter++, pts: 0, res: 'N' }); lLeft--; }
-            }
-            state.seasonResults = rebuilt;
-        }
-
-        if (Array.isArray(state.squad)) {
-            state.squad.forEach(p => {
-                if (typeof p.apps !== 'number') p.apps = 0;
-                if (typeof p.load !== 'number') p.load = 10;
-                if (typeof p.injuryGames !== 'number') p.injuryGames = 0;
-                if (!p.hierarchy) p.hierarchy = 'regular';
-                if (!p.avatarSeed) p.avatarSeed = p.name + '_' + p.id;
-            });
-        }
+        state = normalizeLoadedData(parsed);
         saveState();
     } catch (e) {
         console.error('Fehler beim Laden:', e);
@@ -2351,7 +2481,6 @@ function quickUpdateClubColors() {
     updateAllUI();
 }
 
-// Ein-Klick-Reset für Personal & bisherige Einstellungs-Kosten beim Umstieg auf das Stufen-System
 function resetStaffAndCostsForNewSystem() {
     if (!confirm('Möchtest du alle aktuellen Angestellten ohne Abfindung freigeben und alle bisherigen Personal-Einstellungs-Buchungen aus dem Kontoauszug zurückrechnen, um dein Team nach den neuen Gebäude-Regeln neu aufzustellen?')) return;
 
@@ -2595,6 +2724,15 @@ function switchSubTab(parentTabId, subId, btnEl) {
     parent.querySelectorAll('.sub-btn').forEach(el => el.classList.remove('active'));
     document.getElementById(subId).classList.add('active');
     if (btnEl) btnEl.classList.add('active');
+    updateAllUI();
+}
+
+function switchStaffDept(deptName, btnEl) {
+    state.staff.activeDept = deptName;
+    const parent = document.getElementById('tab-staff');
+    parent.querySelectorAll('.sub-btn').forEach(el => el.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+    saveState();
     updateAllUI();
 }
 
@@ -2902,7 +3040,7 @@ function downloadSaveFile() {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'EAFC26_Karriere_' + state.clubName.replace(/\s+/g, '_') + '_ST' + state.matchday + '.json';
+    a.download = 'EAFC_Karriere_' + state.clubName.replace(/\s+/g, '_') + '_ST' + state.matchday + '.json';
     a.click();
 }
 
@@ -2921,54 +3059,12 @@ function uploadSaveFile() {
         }
 
         try {
-            const def = createDefaultState();
-            const merged = Object.assign({}, def, data);
-            merged.clubColors = Object.assign({}, def.clubColors, data.clubColors || {});
-            merged.manager = Object.assign({}, def.manager, data.manager || {});
-            merged.manager.clubStats = Object.assign({}, def.manager.clubStats, (data.manager && data.manager.clubStats) || {});
-            merged.tactics = Object.assign({}, def.tactics, data.tactics || {});
-            if (!Array.isArray(merged.tactics.startingXI) || merged.tactics.startingXI.length !== 11) {
-                merged.tactics.startingXI = def.tactics.startingXI;
-            }
-            if (!Array.isArray(merged.tactics.bench) || merged.tactics.bench.length !== 7) {
-                merged.tactics.bench = def.tactics.bench;
-            }
-            if (!Array.isArray(merged.tactics.matchSubs)) merged.tactics.matchSubs = [];
-
-            merged.camps = Object.assign({}, def.camps, data.camps || {});
-            merged.finances = Object.assign({}, def.finances, data.finances || {});
-            if (!Array.isArray(merged.finances.ledger)) merged.finances.ledger = [];
-            if (!Array.isArray(merged.finances.activeSponsors)) merged.finances.activeSponsors = [];
-            if (!Array.isArray(merged.finances.sponsorOffers)) merged.finances.sponsorOffers = [];
-
-            merged.staff = Object.assign({}, def.staff, data.staff || {});
-            if (!merged.staff.hired || typeof merged.staff.hired !== 'object') merged.staff.hired = {};
-            if (!merged.staff.candidates || typeof merged.staff.candidates !== 'object') merged.staff.candidates = {};
-
-            merged.stadium = Object.assign({}, def.stadium, data.stadium || {});
-            if (!Array.isArray(merged.stadium.blocks) || merged.stadium.blocks.length !== 30) {
-                merged.stadium.blocks = def.stadium.blocks;
-            }
-
-            merged.infra = Object.assign({}, def.infra, data.infra || {});
-            const baseLvls = buildDefaultInfraLevels();
-            const mergedLvls = Object.assign({}, baseLvls, (data.infra && data.infra.levels) || {});
-            Object.keys(baseLvls).forEach(k => {
-                if ((mergedLvls[k] || 0) < baseLvls[k]) mergedLvls[k] = baseLvls[k];
-            });
-            merged.infra.levels = mergedLvls;
-            if (!Array.isArray(merged.infra.constructions)) merged.infra.constructions = [];
-
-            if (!Array.isArray(merged.squad)) merged.squad = [];
-            if (!Array.isArray(merged.goals)) merged.goals = def.goals;
-            if (!Array.isArray(merged.trophies)) merged.trophies = [];
-            if (!Array.isArray(merged.transfers)) merged.transfers = [];
-
-            state = merged;
-            localStorage.setItem(SAVE_KEY, JSON.stringify(state));
-            loadState();
+            state = normalizeLoadedData(data);
+            if (state.finances.sponsorOffers.length === 0) generateNewSponsorOffers(false);
+            if (Object.keys(state.staff.candidates).length === 0) refreshStaffCandidates(false);
+            saveState();
             updateAllUI();
-            alert('Spielstand für "' + state.clubName + '" erfolgreich geladen!');
+            alert('Spielstand für "' + state.clubName + '" (Spieltag ' + state.matchday + ') erfolgreich geladen!');
         } catch (err) {
             console.error(err);
             alert('Fehler beim Übernehmen des Spielstands: ' + err.message);
@@ -3940,7 +4036,6 @@ function openMatchdayModal() {
         return;
     }
 
-    // Saisonstart-Prüfung am 1. Spieltag (nur freigeschaltete Pflichtposten prüfen!)
     if (state.matchday === 1 && state.manager.clubStats.games === 0) {
         const missingUnlocked = STAFF_ROLES.filter(r => isStaffRoleUnlocked(r) && !state.staff.hired[r.key]);
         if (missingUnlocked.length > 0) {
@@ -3958,7 +4053,7 @@ function openMatchdayModal() {
     }
 
     const html =
-        '<p style="font-size:0.9rem;">Wie ist dein Spiel am <b>' + state.matchday + '. Spieltag</b> in EA FC 26 ausgegangen?</p>' +
+        '<p style="font-size:0.9rem;">Wie ist dein Spiel am <b>' + state.matchday + '. Spieltag</b> in EA FC ausgegangen?</p>' +
         '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0;">' +
             '<button class="btn" style="padding:14px;font-size:1rem;" onclick="processMatchdayResult(\'S\')">SIEG (+3 Pkt.)</button>' +
             '<button class="btn btn-warn" style="padding:14px;font-size:1rem;" onclick="processMatchdayResult(\'U\')">REMIS (+1 Pkt.)</button>' +
@@ -3981,7 +4076,6 @@ function processMatchdayResult(res) {
 
     state.seasonResults.push({ md: state.matchday, pts: pts, res: res });
 
-    // Spieltags-Einnahmen berechnen (Zuschauer + Sponsoren + Infrastruktur)
     const stad = getStadiumSummary();
     const lgCfg = LEAGUE_CONFIG[state.league];
     const isHome = (state.matchday % 2 === 1);
@@ -4010,17 +4104,14 @@ function processMatchdayResult(res) {
         recordIncome('Spieltag ' + state.matchday + ' (' + (isHome ? 'Heimspiel' : 'Auswärts') + ' · ' + res + ')', matchIncome);
     }
 
-    // Ruf-Änderung
     if (res === 'S' && state.matchday % 3 === 0) {
         state.manager.reputation = Math.min(100, (state.manager.reputation || 10) + 1);
     } else if (res === 'N' && !state.staff.hired['pressesprecher'] && state.matchday % 4 === 0) {
         state.manager.reputation = Math.max(1, (state.manager.reputation || 10) - 1);
     }
 
-    // Belastung & Einsätze aktualisieren
     applyMatchLoadAndApps(false);
 
-    // Nächster Spieltag & Bauprojekte prüfen
     state.matchday += 1;
 
     state.stadium.blocks.forEach(b => {
@@ -4072,7 +4163,6 @@ function openSeasonEndModal() {
 function startNextSeason(outcome) {
     closeModal('eventModal');
 
-    // Jahresgehälter des Personals abbuchen
     let totalSalaries = 0;
     Object.values(state.staff.hired).forEach(st => {
         if (st && st.seasonSalary) totalSalaries += st.seasonSalary;
@@ -4081,7 +4171,6 @@ function startNextSeason(outcome) {
         recordExpense('Gehälter (Personal-Jahresgehälter ' + getSeasonString(state.seasonStartYear) + ')', totalSalaries);
     }
 
-    // Historie archivieren
     const cs = state.manager.clubStats;
     const pts = cs.wins * 3 + cs.draws;
     const ppg = cs.games > 0 ? (pts / cs.games).toFixed(2).replace('.', ',') : '0,00';
@@ -4094,7 +4183,6 @@ function startNextSeason(outcome) {
         ppg: ppg
     });
 
-    // Liga anpassen
     const order = ['4. Liga', '3. Liga', '2. Liga', '1. Liga'];
     let idx = order.indexOf(state.league);
     if (outcome === 'up' && idx < order.length - 1) {
@@ -4105,7 +4193,6 @@ function startNextSeason(outcome) {
         state.manager.reputation = Math.max(1, (state.manager.reputation || 10) - 4);
     }
 
-    // Neue Saisonwerte setzen (offener Scout-Pool bleibt als Schuld in der neuen Saison bestehen!)
     state.seasonStartYear += 1;
     state.matchday = 1;
     state.maxMatchdays = (state.league === '3. Liga') ? 38 : 34;
@@ -4199,7 +4286,7 @@ function updateAllUI() {
     goalsBox.innerHTML = state.goals.map(g =>
         '<div style="display:flex;justify-content:space-between;align-items:center;background:#0b0e14;padding:9px 12px;border-radius:8px;border:1px solid var(--border);margin-bottom:8px;">' +
             '<div>' +
-                '<span class="goal-tag ' + (g.type === 'eafc' ? 'tag-eafc' : 'tag-tool') + '">' + (g.type === 'eafc' ? 'EA FC 26' : 'TOOL-ZIEL') + '</span>' +
+                '<span class="goal-tag ' + (g.type === 'eafc' ? 'tag-eafc' : 'tag-tool') + '">' + (g.type === 'eafc' ? 'EA FC' : 'TOOL-ZIEL') + '</span>' +
                 '<span style="' + (g.done ? 'text-decoration:line-through;color:var(--text-muted);' : 'font-weight:600;') + '">' + g.text + '</span>' +
             '</div>' +
             '<div style="display:flex;gap:6px;">' +
@@ -4297,7 +4384,7 @@ function updateAllUI() {
         }).join('');
     }
 
-    // Mannschaftsrat-Pyramide
+    // Mannschaftsrat-Pyramide (echte Pyramidenform von schmal oben nach breit unten)
     const cap = state.squad.find(p => p.hierarchy === 'captain');
     const vice = state.squad.find(p => p.hierarchy === 'vice');
     const leaders = state.squad.filter(p => p.hierarchy === 'leader');
@@ -4313,18 +4400,20 @@ function updateAllUI() {
     };
 
     document.getElementById('hierarchyPyramidContainer').innerHTML =
-        '<div class="hier-tier" style="border-color:#eab308;"><b style="color:#fde047;">1. Kapitän &amp; Co-Kapitän (Mannschaftsrat-Spitze)</b><div class="hier-cards">' +
-            renderTierChips([cap, vice].filter(Boolean), 'Noch kein Kapitän / Co-Kapitän bestimmt.') +
-        '</div></div>' +
-        '<div class="hier-tier" style="border-color:var(--accent);"><b style="color:var(--accent);">2. Führungsspieler (max. 3 im Mannschaftsrat · aktuell ' + leaders.length + '/3)</b><div class="hier-cards">' +
-            renderTierChips(leaders, 'Keine Führungsspieler zugewiesen.') +
-        '</div></div>' +
-        '<div class="hier-tier"><b>3. Etablierte Kaderspieler (' + regulars.length + ')</b><div class="hier-cards">' +
-            renderTierChips(regulars, 'Keine Spieler in dieser Stufe.') +
-        '</div></div>' +
-        '<div class="hier-tier"><b style="color:#34d399;">4. Jugend- &amp; Perspektivspieler (' + youths.length + ')</b><div class="hier-cards">' +
-            renderTierChips(youths, 'Keine Jugendspieler im Kader.') +
-        '</div></div>';
+        '<div class="hier-pyramid-wrap">' +
+            '<div class="hier-tier pyr-1"><b style="color:#fde047;">▲ 1. Kapitän &amp; Co-Kapitän (Spitze)</b><div class="hier-cards">' +
+                renderTierChips([cap, vice].filter(Boolean), 'Noch kein Kapitän / Co-Kapitän bestimmt.') +
+            '</div></div>' +
+            '<div class="hier-tier pyr-2"><b style="color:var(--accent);">2. Führungsspieler (max. 3 im Mannschaftsrat · aktuell ' + leaders.length + '/3)</b><div class="hier-cards">' +
+                renderTierChips(leaders, 'Keine Führungsspieler zugewiesen.') +
+            '</div></div>' +
+            '<div class="hier-tier pyr-3"><b>3. Etablierte Kaderspieler (' + regulars.length + ')</b><div class="hier-cards">' +
+                renderTierChips(regulars, 'Keine Spieler in dieser Stufe.') +
+            '</div></div>' +
+            '<div class="hier-tier pyr-4"><b style="color:#34d399;">4. Jugend- &amp; Perspektivspieler (Kader-Basis · ' + youths.length + ')</b><div class="hier-cards">' +
+                renderTierChips(youths, 'Keine Jugendspieler im Kader.') +
+            '</div></div>' +
+        '</div>';
 
     // Transfers & Free Agents
     const fa = getAvailableFreeAgents();
@@ -4440,7 +4529,7 @@ function updateAllUI() {
         '</div>';
     }).join('');
 
-    // Finanzen & Kontoauszug (inkl. Einzelbuchungs-Löschbutton ✖)
+    // Finanzen & Kontoauszug
     document.getElementById('finScoutPool').textContent = formatMoney(state.finances.scoutPool);
     document.getElementById('finSponsorCredit').textContent = formatMoney(state.finances.sponsorCredit);
     const net = (state.finances.totalIncome || 0) - (state.finances.totalExpense || 0);
@@ -4491,61 +4580,62 @@ function updateAllUI() {
         '</div>'
     ).join('');
 
-    // Personal (23 Posten mit Gebäude-Voraussetzung & Direkt-Button)
+    // Personal (gefiltert nach dem ausgewählten Abteilungs-Unter-Tab)
     const hiredCount = Object.keys(state.staff.hired).length;
-    document.getElementById('staffHiredCount').textContent = hiredCount;
+    const activeStaffDept = state.staff.activeDept || 'Führung & Verwaltung';
+    const headingEl = document.getElementById('staffDeptHeading');
+    if (headingEl) {
+        headingEl.innerHTML = activeStaffDept + ' (<span id="staffHiredCount">' + hiredCount + '</span>/' + STAFF_ROLES.length + ' Gesamt besetzt)';
+    }
 
-    const depts = [...new Set(STAFF_ROLES.map(r => r.dept))];
-    document.getElementById('staffRoleContainer').innerHTML = depts.map(deptName => {
-        const rolesInDept = STAFF_ROLES.filter(r => r.dept === deptName);
-        return '<h3 style="color:var(--accent);font-size:1rem;margin:16px 0 8px 0;border-bottom:1px solid var(--border);padding-bottom:4px;">' + deptName + '</h3>' +
-            '<div class="grid-2">' +
-            rolesInDept.map(role => {
-                const unlocked = isStaffRoleUnlocked(role);
-                const hired = state.staff.hired[role.key];
-                const cands = state.staff.candidates[role.key] || [];
+    const rolesInDept = STAFF_ROLES.filter(r => r.dept === activeStaffDept);
+    document.getElementById('staffRoleContainer').innerHTML =
+        '<div class="grid-2">' +
+        rolesInDept.map(role => {
+            const unlocked = isStaffRoleUnlocked(role);
+            const hired = state.staff.hired[role.key];
+            const cands = state.staff.candidates[role.key] || [];
 
-                if (!unlocked) {
-                    return '<div style="background:#0b0e14;border:1px dashed #475569;border-radius:10px;padding:12px;opacity:0.88;">' +
-                        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
-                            '<b style="color:#cbd5e1;">🔒 ' + role.title + '</b>' +
-                            '<span style="font-size:0.72rem;background:#1e293b;color:#f59e0b;padding:2px 7px;border-radius:4px;font-weight:700;">Gesperrt</span>' +
-                        '</div>' +
-                        '<div style="font-size:0.8rem;color:var(--text-muted);margin:5px 0;">' + role.desc + '</div>' +
-                        '<div style="font-size:0.8rem;color:#fbbf24;margin-top:6px;">Benötigt: <b>' + role.reqText + '</b></div>' +
-                        (role.reqBuilding ? '<button class="btn btn-gray" style="padding:5px 10px;font-size:0.76rem;margin-top:8px;" onclick="jumpToBuilding(\'' + role.reqBuilding + '\')">Zur Infrastruktur wechseln →</button>' : '') +
-                    '</div>';
-                }
-
-                return '<div style="background:#0b0e14;border:1px solid ' + (hired ? 'var(--primary)' : 'var(--border)') + ';border-radius:10px;padding:12px;">' +
-                    '<div style="display:flex;justify-content:space-between;align-items:center;">' +
-                        '<b>' + role.title + '</b>' +
-                        '<span style="font-size:0.72rem;color:' + (hired ? '#34d399' : '#94a3b8') + ';font-weight:700;">' + (hired ? 'Besetzt ✓' : 'Vakant') + '</span>' +
+            if (!unlocked) {
+                return '<div style="background:#0b0e14;border:1px dashed #475569;border-radius:10px;padding:12px;opacity:0.88;">' +
+                    '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+                        '<b style="color:#cbd5e1;">🔒 ' + role.title + '</b>' +
+                        '<span style="font-size:0.72rem;background:#1e293b;color:#f59e0b;padding:2px 7px;border-radius:4px;font-weight:700;">Gesperrt</span>' +
                     '</div>' +
-                    '<div style="font-size:0.78rem;color:var(--text-muted);margin:3px 0 8px 0;">' + role.desc + '</div>' +
-                    (hired
-                        ? '<div style="display:flex;align-items:center;justify-content:space-between;background:#151a24;padding:8px;border-radius:8px;margin-bottom:8px;">' +
-                            '<div style="display:flex;align-items:center;gap:8px;">' +
-                                '<div class="avatar-box avatar-sm">' + getPersonAvatarSVG(hired.seed || hired.name, role.outfit) + '</div>' +
-                                '<div><b>' + hired.name + '</b> <span class="stars">' + getStarsHTML(hired.stars) + '</span><div style="font-size:0.74rem;color:var(--text-muted);">Jahresgehalt: ' + formatMoney(hired.seasonSalary) + '</div></div>' +
-                            '</div>' +
-                            '<button class="btn btn-red" style="padding:4px 8px;font-size:0.74rem;" onclick="fireStaffMember(\'' + role.key + '\')">Entlassen</button>' +
-                          '</div>'
-                        : '') +
-                    '<div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:4px;">Verfügbare Bewerber:</div>' +
-                    cands.map(c =>
-                        '<div style="display:flex;justify-content:space-between;align-items:center;background:#151a24;padding:5px 8px;border-radius:6px;margin-bottom:4px;font-size:0.8rem;">' +
-                            '<div style="display:flex;align-items:center;gap:6px;">' +
-                                '<div class="avatar-box avatar-sm" style="width:28px;height:28px;">' + getPersonAvatarSVG(c.seed || c.name, role.outfit) + '</div>' +
-                                '<span><b>' + c.name + '</b> <span class="stars" style="font-size:0.8rem;">' + getStarsHTML(c.stars) + '</span></span>' +
-                            '</div>' +
-                            '<button class="btn" style="padding:3px 8px;font-size:0.73rem;" onclick="hireStaffCandidate(\'' + role.key + '\',\'' + c.id + '\')">' + formatMoney(c.signFee) + '</button>' +
-                        '</div>'
-                    ).join('') +
+                    '<div style="font-size:0.8rem;color:var(--text-muted);margin:5px 0;">' + role.desc + '</div>' +
+                    '<div style="font-size:0.8rem;color:#fbbf24;margin-top:6px;">Benötigt: <b>' + role.reqText + '</b></div>' +
+                    (role.reqBuilding ? '<button class="btn btn-gray" style="padding:5px 10px;font-size:0.76rem;margin-top:8px;" onclick="jumpToBuilding(\'' + role.reqBuilding + '\')">Zur Infrastruktur wechseln →</button>' : '') +
                 '</div>';
-            }).join('') +
+            }
+
+            return '<div style="background:#0b0e14;border:1px solid ' + (hired ? 'var(--primary)' : 'var(--border)') + ';border-radius:10px;padding:12px;">' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+                    '<b>' + role.title + '</b>' +
+                    '<span style="font-size:0.72rem;color:' + (hired ? '#34d399' : '#94a3b8') + ';font-weight:700;">' + (hired ? 'Besetzt ✓' : 'Vakant') + '</span>' +
+                '</div>' +
+                '<div style="font-size:0.78rem;color:var(--text-muted);margin:3px 0 8px 0;">' + role.desc + '</div>' +
+                (hired
+                    ? '<div style="display:flex;align-items:center;justify-content:space-between;background:#151a24;padding:8px;border-radius:8px;margin-bottom:8px;">' +
+                        '<div style="display:flex;align-items:center;gap:8px;">' +
+                            '<div class="avatar-box avatar-sm">' + getPersonAvatarSVG(hired.seed || hired.name, role.outfit) + '</div>' +
+                            '<div><b>' + hired.name + '</b> <span class="stars">' + getStarsHTML(hired.stars) + '</span><div style="font-size:0.74rem;color:var(--text-muted);">Jahresgehalt: ' + formatMoney(hired.seasonSalary) + '</div></div>' +
+                        '</div>' +
+                        '<button class="btn btn-red" style="padding:4px 8px;font-size:0.74rem;" onclick="fireStaffMember(\'' + role.key + '\')">Entlassen</button>' +
+                      '</div>'
+                    : '') +
+                '<div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:4px;">Verfügbare Bewerber:</div>' +
+                cands.map(c =>
+                    '<div style="display:flex;justify-content:space-between;align-items:center;background:#151a24;padding:5px 8px;border-radius:6px;margin-bottom:4px;font-size:0.8rem;">' +
+                        '<div style="display:flex;align-items:center;gap:6px;">' +
+                            '<div class="avatar-box avatar-sm" style="width:28px;height:28px;">' + getPersonAvatarSVG(c.seed || c.name, role.outfit) + '</div>' +
+                            '<span><b>' + c.name + '</b> <span class="stars" style="font-size:0.8rem;">' + getStarsHTML(c.stars) + '</span></span>' +
+                        '</div>' +
+                        '<button class="btn" style="padding:3px 8px;font-size:0.73rem;" onclick="hireStaffCandidate(\'' + role.key + '\',\'' + c.id + '\')">' + formatMoney(c.signFee) + '</button>' +
+                    '</div>'
+                ).join('') +
             '</div>';
-    }).join('');
+        }).join('') +
+        '</div>';
 
     // Infrastruktur: Stadion 30 Blöcke
     const stadSum = getStadiumSummary();
