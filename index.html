@@ -2367,25 +2367,55 @@ function normalizeLoadedData(parsed) {
     }
     if (!Array.isArray(res.tactics.matchSubs)) res.tactics.matchSubs = [];
 
-        res.camps = Object.assign({}, def.camps, parsed.camps || {});
-    const rawPlayers = Array.isArray(parsed.squad) ? parsed.squad
-        : (Array.isArray(parsed.players) ? parsed.players
-        : (Array.isArray(parsed.roster) ? parsed.roster : []));
+    res.camps = Object.assign({}, def.camps, parsed.camps || {});
+
+    // Findet deine Spielerliste automatisch (egal ob unter squad, players, club.squad, etc.)
+    let rawPlayers = [];
+    const candidateArrays = [
+        parsed.squad,
+        parsed.players,
+        parsed.roster,
+        parsed.club && parsed.club.squad,
+        parsed.club && parsed.club.players,
+        parsed.squad && parsed.squad.players,
+        parsed.squad && parsed.squad.list
+    ];
+    for (let arr of candidateArrays) {
+        if (Array.isArray(arr) && arr.length > 0) {
+            rawPlayers = arr;
+            break;
+        }
+    }
+    if (rawPlayers.length === 0) {
+        Object.values(parsed).forEach(val => {
+            if (Array.isArray(val) && val.length > 0 && val[0] && val[0].name && val[0].pos) {
+                rawPlayers = val;
+            } else if (val && typeof val === 'object') {
+                Object.values(val).forEach(subVal => {
+                    if (Array.isArray(subVal) && subVal.length > 0 && subVal[0] && subVal[0].name && subVal[0].pos) {
+                        rawPlayers = subVal;
+                    }
+                });
+            }
+        });
+    }
+
     res.squad = rawPlayers.map((p, idx) => ({
         id: p.id || (Date.now() + idx),
-        name: p.name || p.playerName || 'Spieler ' + (idx + 1),
-        pos: p.pos || p.position || 'ZM',
-        rating: Number(p.rating || p.ovr || p.overall || 66),
+        name: p.name || 'Spieler ' + (idx + 1),
+        pos: p.pos || 'ZM',
+        rating: Number(p.rating || p.ovr || 66),
         age: Number(p.age || 23),
-        apps: Number(p.apps || p.appearances || p.games || 0),
-        load: Number(typeof p.load === 'number' ? p.load : (typeof p.fatigue === 'number' ? p.fatigue : 10)),
-        injuryGames: Number(p.injuryGames || p.injuredGames || 0),
-        hierarchy: p.hierarchy || (p.isCaptain ? 'captain' : (p.isViceCaptain ? 'vice' : 'regular')),
-        role: p.role || p.contractRole || 'Wichtig',
-        transferList: p.transferList || (p.onTransferList ? 'Ja' : 'Nein'),
+        apps: Number(p.apps !== undefined ? p.apps : (p.appearances || 0)),
+        load: Number(p.load !== undefined ? p.load : (p.fatigueLoad !== undefined ? p.fatigueLoad : 10)),
+        injuryGames: Number(p.injuryGames !== undefined ? p.injuryGames : (p.unavailableDays || 0)),
+        hierarchy: p.hierarchy || (p.isYouth === 'Ja' ? 'youth' : 'regular'),
+        role: p.role || 'Wichtig',
+        transferList: p.transferList || p.transferListed || 'Nein',
         avatarSeed: p.avatarSeed || ((p.name || 'Spieler') + '_' + (p.id || idx)),
         customPhoto: p.customPhoto || ''
     }));
+
 
     if (!Array.isArray(res.squad)) res.squad = [];
     res.squad.forEach(p => {
