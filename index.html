@@ -1331,17 +1331,21 @@
                 <div class="card">
                     <div class="label">Betriebs- &amp; Baukonto (Zweckgebunden)</div>
                     <div style="font-size:1.45rem;font-weight:800;color:var(--primary);margin:6px 0 4px 0;" id="finVisualBalance">0 €</div>
-                    <div style="background:#0b0e14;border:1px solid var(--border);border-radius:7px;padding:7px 9px;margin-bottom:6px;font-size:0.79rem;">
+                    <div style="background:#0b0e14;border:1px solid var(--border);border-radius:7px;padding:7px 9px;margin-bottom:6px;font-size:0.78rem;">
                         <div style="display:flex;justify-content:space-between;">
                             <span style="color:var(--text-muted);">Vorgemerkte Jahresgehälter:</span>
                             <b style="color:var(--warning);" id="finReservedSalaries">-0 €</b>
                         </div>
-                        <div style="display:flex;justify-content:space-between;margin-top:3px;padding-top:3px;border-top:1px solid #1e2533;">
-                            <span>Frei nach Gehältern:</span>
+                        <div style="display:flex;justify-content:space-between;margin-top:2px;">
+                            <span style="color:var(--text-muted);">Rest-Betriebskosten (Saison):</span>
+                            <b style="color:#f59e0b;" id="finReservedOps">-0 €</b>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;margin-top:4px;padding-top:4px;border-top:1px solid #1e2533;">
+                            <span>Frei nach allen Abzügen:</span>
                             <b id="finFreeAfterSalaries">0 €</b>
                         </div>
                     </div>
-                    <div style="font-size:0.75rem;color:var(--text-muted);">Deckt <b>nur</b> Bau, Personal &amp; Camps (niemals Spielerkäufe!).</div>
+                    <div style="font-size:0.74rem;color:var(--text-muted);">Deckt <b>nur</b> Bau, Personal &amp; Camps (niemals Spielerkäufe!).</div>
                 </div>
 
                 <div class="card">
@@ -1366,7 +1370,7 @@
                 <div class="card">
                     <h2 style="font-size:1rem;">🏛️ Saisonstart-Budget-Kappung (Steuern &amp; Rücklagen)</h2>
                     <p style="font-size:0.8rem;color:var(--text-muted);margin:0 0 10px 0;">
-                        Trage dein neues EA FC Transferbudget zu Saisonbeginn ein. Je nach Liga (<b>4. Liga: 15% · 3. Liga: 25% · 2. Liga: 40% · 1. Liga: 55%</b>) werden Steuern &amp; Stadionrücklagen auf den Scout-Pool gebucht.
+                        Trage dein neues EA FC Transferbudget zu Saisonbeginn ein. Je nach Liga (<b>4. Liga: 10% · 3. Liga: 15% · 2. Liga: 25% · 1. Liga: 35%</b>) werden Steuern &amp; Stadionrücklagen auf den Scout-Pool gebucht.
                     </p>
                     <div style="display:flex;gap:8px;">
                         <input type="number" id="seasonBudgetCapInput" class="input" style="margin:0;" placeholder="EA FC Transferbudget (€)" step="100000">
@@ -1374,6 +1378,20 @@
                     </div>
                 </div>
             </div>
+
+            <div class="card" style="padding:13px 16px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+                    <div>
+                        <div class="label" style="margin-bottom:3px;">🎟️ Aktuelle Ticketpreise (Ticket-Center Stufe <span id="ticketCenterLvlSpan">1</span>)</div>
+                        <div style="font-size:0.86rem;" id="ticketPricesDisplay">Stehplatz: <b>14 €</b> · Sitzplatz: <b>16 €</b> · VIP-Logen: <b>20 €</b></div>
+                    </div>
+                    <div>
+                        <div class="label" style="margin-bottom:3px;">⚙️ Laufende Betriebskosten (Aktueller Ausbaustand)</div>
+                        <div style="font-size:0.86rem;" id="opsCostsDisplay">Heimspiel (jedes 2. Spiel): <b style="color:#f87171;">37.500 €</b> · Spieltag-Unterhalt: <b style="color:#f87171;">19.950 €</b></div>
+                    </div>
+                </div>
+            </div>
+
 
             <div class="card">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
@@ -3057,7 +3075,7 @@ function applySeasonBudgetCap() {
         return;
     }
 
-    const rateMap = { '4. Liga': 0.15, '3. Liga': 0.25, '2. Liga': 0.40, '1. Liga': 0.55 };
+    const rateMap = { '4. Liga': 0.10, '3. Liga': 0.15, '2. Liga': 0.25, '1. Liga': 0.35 };
     const rate = rateMap[state.league] || 0.25;
     const taxAmount = Math.round(budget * rate);
 
@@ -3096,7 +3114,7 @@ function recalculateFinancesFromLedger(silent) {
         state.finances.activeSponsors = [];
     }
 
-    // Bestehende Mitarbeiter einmalig auf das neue Gehaltsniveau (-55% vom Ursprungswert) umrechnen
+     // Bestehende Mitarbeiter einmalig auf das neue Gehaltsniveau (-55% vom Ursprungswert) umrechnen
     Object.values(state.staff.hired || {}).forEach(st => {
         if (!st || !st.seasonSalary) return;
         if (st.rebalanced67 && !st.rebalanced55) {
@@ -4778,12 +4796,15 @@ function processMatchdayResult(res) {
     const stad = getStadiumSummary();
     const lgCfg = LEAGUE_CONFIG[state.league];
     const isHome = (state.matchday % 2 === 1);
+    const prices = getCurrentTicketPrices();
+    const ops = getCurrentOperatingCosts();
     let matchIncome = 0;
 
     if (isHome) {
-        const fillRate = Math.min(1.0, 0.65 + (state.manager.reputation / 250) + (state.staff.hired['fanbeauftragter'] ? 0.06 : 0));
+        const formRatio = cs.games > 0 ? ((cs.wins * 3 + cs.draws) / (cs.games * 3)) : 0.5;
+        const fillRate = Math.max(0.45, Math.min(1.0, 0.48 + (formRatio * 0.34) + (state.manager.reputation / 400) + (state.staff.hired['fanbeauftragter'] ? 0.06 : 0)));
         const ticketMult = 1 + getInfraBonus('ticket') + (state.staff.hired['stadionmanager'] ? 0.08 : 0);
-        const rawTickets = ((stad.steh * lgCfg.ticketPrice * 0.7) + (stad.sitz * lgCfg.ticketPrice) + (stad.vip * lgCfg.ticketPrice * 2.6)) * fillRate;
+        const rawTickets = ((stad.steh * prices.steh) + (stad.sitz * prices.sitz) + (stad.vip * prices.vip)) * fillRate;
         matchIncome += Math.round(rawTickets * ticketMult);
     }
 
@@ -4803,6 +4824,11 @@ function processMatchdayResult(res) {
 
     if (matchIncome > 0) {
         recordVisualIncome('Spieltag ' + state.matchday + ' (' + (isHome ? 'Heimspiel' : 'Auswärts') + ' · ' + res + ')', matchIncome);
+    }
+
+    const totalMatchOps = ops.facilityPerMatch + (isHome ? ops.stadiumPerHome : 0);
+    if (totalMatchOps > 0) {
+        recordExpense('Betriebskosten Spieltag ' + state.matchday + (isHome ? ' (inkl. Stadionbetrieb)' : ' (Vereinsgelände)'), totalMatchOps);
     }
 
     if (res === 'S' && state.matchday % 3 === 0) {
@@ -5305,13 +5331,36 @@ function updateAllUI() {
         '</div>';
     }).join('');
 
-    // Finanzen & Kontoauszug (inkl. vorgemerkter Personal-Jahresgehälter)
+    // Ticketpreise (abhängig vom Ticket-Center) & laufende Betriebskosten berechnen
+    const prices = getCurrentTicketPrices();
+    const ops = getCurrentOperatingCosts();
+
+    const tcSpan = document.getElementById('ticketCenterLvlSpan');
+    if (tcSpan) tcSpan.textContent = prices.tcLvl;
+    const tpDisp = document.getElementById('ticketPricesDisplay');
+    if (tpDisp) {
+        tpDisp.innerHTML = 'Stehplatz: <b>' + prices.steh + ' €</b> · Sitzplatz: <b>' + prices.sitz + ' €</b> · VIP-Logen: <b>' + prices.vip + ' €</b>';
+    }
+    const opDisp = document.getElementById('opsCostsDisplay');
+    if (opDisp) {
+        opDisp.innerHTML = 'Heimspiel (jedes 2. Spiel): <b style="color:#f87171;">' + formatMoney(ops.stadiumPerHome) + '</b> · Spieltag-Unterhalt: <b style="color:#f87171;">' + formatMoney(ops.facilityPerMatch) + '</b>';
+    }
+
+    // Vorgemerkte Jahresgehälter & geschätzte Rest-Betriebskosten bis Saisonende
     let reservedSalaries = 0;
     Object.values(state.staff.hired || {}).forEach(st => {
         if (st && st.seasonSalary) reservedSalaries += st.seasonSalary;
     });
+
+    const remGames = Math.max(0, (state.maxMatchdays - state.matchday) + 1);
+    let remHomeGames = 0;
+    for (let md = state.matchday; md <= state.maxMatchdays; md++) {
+        if (md % 2 === 1) remHomeGames++;
+    }
+    const reservedOps = (remGames * ops.facilityPerMatch) + (remHomeGames * ops.stadiumPerHome);
+
     const visBal = state.finances.visualBalance || 0;
-    const freeAfterSal = visBal - reservedSalaries;
+    const freeAfterSal = visBal - reservedSalaries - reservedOps;
 
     document.getElementById('finScoutPool').textContent = formatMoney(state.finances.scoutPool);
     const visEl = document.getElementById('finVisualBalance');
@@ -5320,6 +5369,8 @@ function updateAllUI() {
 
     const resSalEl = document.getElementById('finReservedSalaries');
     if (resSalEl) resSalEl.textContent = '-' + formatMoney(reservedSalaries);
+    const resOpsEl = document.getElementById('finReservedOps');
+    if (resOpsEl) resOpsEl.textContent = '-' + formatMoney(reservedOps);
     const freeSalEl = document.getElementById('finFreeAfterSalaries');
     if (freeSalEl) {
         freeSalEl.textContent = formatMoney(freeAfterSal);
@@ -5634,6 +5685,30 @@ function updateAllUI() {
             '</div>' +
             '<button class="btn" onclick="openMatchdayModal()">' + mdBtnLabel + '</button>' +
         '</div>';
+}
+function getCurrentTicketPrices() {
+    const tcLvl = Math.max(1, Math.min(5, (state.infra && state.infra.levels && state.infra.levels['ticketshop']) || 1));
+    return {
+        tcLvl: tcLvl,
+        steh: 13 + tcLvl,
+        sitz: 15 + tcLvl,
+        vip: 19 + tcLvl
+    };
+}
+
+function getCurrentOperatingCosts() {
+    let totalBlockLevels = 0;
+    (state.stadium.blocks || []).forEach(b => { totalBlockLevels += (b.level || 1); });
+    const stadDisc = state.staff.hired['stadionmanager'] ? 0.85 : 1.0;
+    const stadiumPerHome = Math.round(totalBlockLevels * 1250 * stadDisc);
+
+    let totalBuildingLevels = 0;
+    Object.values((state.infra && state.infra.levels) || {}).forEach(lvl => { totalBuildingLevels += (lvl || 0); });
+    const finLvl = (state.infra && state.infra.levels && state.infra.levels['finanz_abteilung']) || 0;
+    const bldDisc = Math.max(0.65, 1 - (finLvl * 0.04) - (state.staff.hired['platzwart'] ? 0.08 : 0));
+    const facilityPerMatch = Math.round(totalBuildingLevels * 1050 * bldDisc);
+
+    return { stadiumPerHome, facilityPerMatch };
 }
 
 // ==========================================
