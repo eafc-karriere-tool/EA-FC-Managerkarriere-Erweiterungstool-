@@ -386,79 +386,103 @@
             border: 1px solid #eab308;
         }
 
-        /* 5-Stufige Mannschaftsrat-Pyramide (Echtes Trapez-Dreieck) */
+        /* 5-Stufige Mannschaftsrat-Pyramide (Kerzengerades Gesamt-Dreieck) */
         .hier-pyramid-wrap {
             display: flex;
             flex-direction: column;
-            align-items: center;
-            gap: 6px;
-            max-width: 980px;
+            align-items: stretch;
+            gap: 4px;
+            width: 100%;
+            max-width: 1180px;
             margin: 0 auto;
-        }
-        .hier-tier {
-            background: linear-gradient(180deg, #111827, #0b0e14);
-            border-top: 2px solid var(--border);
-            border-bottom: 2px solid var(--border);
-            padding: 14px 44px 12px 44px;
-            text-align: center;
+            background: var(--border);
+            clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+            padding: 3px;
             box-sizing: border-box;
         }
+        .hier-tier {
+            position: relative;
+            background: linear-gradient(180deg, #161e2e, #0b0e14);
+            border-top: 2px solid var(--border);
+            padding: 12px 24% 12px 24%;
+            text-align: center;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
         .hier-tier.pyr-1 {
-            width: 36%;
-            min-width: 280px;
-            border-color: #eab308;
-            padding-top: 26px;
-            clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+            border-top: none;
+            padding: 118px 36% 12px 36%;
+            background: linear-gradient(180deg, #272009, #111622);
         }
         .hier-tier.pyr-2 {
-            width: 52%;
-            min-width: 310px;
-            border-color: #fbbf24;
-            clip-path: polygon(15.4% 0%, 84.6% 0%, 100% 100%, 0% 100%);
+            border-top-color: #eab308;
+            padding: 12px 34% 12px 34%;
         }
         .hier-tier.pyr-3 {
-            width: 68%;
-            min-width: 330px;
-            border-color: var(--accent);
-            clip-path: polygon(11.8% 0%, 88.2% 0%, 100% 100%, 0% 100%);
+            border-top-color: #fbbf24;
+            padding: 12px 29% 12px 29%;
         }
         .hier-tier.pyr-4 {
-            width: 84%;
-            min-width: 350px;
-            border-color: #64748b;
-            clip-path: polygon(9.5% 0%, 90.5% 0%, 100% 100%, 0% 100%);
+            border-top-color: var(--accent);
+            padding: 12px 23% 12px 23%;
         }
         .hier-tier.pyr-5 {
-            width: 100%;
-            border-color: #10b981;
-            clip-path: polygon(8% 0%, 92% 0%, 100% 100%, 0% 100%);
+            border-top-color: #10b981;
+            padding: 12px 20% 18px 20%;
         }
         @media (max-width: 760px) {
-            .hier-tier.pyr-1, .hier-tier.pyr-2, .hier-tier.pyr-3, .hier-tier.pyr-4, .hier-tier.pyr-5 {
-                width: 100%;
+            .hier-pyramid-wrap {
                 clip-path: none;
+                background: transparent;
+                padding: 0;
+                gap: 8px;
+            }
+            .hier-tier, .hier-tier.pyr-1, .hier-tier.pyr-2, .hier-tier.pyr-3, .hier-tier.pyr-4, .hier-tier.pyr-5 {
+                clip-path: none;
+                border: 1px solid var(--border);
                 border-radius: 10px;
                 padding: 11px 12px;
             }
         }
+
         }
         .hier-cards {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 10px;
+            align-items: center;
+            gap: 6px;
             margin-top: 8px;
         }
         .hier-player-chip {
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             background: #151a24;
             border: 1px solid #334155;
-            padding: 6px 10px;
-            border-radius: 8px;
+            border-radius: 6px;
+            padding: 4px 8px;
             text-align: left;
+            max-width: 175px;
+            flex: 0 0 auto;
         }
+        .hier-player-chip b {
+            font-size: 0.78rem !important;
+            display: block;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 115px;
+        }
+        .hier-player-chip .avatar-box {
+            width: 24px !important;
+            height: 24px !important;
+            flex-shrink: 0;
+        }
+
 
         /* Taktik, Schieberegler & Aufstellung mit Rollen/Schwerpunkten */
         .tactic-layout {
@@ -1128,6 +1152,8 @@
                         <tbody id="squadTableBody"></tbody>
                     </table>
                 </div>
+            </div>
+        </div>
 
         <!-- 3B: MANNSCHAFTSRAT & HIERARCHIE (5 STUFEN PYRAMIDE) -->
         <div id="sub-hierarchie" class="sub-content">
