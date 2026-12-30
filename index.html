@@ -1226,16 +1226,16 @@
                     <div>
                         <label class="label">Spielaufbau</label>
                         <select id="tacBuildUp" class="select" onchange="saveTactics()">
-                            <option value="Ausgewogen">Ausgewogen</option>
+                            <option value="Balance">Balance</option>
                             <option value="Konter">Konter</option>
                             <option value="Kurzpassspiel">Kurzpassspiel</option>
                         </select>
                     </div>
                     <div>
-                        <label class="label">Defensiv-Höhe: <b id="tacDepthVal" style="color:var(--accent);">50</b> (<span id="tacDepthLabel" style="color:var(--primary);">Ausgewogen</span>)</label>
+                        <label class="label">Defensiv-Höhe: <b id="tacDepthVal" style="color:var(--accent);">50</b> (<span id="tacDepthLabel" style="color:var(--primary);">Balance</span>)</label>
                         <input type="range" id="tacDepthSlider" class="range-slider" min="1" max="100" value="50" oninput="onDefenseDepthChange(this.value)">
                         <div style="display:flex;justify-content:space-between;font-size:0.68rem;color:var(--text-muted);margin-top:2px;">
-                            <span>1 (Tief)</span><span>50 (Ausgewogen)</span><span>70 (Hoch)</span><span>95+ (Aggressiv)</span>
+                            <span>1 (Tief)</span><span>50 (Balance)</span><span>70 (Hoch)</span><span>95+ (Aggressiv)</span>
                         </div>
                     </div>
                 </div>
@@ -1912,55 +1912,80 @@ const FORMATIONS = {
     ]
 };
 
-// EA FC Spielerrollen & Schwerpunkte je Position
+// EA FC Spielerrollen & Schwerpunkte je Position (1:1 nach FUT.GG)
 const EAFC_ROLES_AND_FOCUS = {
     'TW': {
-        roles: ['Torwart', 'Mitspielender Torwart'],
-        focuses: ['Verteidigen', 'Ausgewogen']
+        'TW-Libero': ['Balance', 'Aufbau'],
+        'TW-Profi': ['Verteidigung', 'Balance'],
+        'Ball Playing Keeper': ['Aufbau']
     },
     'IV': {
-        roles: ['Verteidiger', 'Stopper', 'Ballspielender Verteidiger'],
-        focuses: ['Verteidigen', 'Ausgewogen', 'Aufbau']
+        'Flügelabwehr': ['Verteidigung', 'Aggressivität', 'Unterstützung'],
+        'Mitspielende Abwehr': ['Verteidigung', 'Aufbau', 'Aggressivität'],
+        'Variable Abwehr': ['Balance', 'Aggressivität'],
+        'Abwehr': ['Verteidigung', 'Balance']
     },
     'LV': {
-        roles: ['Außenverteidiger', 'Flügelverteidiger', 'Offensiver Flügelverteidiger', 'Falscher Verteidiger'],
-        focuses: ['Verteidigen', 'Ausgewogen', 'Unterstützen', 'Angriff']
+        'Äußere Abwehr': ['Verteidigung', 'Balance', 'Vielseitig'],
+        'Inverser mobiler Flügel': ['Aufbau', 'Angriff'],
+        'Offensiver Flügel': ['Unterstützung', 'Angriff'],
+        'Mobiler Flügel': ['Balance', 'Unterstützung'],
+        'Zentrale Abwehr': ['Verteidigung', 'Balance']
     },
     'RV': {
-        roles: ['Außenverteidiger', 'Flügelverteidiger', 'Offensiver Flügelverteidiger', 'Falscher Verteidiger'],
-        focuses: ['Verteidigen', 'Ausgewogen', 'Unterstützen', 'Angriff']
+        'Äußere Abwehr': ['Verteidigung', 'Balance', 'Vielseitig'],
+        'Inverser mobiler Flügel': ['Angriff', 'Aufbau'],
+        'Offensiver Flügel': ['Unterstützung', 'Angriff'],
+        'Mobiler Flügel': ['Balance', 'Unterstützung'],
+        'Zentrale Abwehr': ['Verteidigung', 'Balance']
     },
     'ZDM': {
-        roles: ['Abräumer', 'Tiefliegender Spielmacher', 'Zentraler Mittelfeldspieler', 'Box-to-Box'],
-        focuses: ['Verteidigen', 'Ausgewogen', 'Aufbau', 'Unterstützen']
+        'Tief stehender Motor': ['Verteidigung', 'Bewegungsfreiheit', 'Aufbau'],
+        'Absicherung': ['Verteidigung', 'Bewegungsfreiheit', 'Ballgewinn'],
+        'Mobiles Mittelfeld': ['Verteidigung', 'Aufbau'],
+        'Variables Mittelfeld': ['Balance'],
+        'Innenvert.-Profi': ['Verteidigung']
     },
     'ZM': {
-        roles: ['Box-to-Box', 'Abräumer', 'Tiefliegender Spielmacher', 'Spielmacher', 'Halbflügel'],
-        focuses: ['Verteidigen', 'Ausgewogen', 'Unterstützen', 'Angriff']
+        'Halbflügel': ['Angriff', 'Balance', 'Unterstützung'],
+        'Motor': ['Angriff', 'Bewegungsfreiheit'],
+        'Tief stehender Motor': ['Verteidigung', 'Aufbau'],
+        'Absicherung': ['Verteidigung', 'Ballgewinn'],
+        'Allrounder': ['Balance', 'Ballgewinn']
     },
     'ZOM': {
-        roles: ['Spielmacher', 'Schattenstürmer', 'Halbflügel', 'Klassischer Zehner'],
-        focuses: ['Ausgewogen', 'Umherstreifen', 'Angriff', 'Aufbau']
+        'Motor': ['Bewegungsfreiheit', 'Aufbau', 'Balance'],
+        'Klassische 10': ['Angriff', 'Spielfeldbreite', 'Vielseitig'],
+        'Halbflügel': ['Balance', 'Angriff', 'Bewegungsfreiheit'],
+        'Schattensturm': ['Angriff']
     },
     'LM': {
-        roles: ['Flügelspieler', 'Breiter Mittelfeldspieler', 'Innenstürmer', 'Breiter Spielmacher'],
-        focuses: ['Verteidigen', 'Ausgewogen', 'Unterstützen', 'Angriff']
+        'Flügelmittelfeld': ['Unterstützung', 'Aufbau', 'Verteidigung'],
+        'Innensturm': ['Angriff', 'Balance'],
+        'Flügelmotor': ['Aufbau', 'Angriff'],
+        'Flügelsturm': ['Angriff', 'Balance']
     },
     'RM': {
-        roles: ['Flügelspieler', 'Breiter Mittelfeldspieler', 'Innenstürmer', 'Breiter Spielmacher'],
-        focuses: ['Verteidigen', 'Ausgewogen', 'Unterstützen', 'Angriff']
+        'Flügelmittelfeld': ['Verteidigung', 'Aufbau', 'Unterstützung'],
+        'Innensturm': ['Angriff', 'Balance'],
+        'Flügelmotor': ['Aufbau', 'Angriff'],
+        'Flügelsturm': ['Balance', 'Angriff']
     },
     'LF': {
-        roles: ['Flügelspieler', 'Innenstürmer', 'Breiter Spielmacher'],
-        focuses: ['Ausgewogen', 'Unterstützen', 'Angriff', 'Umherstreifen']
+        'Innensturm': ['Bewegungsfreiheit', 'Balance', 'Angriff'],
+        'Flügelsturm': ['Balance', 'Angriff', 'Vielseitig'],
+        'Flügelmotor': ['Aufbau', 'Angriff']
     },
     'RF': {
-        roles: ['Flügelspieler', 'Innenstürmer', 'Breiter Spielmacher'],
-        focuses: ['Ausgewogen', 'Unterstützen', 'Angriff', 'Umherstreifen']
+        'Innensturm': ['Bewegungsfreiheit', 'Balance', 'Angriff'],
+        'Flügelsturm': ['Balance', 'Angriff', 'Vielseitig'],
+        'Flügelmotor': ['Aufbau', 'Angriff']
     },
     'ST': {
-        roles: ['Stoßstürmer', 'Knipser', 'Zielspieler', 'Falsche 9'],
-        focuses: ['Angriff', 'Ausgewogen', 'Unterstützen', 'Abgeschlossen']
+        'Vordere Anspielstation': ['Spielfeldbreite', 'Balance', 'Angriff'],
+        'Torjagd': ['Angriff', 'Vielseitig', 'Unterstützung'],
+        'Vorgerückter Sturm': ['Vielseitig', 'Angriff', 'Unterstützung'],
+        'Falsche 9': ['Aufbau', 'Angriff']
     }
 };
 
@@ -4206,7 +4231,7 @@ function bookTrainingCamp(campId, seasonPeriod) {
 function getDefenseDepthLabel(val) {
     const v = Number(val) || 50;
     if (v <= 30) return 'Tief';
-    if (v <= 60) return 'Ausgewogen';
+    if (v <= 60) return 'Balance';
     if (v <= 85) return 'Hoch';
     return 'Aggressiv';
 }
@@ -4236,8 +4261,17 @@ function saveTactics() {
 
 function setSlotRole(slotIdx, roleVal) {
     if (!Array.isArray(state.tactics.slotRoles)) state.tactics.slotRoles = ['', '', '', '', '', '', '', '', '', '', ''];
+    if (!Array.isArray(state.tactics.slotFocuses)) state.tactics.slotFocuses = ['', '', '', '', '', '', '', '', '', '', ''];
     state.tactics.slotRoles[slotIdx] = roleVal;
+
+    const slots = FORMATIONS[state.tactics.formation] || FORMATIONS['4-3-3'];
+    const posKey = (slots[slotIdx] && slots[slotIdx].role) || 'ZM';
+    const posMap = EAFC_ROLES_AND_FOCUS[posKey] || EAFC_ROLES_AND_FOCUS['ZM'];
+    const validFocuses = posMap[roleVal] || Object.values(posMap)[0] || ['Balance'];
+    state.tactics.slotFocuses[slotIdx] = validFocuses[0];
+
     saveState();
+    updateAllUI();
 }
 
 function setSlotFocus(slotIdx, focusVal) {
@@ -4297,7 +4331,12 @@ function autoFillBestXI() {
     });
 
     for (let i = 0; i < 7; i++) {
-        const sub = available.find(p => !usedIds.has(p.id));
+        let sub = null;
+        if (i === 0) {
+            sub = available.find(p => !usedIds.has(p.id) && p.pos === 'TW') || available.find(p => !usedIds.has(p.id));
+        } else {
+            sub = available.find(p => !usedIds.has(p.id) && p.pos !== 'TW') || available.find(p => !usedIds.has(p.id));
+        }
         if (sub) {
             usedIds.add(sub.id);
             state.tactics.bench[i] = sub.id;
@@ -5248,7 +5287,8 @@ function updateAllUI() {
 
     // Taktik, Schieberegler & Spielfeld mit Spielerrollen + Schwerpunkten
     document.getElementById('tacFormation').value = state.tactics.formation || '4-3-3';
-    document.getElementById('tacBuildUp').value = state.tactics.buildUp || 'Ausgewogen';
+    const curBuildUp = (state.tactics.buildUp === 'Ausgewogen' || !state.tactics.buildUp) ? 'Balance' : state.tactics.buildUp;
+    document.getElementById('tacBuildUp').value = curBuildUp;
     const curDepth = state.tactics.defenseDepth || 50;
     document.getElementById('tacDepthSlider').value = curDepth;
     document.getElementById('tacDepthVal').textContent = curDepth;
@@ -5258,21 +5298,59 @@ function updateAllUI() {
     const fitPlayers = state.squad.filter(p => (p.injuryGames || 0) === 0);
     const pitchBox = document.getElementById('pitchSlotsContainer');
 
+    const POS_GROUPS = [
+        { label: 'Abwehr (LV / IV / RV)', posList: ['LV', 'IV', 'RV'] },
+        { label: 'Zentrales Mittelfeld (ZDM / ZM / ZOM)', posList: ['ZDM', 'ZM', 'ZOM'] },
+        { label: 'Flügel (LM / RM / LF / RF)', posList: ['LM', 'RM', 'LF', 'RF'] },
+        { label: 'Sturm (ST)', posList: ['ST'] }
+    ];
+
+    const buildOptList = (arr, selId) => arr.map(p =>
+        '<option value="' + p.id + '"' + (p.id === selId ? ' selected' : '') + '>' + p.pos + ' · ' + p.name + ' (' + p.rating + ')</option>'
+    ).join('');
+
     pitchBox.innerHTML = slots.map((sl, idx) => {
         const selId = state.tactics.startingXI[idx];
         const selPlayer = state.squad.find(x => x.id === selId);
         const isGk = (sl.role === 'TW');
         const isCap = (selPlayer && selPlayer.hierarchy === 'captain');
-        const opts = '<option value="">-- ' + sl.role + ' frei --</option>' + fitPlayers.map(p =>
-            '<option value="' + p.id + '"' + (p.id === selId ? ' selected' : '') + '>' + p.pos + ' ' + p.name + ' (' + p.rating + ')</option>'
-        ).join('');
 
-        const rfData = EAFC_ROLES_AND_FOCUS[sl.role] || EAFC_ROLES_AND_FOCUS['ZM'];
-        const savedRole = (state.tactics.slotRoles && state.tactics.slotRoles[idx]) || rfData.roles[0];
-        const savedFocus = (state.tactics.slotFocuses && state.tactics.slotFocuses[idx]) || rfData.focuses[0];
+        let opts = '<option value="">-- ' + sl.role + ' frei --</option>';
+        if (isGk) {
+            const gks = fitPlayers.filter(p => p.pos === 'TW').sort((a, b) => b.rating - a.rating);
+            opts += buildOptList(gks, selId);
+        } else {
+            const fieldPlayers = fitPlayers.filter(p => p.pos !== 'TW');
+            const grp = POS_GROUPS.find(g => g.posList.includes(sl.role)) || POS_GROUPS[1];
+            const groupPlayers = fieldPlayers
+                .filter(p => grp.posList.includes(p.pos))
+                .sort((a, b) => {
+                    const ia = grp.posList.indexOf(a.pos);
+                    const ib = grp.posList.indexOf(b.pos);
+                    if (ia !== ib) return ia - ib;
+                    return b.rating - a.rating;
+                });
+            const otherPlayers = fieldPlayers
+                .filter(p => !grp.posList.includes(p.pos))
+                .sort((a, b) => b.rating - a.rating);
 
-        const roleOpts = rfData.roles.map(r => '<option value="' + r + '"' + (r === savedRole ? ' selected' : '') + '>' + r + '</option>').join('');
-        const focusOpts = rfData.focuses.map(f => '<option value="' + f + '"' + (f === savedFocus ? ' selected' : '') + '>' + f + '</option>').join('');
+            opts += '<optgroup label="' + grp.label + '">' + buildOptList(groupPlayers, selId) + '</optgroup>';
+            if (otherPlayers.length > 0) {
+                opts += '<optgroup label="── Alle übrigen Feldspieler ──">' + buildOptList(otherPlayers, selId) + '</optgroup>';
+            }
+        }
+
+        const posMap = EAFC_ROLES_AND_FOCUS[sl.role] || EAFC_ROLES_AND_FOCUS['ZM'];
+        const roleKeys = Object.keys(posMap);
+        const rawSavedRole = state.tactics.slotRoles && state.tactics.slotRoles[idx];
+        const savedRole = roleKeys.includes(rawSavedRole) ? rawSavedRole : roleKeys[0];
+
+        const focusList = posMap[savedRole] || ['Balance'];
+        const rawSavedFocus = state.tactics.slotFocuses && state.tactics.slotFocuses[idx];
+        const savedFocus = focusList.includes(rawSavedFocus) ? rawSavedFocus : focusList[0];
+
+        const roleOpts = roleKeys.map(r => '<option value="' + r + '"' + (r === savedRole ? ' selected' : '') + '>' + r + '</option>').join('');
+        const focusOpts = focusList.map(f => '<option value="' + f + '"' + (f === savedFocus ? ' selected' : '') + '>' + f + '</option>').join('');
 
         return '<div class="pitch-slot" style="left:' + sl.x + '%;top:' + sl.y + '%;">' +
             '<div class="jersey-chip ' + (isGk ? 'is-gk' : '') + '">' +
@@ -5288,9 +5366,30 @@ function updateAllUI() {
     const benchBox = document.getElementById('benchSlotsContainer');
     benchBox.innerHTML = [0,1,2,3,4,5,6].map(bIdx => {
         const bId = state.tactics.bench[bIdx];
-        const opts = '<option value="">-- Bankplatz ' + (bIdx + 1) + ' leer --</option>' + fitPlayers.map(p =>
-            '<option value="' + p.id + '"' + (p.id === bId ? ' selected' : '') + '>' + p.pos + ' · ' + p.name + ' (GES ' + p.rating + ')</option>'
-        ).join('');
+        let opts = '';
+        if (bIdx === 0) {
+            const gks = fitPlayers.filter(p => p.pos === 'TW').sort((a, b) => b.rating - a.rating);
+            opts = '<option value="">-- Bankplatz 1 (Nur TW) frei --</option>' + buildOptList(gks, bId);
+        } else {
+            opts = '<option value="">-- Bankplatz ' + (bIdx + 1) + ' frei --</option>';
+            POS_GROUPS.forEach(grp => {
+                const grpPlayers = fitPlayers
+                    .filter(p => grp.posList.includes(p.pos))
+                    .sort((a, b) => {
+                        const ia = grp.posList.indexOf(a.pos);
+                        const ib = grp.posList.indexOf(b.pos);
+                        if (ia !== ib) return ia - ib;
+                        return b.rating - a.rating;
+                    });
+                if (grpPlayers.length > 0) {
+                    opts += '<optgroup label="' + grp.label + '">' + buildOptList(grpPlayers, bId) + '</optgroup>';
+                }
+            });
+            const selBPlayer = fitPlayers.find(p => p.id === bId);
+            if (selBPlayer && selBPlayer.pos === 'TW') {
+                opts += '<optgroup label="Torwart"><option value="' + selBPlayer.id + '" selected>TW · ' + selBPlayer.name + ' (' + selBPlayer.rating + ')</option></optgroup>';
+            }
+        }
         return '<select class="select" style="margin-bottom:6px;padding:6px;font-size:0.82rem;" onchange="setBenchSlot(' + bIdx + ', this.value)">' + opts + '</select>';
     }).join('');
 
