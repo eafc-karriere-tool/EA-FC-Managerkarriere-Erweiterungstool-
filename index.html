@@ -5720,13 +5720,13 @@ function getCurrentOperatingCosts() {
     let totalBlockLevels = 0;
     (state.stadium.blocks || []).forEach(b => { totalBlockLevels += (b.level || 1); });
     const stadDisc = state.staff.hired['stadionmanager'] ? 0.85 : 1.0;
-    const stadiumPerHome = Math.round(totalBlockLevels * 1250 * stadDisc);
+    const stadiumPerHome = Math.round(totalBlockLevels * 2150 * stadDisc);
 
     let totalBuildingLevels = 0;
     Object.values((state.infra && state.infra.levels) || {}).forEach(lvl => { totalBuildingLevels += (lvl || 0); });
     const finLvl = (state.infra && state.infra.levels && state.infra.levels['finanz_abteilung']) || 0;
     const bldDisc = Math.max(0.65, 1 - (finLvl * 0.04) - (state.staff.hired['platzwart'] ? 0.08 : 0));
-    const facilityPerMatch = Math.round(totalBuildingLevels * 1050 * bldDisc);
+    const facilityPerMatch = Math.round(totalBuildingLevels * 1650 * bldDisc);
 
     return { stadiumPerHome, facilityPerMatch };
 }
