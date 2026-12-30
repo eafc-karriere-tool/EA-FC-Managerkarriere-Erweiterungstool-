@@ -3185,16 +3185,36 @@ function recalculateFinancesFromLedger(silent) {
         }
     }
 
+    // 4. Fehlende Stadion- & Vereinsbetriebskosten für bereits gespielte Saisonspiele einmalig nachberechnen
+    let retroOps = 0;
+    const alreadyPaidOps = (state.finances.ledger || []).some(l => String(l.desc || '').indexOf('Nachberechnung Betriebskosten') !== -1);
+    const loggedOpsMatches = (state.finances.ledger || []).filter(l => String(l.desc || '').indexOf('Betriebskosten Spieltag') === 0).length;
+    const missingOpsGames = Math.max(0, (cs.games || 0) - loggedOpsMatches);
+
+    if (missingOpsGames > 0 && !alreadyPaidOps) {
+        const ops = getCurrentOperatingCosts();
+        let homeGamesCount = 0;
+        for (let g = 1; g <= missingOpsGames; g++) {
+            if (g % 2 === 1) homeGamesCount++;
+        }
+        retroOps = (missingOpsGames * ops.facilityPerMatch) + (homeGamesCount * ops.stadiumPerHome);
+        if (retroOps > 0) {
+            recordExpense('Nachberechnung Betriebskosten (' + missingOpsGames + ' gespielte Spiele / ' + homeGamesCount + ' Heimspiele)', retroOps);
+        }
+    }
+
     if (!silent) {
         saveState();
         updateAllUI();
         alert(
-            'Kontoauszug & Personal-Tarife neu berechnet!\n' +
+            'Kontoauszug, Personal-Tarife & Betriebskosten neu berechnet!\n' +
             '• Gesamtausgaben: ' + formatMoney(state.finances.totalExpense) + '\n' +
             '• Gesamteinnahmen: ' + formatMoney(state.finances.totalIncome) + '\n' +
-            (retroBonus > 0 ? '• Nachzahlung Sponsoren-Prämien: +' + formatMoney(retroBonus) : '• Sponsoren-Prämien: Aktuell')
+            (retroBonus > 0 ? '• Nachzahlung Sponsoren-Prämien: +' + formatMoney(retroBonus) + '\n' : '') +
+            (retroOps > 0 ? '• Nachberechnung Betriebskosten (' + missingOpsGames + ' Spiele): -' + formatMoney(retroOps) : '• Betriebskosten: Aktuell')
         );
     }
+
 }
 
 // Einzelne Buchung im Kontoauszug entfernen & exakt zurückrechnen
