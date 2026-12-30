@@ -386,27 +386,61 @@
             border: 1px solid #eab308;
         }
 
-        /* 5-Stufige Mannschaftsrat-Pyramide */
+        /* 5-Stufige Mannschaftsrat-Pyramide (Echtes Trapez-Dreieck) */
         .hier-pyramid-wrap {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 10px;
+            gap: 6px;
+            max-width: 980px;
+            margin: 0 auto;
         }
         .hier-tier {
-            background: #0b0e14;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 11px 12px;
+            background: linear-gradient(180deg, #111827, #0b0e14);
+            border-top: 2px solid var(--border);
+            border-bottom: 2px solid var(--border);
+            padding: 14px 44px 12px 44px;
             text-align: center;
+            box-sizing: border-box;
         }
-        .hier-tier.pyr-1 { width: 42%; min-width: 260px; border-color: #eab308; }
-        .hier-tier.pyr-2 { width: 56%; min-width: 280px; border-color: #fbbf24; }
-        .hier-tier.pyr-3 { width: 72%; min-width: 300px; border-color: var(--accent); }
-        .hier-tier.pyr-4 { width: 86%; min-width: 310px; }
-        .hier-tier.pyr-5 { width: 100%; border-color: #10b981; }
+        .hier-tier.pyr-1 {
+            width: 36%;
+            min-width: 280px;
+            border-color: #eab308;
+            padding-top: 26px;
+            clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+        }
+        .hier-tier.pyr-2 {
+            width: 52%;
+            min-width: 310px;
+            border-color: #fbbf24;
+            clip-path: polygon(15.4% 0%, 84.6% 0%, 100% 100%, 0% 100%);
+        }
+        .hier-tier.pyr-3 {
+            width: 68%;
+            min-width: 330px;
+            border-color: var(--accent);
+            clip-path: polygon(11.8% 0%, 88.2% 0%, 100% 100%, 0% 100%);
+        }
+        .hier-tier.pyr-4 {
+            width: 84%;
+            min-width: 350px;
+            border-color: #64748b;
+            clip-path: polygon(9.5% 0%, 90.5% 0%, 100% 100%, 0% 100%);
+        }
+        .hier-tier.pyr-5 {
+            width: 100%;
+            border-color: #10b981;
+            clip-path: polygon(8% 0%, 92% 0%, 100% 100%, 0% 100%);
+        }
         @media (max-width: 760px) {
-            .hier-tier.pyr-1, .hier-tier.pyr-2, .hier-tier.pyr-3, .hier-tier.pyr-4, .hier-tier.pyr-5 { width: 100%; }
+            .hier-tier.pyr-1, .hier-tier.pyr-2, .hier-tier.pyr-3, .hier-tier.pyr-4, .hier-tier.pyr-5 {
+                width: 100%;
+                clip-path: none;
+                border-radius: 10px;
+                padding: 11px 12px;
+            }
+        }
         }
         .hier-cards {
             display: flex;
@@ -1052,46 +1086,48 @@
             </div>
         </div>
     </div>
-    <!-- 3. KADER MANAGEMENT -->
+     <!-- 3. KADER MANAGEMENT -->
     <div id="tab-squad" class="tab-content">
         <div class="sub-nav">
-            <button class="sub-btn active" onclick="switchSubTab('squad', 'sub-kader', this)">Spielerkader &amp; Belastung</button>
+            <button class="sub-btn active" onclick="switchSubTab('squad', 'sub-kader', this)">Kader</button>
             <button class="sub-btn" onclick="switchSubTab('squad', 'sub-hierarchie', this)">Mannschaftsrat &amp; Hierarchie</button>
-            <button class="sub-btn" onclick="switchSubTab('squad', 'sub-transfers', this)">Transfers &amp; Leihen</button>
+            <button class="sub-btn" onclick="switchSubTab('squad', 'sub-transfers', this)">Transfermarkt</button>
             <button class="sub-btn" onclick="switchSubTab('squad', 'sub-taktik', this)">Aufstellung, Taktik &amp; Wechsel</button>
             <button class="sub-btn" onclick="switchSubTab('squad', 'sub-camps', this)">Trainingslager &amp; Vorbereitung</button>
         </div>
 
-        <!-- 3A: SPIELERKADER -->
+        <!-- 3A: SPIELERKADER (TEAM-ZENTRALE) -->
         <div id="sub-kader" class="sub-content active">
             <div class="card">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-                    <h2 style="margin:0;border:none;padding:0;">Aktueller Spielerkader (<span id="squadCount">0</span> Spieler)</h2>
+                    <h2 style="margin:0;border:none;padding:0;">Team-Zentrale (<span id="squadCount">0</span> Spieler)</h2>
                     <div style="display:flex;gap:8px;flex-wrap:wrap;">
                         <button class="btn btn-blue" onclick="openSquadModal()">+ Spieler hinzufügen</button>
                         <button class="btn btn-gray" onclick="openBulkSquadModal()">+ Mehrere Spieler (Schnell-Import)</button>
                     </div>
                 </div>
                 <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:10px;">
-                    Sortierung: <b>TW → IV → LV/RV → ZDM/ZM/ZOM → LM/RM → LF/RF/ST</b>. Belastung: <span style="color:#34d399;font-weight:700;">Grün</span> (Frisch), <span style="color:#fbbf24;font-weight:700;">Orange</span> (Erhöht → Physio), <span style="color:#f87171;font-weight:700;">Rot</span> (Überlastet → Arzt oder Verletzungsgefahr!).
+                    Sortierung (wie EA FC): <b>TW → LV → IV → RV → ZDM → LM → ZM → ZOM → RM → LF → RF → ST</b> · Belastung: <span style="color:#34d399;font-weight:700;">Grün</span> (Frisch), <span style="color:#fbbf24;font-weight:700;">Orange</span> (Erhöht → Physio), <span style="color:#f87171;font-weight:700;">Rot</span> (Überlastet → Arzt).
                 </div>
                 <div style="overflow-x:auto;">
                     <table>
                         <thead>
                             <tr>
-                                <th>Spieler &amp; Pos</th>
-                                <th>GES / Alter</th>
-                                <th>Spiele &amp; Belastung</th>
-                                <th>Hierarchie &amp; Vertragsrolle</th>
-                                <th>Status &amp; Ausfall</th>
-                                <th>Transfer / Aktion</th>
+                                <th>Pos</th>
+                                <th></th>
+                                <th>Name</th>
+                                <th>Alt.</th>
+                                <th>Ges.</th>
+                                <th>Spiele<br>Belastung</th>
+                                <th>Hierarchie<br>Spielerrolle</th>
+                                <th>Status<br>Ausfall</th>
+                                <th>Transfer</th>
+                                <th>Aktion</th>
                             </tr>
                         </thead>
                         <tbody id="squadTableBody"></tbody>
                     </table>
                 </div>
-            </div>
-        </div>
 
         <!-- 3B: MANNSCHAFTSRAT & HIERARCHIE (5 STUFEN PYRAMIDE) -->
         <div id="sub-hierarchie" class="sub-content">
@@ -1314,7 +1350,8 @@
         <div class="sub-nav">
             <button class="sub-btn active" onclick="switchSubTab('finances', 'sub-konto', this)">Kontoauszug (Übersicht)</button>
             <button class="sub-btn" onclick="switchSubTab('finances', 'sub-manual', this)">Manuelle Buchungen</button>
-            <button class="sub-btn" onclick="switchSubTab('finances', 'sub-sponsors', this)">Sponsoren-Verträge (5 Kategorien)</button>
+            <button class="sub-btn" onclick="switchSubTab('finances', 'sub-sponsors', this)">Sponsoren</button>
+
         </div>
 
         <div id="sub-konto" class="sub-content active">
@@ -1482,7 +1519,7 @@
     <!-- 6. INFRASTRUKTUR -->
     <div id="tab-infrastructure" class="tab-content">
         <div class="sub-nav">
-            <button class="sub-btn active" onclick="switchSubTab('infrastructure', 'infra-stadion', this)">Stadion (30 Blöcke / 90.000 Plätze)</button>
+            <button class="sub-btn active" onclick="switchSubTab('infrastructure', 'infra-stadion', this)">Stadion-Ausbau</button>
             <button class="sub-btn" onclick="switchInfraDept('infra-geschaeftsstelle', this)">Geschäftsstelle &amp; Verwaltung</button>
             <button class="sub-btn" onclick="switchInfraDept('infra-stadion-technik', this)">Stadion-Ausstattung &amp; Technik</button>
             <button class="sub-btn" onclick="switchInfraDept('infra-umfeld', this)">Stadionumfeld &amp; Fans</button>
@@ -1990,8 +2027,9 @@ const EAFC_ROLES_AND_FOCUS = {
 };
 
 const POS_SORT_ORDER = {
-    'TW': 1, 'IV': 2, 'LV': 3, 'RV': 4, 'ZDM': 5, 'ZM': 6, 'ZOM': 7, 'LM': 8, 'RM': 9, 'LF': 10, 'RF': 11, 'ST': 12
+    'TW': 1, 'LV': 2, 'IV': 3, 'RV': 4, 'ZDM': 5, 'LM': 6, 'ZM': 7, 'ZOM': 8, 'RM': 9, 'LF': 10, 'RF': 11, 'ST': 12
 };
+
 // ==========================================
 // 2. GRAFIK-ENGINE (STUDIO-AVATARE, 3D-GEBÄUDE & PANORAMEN)
 // ==========================================
@@ -5176,7 +5214,7 @@ function updateAllUI() {
 
     const sqBody = document.getElementById('squadTableBody');
     if (sortedSquad.length === 0) {
-        sqBody.innerHTML = '<tr><td colspan="6" style="color:var(--text-muted);text-align:center;padding:18px;">Noch keine Spieler im Kader. Klicke oben auf "+ Spieler hinzufügen" oder "+ Mehrere Spieler".</td></tr>';
+        sqBody.innerHTML = '<tr><td colspan="10" style="color:var(--text-muted);text-align:center;padding:18px;">Noch keine Spieler im Kader. Klicke oben auf "+ Spieler hinzufügen" oder "+ Mehrere Spieler".</td></tr>';
     } else {
         sqBody.innerHTML = sortedSquad.map(p => {
             const posCls = p.pos === 'TW' ? 'pos-tw' : (['IV','LV','RV'].includes(p.pos) ? 'pos-def' : (['ZDM','ZM','ZOM','LM','RM'].includes(p.pos) ? 'pos-mid' : 'pos-att'));
@@ -5192,45 +5230,49 @@ function updateAllUI() {
 
             let medBtns = '';
             if (load >= 45 && load < 75) {
-                medBtns = '<button class="btn btn-warn" style="padding:3px 7px;font-size:0.72rem;margin-top:4px;" onclick="treatPlayerWithStaff(' + p.id + ', \'physio\')">Physio</button>';
+                medBtns = '<br><button class="btn btn-warn" style="padding:3px 7px;font-size:0.72rem;margin-top:4px;" onclick="treatPlayerWithStaff(' + p.id + ', \'physio\')">Physio</button>';
             } else if (load >= 75 || p.injuryGames > 0) {
-                medBtns = '<button class="btn btn-red" style="padding:3px 7px;font-size:0.72rem;margin-top:4px;" onclick="treatPlayerWithStaff(' + p.id + ', \'arzt\')">Arzt</button>';
+                medBtns = '<br><button class="btn btn-red" style="padding:3px 7px;font-size:0.72rem;margin-top:4px;" onclick="treatPlayerWithStaff(' + p.id + ', \'arzt\')">Arzt</button>';
             }
 
             const curRole = p.role || 'Wichtig';
 
             return '<tr>' +
-                '<td><div style="display:flex;align-items:center;gap:9px;">' +
-                    '<div class="avatar-box avatar-sm">' + avHtml + '</div>' +
-                    '<div><span class="pos-badge ' + posCls + '">' + p.pos + '</span> <b style="font-size:0.92rem;">' + p.name + '</b> ' + milestoneHtml + '</div>' +
-                '</div></td>' +
-                '<td><b>' + p.rating + '</b> GES<br><span style="font-size:0.76rem;color:var(--text-muted);">' + p.age + ' Jahre</span></td>' +
-                '<td><b>' + (p.apps || 0) + '</b> Spiele<br><span class="load-pill ' + loadCls + '">Belastung: ' + load + '%</span> ' + medBtns + '</td>' +
-                '<td>' +
-                    '<select class="select" style="margin:0 0 4px 0;padding:4px;font-size:0.77rem;" onchange="setPlayerHierarchy(' + p.id + ', this.value)">' +
+                '<td style="width:44px;"><span class="pos-badge ' + posCls + '">' + p.pos + '</span></td>' +
+                '<td style="width:46px;"><div class="avatar-box avatar-sm">' + avHtml + '</div></td>' +
+                '<td><b style="font-size:0.92rem;">' + p.name + '</b> ' + milestoneHtml + '</td>' +
+                '<td style="white-space:nowrap;">' + p.age + ' J.</td>' +
+                '<td><b>' + p.rating + '</b></td>' +
+                '<td style="white-space:nowrap;"><b>' + (p.apps || 0) + '</b> Spiele<br><span class="load-pill ' + loadCls + '">Bel.: ' + load + '%</span>' + medBtns + '</td>' +
+                '<td style="width:152px;">' +
+                    '<select class="select" style="width:146px;margin:0 0 4px 0;padding:4px 5px;font-size:0.76rem;" onchange="setPlayerHierarchy(' + p.id + ', this.value)">' +
                         '<option value="captain"' + (p.hierarchy === 'captain' ? ' selected' : '') + '>Kapitän [C]</option>' +
                         '<option value="vice"' + (p.hierarchy === 'vice' ? ' selected' : '') + '>Co-Kapitän [VC]</option>' +
                         '<option value="leader"' + (p.hierarchy === 'leader' ? ' selected' : '') + '>Führungsspieler</option>' +
                         '<option value="regular"' + (p.hierarchy === 'regular' ? ' selected' : '') + '>Normaler Spieler</option>' +
                         '<option value="youth"' + (p.hierarchy === 'youth' ? ' selected' : '') + '>Jugendspieler</option>' +
-                    '</select>' +
-                    '<select class="select" style="margin:0;padding:4px;font-size:0.77rem;color:#38bdf8;" onchange="setPlayerContractRole(' + p.id + ', this.value)">' +
-                        '<option value="Schlüsselspieler"' + (curRole === 'Schlüsselspieler' ? ' selected' : '') + '>Rolle: Schlüsselspieler</option>' +
-                        '<option value="Wichtig"' + (curRole === 'Wichtig' ? ' selected' : '') + '>Rolle: Wichtig</option>' +
-                        '<option value="Rotation"' + (curRole === 'Rotation' ? ' selected' : '') + '>Rolle: Rotation</option>' +
-                        '<option value="Perspektiv"' + (curRole === 'Perspektiv' ? ' selected' : '') + '>Rolle: Perspektiv</option>' +
-                        '<option value="Sporadisch"' + (curRole === 'Sporadisch' ? ' selected' : '') + '>Rolle: Sporadisch</option>' +
+                    '</select><br>' +
+                    '<select class="select" style="width:146px;margin:0;padding:4px 5px;font-size:0.76rem;color:#38bdf8;" onchange="setPlayerContractRole(' + p.id + ', this.value)">' +
+                        '<option value="Schlüsselspieler"' + (curRole === 'Schlüsselspieler' ? ' selected' : '') + '>Schlüsselspieler</option>' +
+                        '<option value="Wichtig"' + (curRole === 'Wichtig' ? ' selected' : '') + '>Wichtig</option>' +
+                        '<option value="Rotation"' + (curRole === 'Rotation' ? ' selected' : '') + '>Rotation</option>' +
+                        '<option value="Perspektiv"' + (curRole === 'Perspektiv' ? ' selected' : '') + '>Perspektiv</option>' +
+                        '<option value="Sporadisch"' + (curRole === 'Sporadisch' ? ' selected' : '') + '>Sporadisch</option>' +
                     '</select>' +
                 '</td>' +
-                '<td>' +
+                '<td style="white-space:nowrap;">' +
                     (p.injuryGames > 0
                         ? '<span style="color:#f87171;font-weight:800;">🏥 Verletzt (' + p.injuryGames + ' Sp.)</span><br><button class="cap-btn" onclick="togglePlayerInjuryManual(' + p.id + ')">Fit melden</button>'
                         : '<span style="color:#34d399;font-weight:700;">Fit</span><br><button class="cap-btn" onclick="togglePlayerInjuryManual(' + p.id + ')">+ Verletzung</button>') +
                 '</td>' +
-                '<td>' +
-                    '<button class="cap-btn ' + (p.transferList === 'Ja' ? 'active' : '') + '" onclick="toggleTransferList(' + p.id + ')">' + (p.transferList === 'Ja' ? 'Auf Transferliste' : 'Transferliste') + '</button> ' +
-                    '<button class="cap-btn" onclick="openSquadModal(' + p.id + ')">✎</button> ' +
-                    '<button class="cap-btn" style="color:#f87171;" onclick="deleteSquadPlayer(' + p.id + ')">✖</button>' +
+                '<td style="white-space:nowrap;">' +
+                    '<button class="cap-btn ' + (p.transferList === 'Ja' ? 'active' : '') + '" onclick="toggleTransferList(' + p.id + ')">' + (p.transferList === 'Ja' ? 'Auf Transferliste' : 'Transferliste') + '</button>' +
+                '</td>' +
+                '<td style="width:42px;text-align:center;">' +
+                    '<div style="display:flex;flex-direction:column;gap:4px;align-items:center;">' +
+                        '<button class="cap-btn" style="width:28px;padding:3px 0;" title="Bearbeiten" onclick="openSquadModal(' + p.id + ')">✎</button>' +
+                        '<button class="cap-btn" style="width:28px;padding:3px 0;color:#f87171;" title="Löschen" onclick="deleteSquadPlayer(' + p.id + ')">✖</button>' +
+                    '</div>' +
                 '</td>' +
             '</tr>';
         }).join('');
@@ -5259,13 +5301,13 @@ function updateAllUI() {
             '<div class="hier-tier pyr-2"><b style="color:#fbbf24;">2. Co-Kapitän</b><div class="hier-cards">' +
                 renderTierChips(vice ? [vice] : [], 'Noch kein Co-Kapitän bestimmt.') +
             '</div></div>' +
-            '<div class="hier-tier pyr-3"><b style="color:var(--accent);">3. Weitere Führungsspieler (max. 3 im Mannschaftsrat · ' + leaders.length + '/3)</b><div class="hier-cards">' +
-                renderTierChips(leaders, 'Keine weiteren Führungsspieler zugewiesen.') +
+            '<div class="hier-tier pyr-3"><b style="color:var(--accent);">3. Führungsspieler (' + leaders.length + '/3)</b><div class="hier-cards">' +
+                renderTierChips(leaders, 'Keine Führungsspieler zugewiesen.') +
             '</div></div>' +
-            '<div class="hier-tier pyr-4"><b>4. Restliche Kaderspieler (' + regulars.length + ')</b><div class="hier-cards">' +
+            '<div class="hier-tier pyr-4"><b>4. Normale Spieler (' + regulars.length + ')</b><div class="hier-cards">' +
                 renderTierChips(regulars, 'Keine Spieler in dieser Stufe.') +
             '</div></div>' +
-            '<div class="hier-tier pyr-5"><b style="color:#34d399;">5. Jugendspieler (Jugendmannschaft / Basis · ' + youths.length + ')</b><div class="hier-cards">' +
+            '<div class="hier-tier pyr-5"><b style="color:#34d399;">5. Jugendspieler (' + youths.length + ')</b><div class="hier-cards">' +
                 renderTierChips(youths, 'Keine Jugendspieler im Kader.') +
             '</div></div>' +
         '</div>';
