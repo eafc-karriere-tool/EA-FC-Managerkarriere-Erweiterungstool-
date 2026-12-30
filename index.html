@@ -1340,10 +1340,15 @@
                             <span style="color:var(--text-muted);">Rest-Betriebskosten (Saison):</span>
                             <b style="color:#f59e0b;" id="finReservedOps">-0 €</b>
                         </div>
+                        <div style="display:flex;justify-content:space-between;margin-top:2px;">
+                            <span style="color:var(--text-muted);">Geschätzte Rest-Einnahmen:</span>
+                            <b style="color:#38bdf8;" id="finEstIncome">+0 €</b>
+                        </div>
                         <div style="display:flex;justify-content:space-between;margin-top:4px;padding-top:4px;border-top:1px solid #1e2533;">
-                            <span>Frei nach allen Abzügen:</span>
+                            <span>Saisonend-Prognose (Baukonto):</span>
                             <b id="finFreeAfterSalaries">0 €</b>
                         </div>
+
                     </div>
                     <div style="font-size:0.74rem;color:var(--text-muted);">Deckt <b>nur</b> Bau, Personal &amp; Camps (niemals Spielerkäufe!).</div>
                 </div>
@@ -5379,8 +5384,36 @@ function updateAllUI() {
     }
     const reservedOps = (remGames * ops.facilityPerMatch) + (remHomeGames * ops.stadiumPerHome);
 
+    const stadSumEst = getStadiumSummary();
+    const csEst = state.manager.clubStats || { games: 0, wins: 0, draws: 0 };
+    const formEst = csEst.games > 0 ? ((csEst.wins * 3 + csEst.draws) / (csEst.games * 3)) : 0.45;
+    const fillEst = Math.max(0.45, Math.min(1.0, 0.48 + (formEst * 0.34) + ((state.manager.reputation || 10) / 400) + (state.staff.hired['fanbeauftragter'] ? 0.06 : 0)));
+    const ticketMultEst = 1 + getInfraBonus('ticket') + (state.staff.hired['stadionmanager'] ? 0.08 : 0);
+    const perHomeTicketEst = ((stadSumEst.steh * prices.steh) + (stadSumEst.sitz * prices.sitz) + (stadSumEst.vip * prices.vip)) * fillEst * ticketMultEst;
+
+    const spMultEst = 1 + getInfraBonus('sponsor') + (state.staff.hired['finanzleiter'] ? 0.10 : 0);
+    let spMatchSum = 0, spWinSum = 0, spStaySum = 0;
+    Object.values(state.finances.activeSponsorsByCat || {}).forEach(sp => {
+        if (!sp) return;
+        spMatchSum += (sp.matchBonus || 0);
+        spWinSum += (sp.winBonus || 0);
+        spStaySum += (sp.stayBonus || 0);
+    });
+
+    const lgCfgEst = LEAGUE_CONFIG[state.league];
+    const winProbEst = csEst.games > 0 ? (csEst.wins / csEst.games) : 0.38;
+    const drawProbEst = csEst.games > 0 ? (csEst.draws / csEst.games) : 0.26;
+    const perGamePraemie = ((spMatchSum + (spWinSum * winProbEst)) * spMultEst) + (lgCfgEst.winBonus * winProbEst) + (lgCfgEst.drawBonus * drawProbEst) + getInfraBonus('match');
+
+    const estRestIncome = remGames > 0
+        ? Math.round((remHomeGames * perHomeTicketEst) + (remGames * perGamePraemie) + (spStaySum * spMultEst))
+        : 0;
+
+    const estEl = document.getElementById('finEstIncome');
+    if (estEl) estEl.textContent = '+' + formatMoney(estRestIncome);
+
     const visBal = state.finances.visualBalance || 0;
-    const freeAfterSal = visBal - reservedSalaries - reservedOps;
+    const freeAfterSal = visBal - reservedSalaries - reservedOps + estRestIncome;
 
     document.getElementById('finScoutPool').textContent = formatMoney(state.finances.scoutPool);
     const visEl = document.getElementById('finVisualBalance');
