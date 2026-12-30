@@ -2644,13 +2644,13 @@ function normalizeLoadedData(parsed) {
         res.goals = def.goals;
     }
 
-    // Trophäen
+    // Trophäen (nur echte Pokale mit Titel, niemals Transfer-Einträge!)
     const rawTrophies = findArrayInParsed(parsed, [
         parsed.trophies,
         pm.trophies,
         parsed.club && parsed.club.trophies
-    ], item => item && typeof item === 'object' && (item.title || item.name) && (item.svgType || item.season || item.trophyType));
-    res.trophies = Array.isArray(rawTrophies) ? rawTrophies : [];
+    ], item => item && typeof item === 'object' && item.title && !item.pos && !item.type);
+    res.trophies = Array.isArray(rawTrophies) ? rawTrophies.filter(t => t && t.title && t.title !== 'undefined') : [];
 
     // 4. Finanzen (Betriebs- & Baukonto sowie separater Scout-Pool)
     res.finances = Object.assign({}, def.finances, parsed.finances || {});
@@ -5768,6 +5768,7 @@ function getCurrentOperatingCosts() {
 // 11. START-INITIALISIERUNG
 // ==========================================
 loadState();
+state.trophies = (state.trophies || []).filter(t => t && t.title && t.title !== 'undefined');
 if (Object.keys(state.finances.sponsorOffersByCat || {}).length === 0) {
     generateNewSponsorOffers(false);
 }
