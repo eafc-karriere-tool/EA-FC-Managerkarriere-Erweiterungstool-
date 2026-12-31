@@ -3794,6 +3794,7 @@ function switchTab(tabId, btnEl) {
 }
 
 function switchSubTab(parentTabId, subId, btnEl) {
+    try { localStorage.setItem('eafc_active_sub_tab_' + parentTab, subId); } catch (e) {}
     const parent = document.getElementById('tab-' + parentTabId);
     parent.querySelectorAll('.sub-content').forEach(el => el.classList.remove('active'));
     parent.querySelectorAll('.sub-btn').forEach(el => el.classList.remove('active'));
@@ -7823,7 +7824,8 @@ function insertManagerSvgToNote(idx) {
 
 ensureManagerNotesState();
 updateOpenCheckboxesBadge();
-// Zuletzt geöffnete Seite nach dem Neuladen wiederherstellen
+
+// Zuletzt geöffnete Haupt- & Unterseite nach dem Neuladen wiederherstellen
 (function restoreLastActiveTab() {
     try {
         const savedTab = localStorage.getItem('eafc_active_main_tab');
@@ -7831,6 +7833,13 @@ updateOpenCheckboxesBadge();
             const btn = document.querySelector('.nav-btn[onclick*="\'' + savedTab + '\'"]');
             if (btn && typeof switchTab === 'function') {
                 switchTab(savedTab, btn);
+            }
+            const savedSub = localStorage.getItem('eafc_active_sub_tab_' + savedTab);
+            if (savedSub && typeof switchSubTab === 'function') {
+                const subBtn = document.querySelector('#tab-' + savedTab + ' .sub-btn[onclick*="\'' + savedSub + '\'"]');
+                if (subBtn) {
+                    switchSubTab(savedTab, savedSub, subBtn);
+                }
             }
         }
     } catch (e) {}
