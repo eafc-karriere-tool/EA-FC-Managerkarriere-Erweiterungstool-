@@ -3773,6 +3773,7 @@ function getStadiumSummary() {
 }
 
 function switchTab(tabId, btnEl) {
+    try { localStorage.setItem('eafc_active_main_tab', tabId); } catch (e) {}
     document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
     document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
     document.getElementById('tab-' + tabId).classList.add('active');
@@ -7809,6 +7810,18 @@ function insertManagerSvgToNote(idx) {
 
 ensureManagerNotesState();
 updateOpenCheckboxesBadge();
+// Zuletzt geöffnete Seite nach dem Neuladen wiederherstellen
+(function restoreLastActiveTab() {
+    try {
+        const savedTab = localStorage.getItem('eafc_active_main_tab');
+        if (savedTab && savedTab !== 'home') {
+            const btn = document.querySelector('.nav-btn[onclick*="\'' + savedTab + '\'"]');
+            if (btn && typeof switchTab === 'function') {
+                switchTab(savedTab, btn);
+            }
+        }
+    } catch (e) {}
+})();
 </script>
 </body>
 </html>
