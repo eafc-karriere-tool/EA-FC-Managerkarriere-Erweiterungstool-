@@ -478,8 +478,8 @@
             max-width: 115px;
         }
         .hier-player-chip .avatar-box {
-            width: 24px !important;
-            height: 24px !important;
+            min-width: 50px !important;
+            min-height: 50px !important;
             flex-shrink: 0;
         }
 
@@ -775,12 +775,22 @@
             </span>
             EA FC Managerkarriere – Erweiterungstool
         </h1>
-        <div style="display:flex;align-items:center;gap:6px;font-size:0.78rem;color:var(--text-muted);">
+        <div style="display:none;align-items:center;gap:6px;font-size:0.78rem;color:var(--text-muted);">
             <span>Vereinsfarben:</span>
             <input type="color" id="quickColorPrimary" class="color-picker" style="width:28px;height:24px;" title="Hauptfarbe" onchange="quickUpdateClubColors()">
             <input type="color" id="quickColorSecondary" class="color-picker" style="width:28px;height:24px;" title="Zweitfarbe" onchange="quickUpdateClubColors()">
             <input type="color" id="quickColorGk" class="color-picker" style="width:28px;height:24px;" title="Torwartfarbe" onchange="quickUpdateClubColors()">
         </div>
+        <button onclick="openManagerNotesModal()" title="Manager-Notizbuch öffnen" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#fef08a 0%,#fde047 100%);color:#1e293b;border:2px solid #eab308;border-radius:10px;padding:7px 13px;font-weight:800;font-size:0.84rem;cursor:pointer;box-shadow:0 3px 10px rgba(234,179,8,0.28);transform:rotate(-1deg);transition:transform 0.15s;" onmouseover="this.style.transform='rotate(0deg) scale(1.03)'" onmouseout="this.style.transform='rotate(-1deg)'">
+            <svg width="20" height="22" viewBox="0 0 24 26" fill="none" xmlns="http://w3.org">
+                <path d="M3 2C3 1.44772 3.44772 1 4 1H16L21 6V24C21 24.5523 20.5523 25 20 25H4C3.44772 25 3 24.5523 3 24V2Z" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+                <path d="M16 1V6H21" stroke="#b45309" stroke-width="1.8" stroke-linejoin="round"/>
+                <line x1="6.5" y1="10" x2="17.5" y2="10" stroke="#92400e" stroke-width="1.6" stroke-linecap="round"/>
+                <line x1="6.5" y1="14" x2="17.5" y2="14" stroke="#92400e" stroke-width="1.6" stroke-linecap="round"/>
+                <line x1="6.5" y1="18" x2="13.5" y2="18" stroke="#92400e" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <span>Notizen</span>
+        </button>
     </div>
     <div class="nav-tabs">
         <button class="nav-btn active" onclick="switchTab('home', this)">Startseite</button>
@@ -789,6 +799,7 @@
         <button class="nav-btn" onclick="switchTab('finances', this)">Finanzen</button>
         <button class="nav-btn" onclick="switchTab('staff', this)">Personal</button>
         <button class="nav-btn" onclick="switchTab('infrastructure', this)">Infrastruktur</button>
+        <button class="nav-btn" onclick="switchTab('competitions', this)">Pokale &amp; Turniere</button>
     </div>
 </header>
 
@@ -804,7 +815,7 @@
                 Es ermöglicht dir, deinen Verein parallel zum Spiel detaillierter zu verwalten und wichtige Informationen rund um deine Karriere festzuhalten.
             </p>
             <p style="color:var(--text-muted);font-size:0.88rem;margin:0 0 14px 0;">
-                Die Webseite besteht aus sechs Hauptbereichen. Im Folgenden erfährst du, wofür sie gedacht sind und wie du sie benutzt (klicke auf einen Bereich zum Aufklappen):
+                Die Webseite besteht aus sieben Hauptbereichen sowie einer festen Fußzeile zur Spieltags- und Turnier-Auswertung. Klicke auf einen Bereich zum Aufklappen:
             </p>
 
             <details class="guide-acc" open>
@@ -813,14 +824,12 @@
                     <p>Hier beginnt deine Managerkarriere. Bevor du das Tool nutzen kannst, musst du zunächst deinen Verein einrichten.</p>
                     <b>So gehst du vor:</b>
                     <ol>
-                        <li>Trage deinen Vereinsnamen und deine Liga ein.</li>
-                        <li>Lege die Anzahl der Saison-Spieltage und das Startjahr fest.</li>
+                        <li>Trage deinen Vereinsnamen, deine Liga, die Anzahl der Saison-Spieltage und das Startjahr ein.</li>
                         <li>Gib deinen Managernamen, dein Geburtsdatum und deine Nationalität ein.</li>
-                        <li>Wähle die Hauptfarbe, Zweitfarbe und Torwartfarbe deines Vereins.</li>
-                        <li>Lege fest, ob dein Verein am Europapokal teilnimmt.</li>
-                        <li>Klicke auf „Karriere-Daten übernehmen &amp; starten“.</li>
+                        <li>Wähle die 3 Vereinsfarben (Hauptfarbe, Zweitfarbe und Torwartfarbe) – diese werden beim Starten bzw. bei einem Vereinswechsel übernommen.</li>
+                        <li>Klicke auf „Karriere-Daten übernehmen &amp; starten“ und wähle im anschließenden Fenster direkt deine Pokalwettbewerbe für die Saison aus.</li>
                     </ol>
-                    <div class="guide-note">Die gewählte Liga beeinflusst unter anderem die verfügbaren Personal-, Sponsoren- und Infrastrukturstufen.</div>
+                    <div class="guide-note">Die gewählte Liga beeinflusst automatisch Personal-, Sponsoren-, Infrastruktur- und Pokalprämien.</div>
                 </div>
             </details>
 
@@ -831,9 +840,9 @@
                     <b>Die wichtigsten Funktionen:</b>
                     <ul>
                         <li><b>Managerprofil &amp; Leistungsdaten:</b> Bearbeite deine Daten, verfolge deinen Ruf, die Vorstands-Zufriedenheit, deine Bilanz und die Saison-Formkurve.</li>
-                        <li><b>Saisonziele &amp; Historie:</b> Trage deine Ziele aus EA FC ein, erfülle die Tool-Ziele und verfolge deine bisherigen Stationen.</li>
-                        <li><b>Trophäenschrank:</b> Trage gewonnene Meisterschaften, Pokale und andere Erfolge ein (inkl. Ruf-Bonus).</li>
-                        <li><b>Spielstand Speichern / Laden:</b> Exportiere oder importiere deinen Spielstand als JSON-Datei.</li>
+                        <li><b>Saisonziele &amp; Historie:</b> Trage deine Ziele aus EA FC ein, hake erreichte Ziele ab und verfolge deine bisherigen Stationen.</li>
+                        <li><b>Trophäenschrank:</b> Dokumentiert dauerhaft alle gewonnenen Meisterschaften, Pokale und Europapokal-Titel (inkl. Ruf-Bonus).</li>
+                        <li><b>Spielstand Speichern / Laden:</b> Exportiere oder importiere deinen kompletten Spielstand (inkl. aller Pokale) als JSON-Datei.</li>
                     </ul>
                 </div>
             </details>
@@ -843,11 +852,11 @@
                 <div class="guide-body">
                     <p>Hier findest du alle wichtigen Funktionen rund um deine Spieler und die sportliche Planung.</p>
                     <ul>
-                        <li><b>Spielerkader:</b> Lege Spieler mit Position, Stärke, Alter, Vertragsrolle, Hierarchie, Verletzungen und Transferfreigaben fest.</li>
-                        <li><b>Mannschaftsrat:</b> Die 5-stufige Pyramide zeigt Kapitän, Co-Kapitän, bis zu 3 Führungsspieler, restliche Kaderspieler und Jugendspieler.</li>
+                        <li><b>Spielerkader:</b> Lege Spieler mit Position, Stärke, Alter, Vertragsrolle, Hierarchie und Transferfreigaben fest. Über <b>„+ Verletzt / Sperre“</b> trägst du Verletzungen oder Kartensperren ein.</li>
+                        <li><b>Mannschaftsrat:</b> Die 5-stufige Pyramide zeigt Kapitän, Co-Kapitän, bis zu 3 Führungsspieler, normale Kaderspieler und Jugendspieler.</li>
                         <li><b>Transfers und Leihen:</b> Dokumentiere Käufe, Verkäufe, Leihen, ablösefreie Zugänge, Jugendspieler und Vertragsauflösungen.</li>
-                        <li><b>Aufstellung und Taktik:</b> Wähle deine Formation, den Spielaufbau, die Defensiv-Höhe per Schieberegler sowie individuelle Spielerrollen &amp; Schwerpunkte und bis zu 5 Auswechslungen pro Spiel.</li>
-                        <li><b>Trainingslager und Saisonvorbereitung:</b> Organisiere Sommer- und Wintertrainingslager (Fristen: Sommer bis 3. Spieltag, Winter bis 14. Spieltag) und Vorbereitungsturniere.</li>
+                        <li><b>Aufstellung und Taktik:</b> Wähle Formation, Spielaufbau, Defensiv-Höhe, Spielerrollen und bis zu 5 Auswechslungen. Verletzte, gesperrte oder vom Arzt geschonte Spieler werden automatisch aus den Dropdown-Menüs ausgeblendet.</li>
+                        <li><b>Trainingslager und Saisonvorbereitung:</b> Organisiere Sommer- und Wintertrainingslager (Fristen: Sommer bis 3. Spieltag, Winter bis 14. Spieltag).</li>
                     </ul>
                 </div>
             </details>
@@ -858,10 +867,10 @@
                     <p>In diesem Bereich behältst du die wirtschaftliche Situation deines Vereins im Blick.</p>
                     <b>Die wichtigsten Funktionen:</b>
                     <ul>
-                        <li><b>Betriebs- &amp; Baukonto:</b> Alle Einnahmen (Sponsoren, Spieltagseinnahmen, Saison-Erfolgsprämien) fließen hier hinein und bezahlen Bau, Personal &amp; Camps.</li>
+                        <li><b>Betriebs- &amp; Baukonto:</b> Alle Einnahmen (Sponsoren, Liga- &amp; Pokal-Tickets, Prämien) fließen hier hinein und bezahlen Bau, Personal &amp; Camps.</li>
                         <li><b>Scout-Abzugs-Pool:</b> Spielerkäufe und ungedeckte Ausgaben erhöhen den Pool für deinen Jugendscout-Trick in EA FC. Nur Spielerverkaufs-Ablösen oder manuelle Buchungen reduzieren ihn.</li>
                         <li><b>Budget-Überfluss regulieren:</b> Zahle freiwillig Geld aus deinem EA FC Transferbudget ins Betriebs- &amp; Baukonto ein oder nutze die Saisonstart-Budget-Kappung.</li>
-                        <li><b>Sponsoren-Verträge:</b> Besetze alle 5 Kategorien (Hauptsponsor, Trikotsponsor, Ausrüster, Exklusiv-Partner, Stadionsponsor) jeweils für 1, 2 oder 3 Saisons mit Klassenerhalts-, Aufstiegs- &amp; Meisterschafts-Prämien.</li>
+                        <li><b>Sponsoren-Verträge:</b> Besetze alle 5 Kategorien (Hauptsponsor, Trikotsponsor, Ausrüster, Exklusiv-Partner, Stadionsponsor) für 1, 2 oder 3 Saisons.</li>
                     </ul>
                 </div>
             </details>
@@ -888,10 +897,39 @@
             </details>
 
             <details class="guide-acc">
-                <summary>7. Empfohlene Reihenfolge für den Einstieg</summary>
+                <summary>7. Pokale &amp; Turniere – Nationale Pokale, Europapokal &amp; Sonder-Modi</summary>
+                <div class="guide-body">
+                    <p>Hier verwaltest du alle nationalen Pokale, internationalen Wettbewerbe sowie Play-offs oder Meisterrunden.</p>
+                    <b>Die wichtigsten Funktionen:</b>
+                    <ul>
+                        <li><b>Echte Ligen-Vorlagen &amp; eigene Turniere:</b> Wähle aus den echten Pokal-Formaten für Deutschland, England (FA Cup &amp; EFL Cup), Spanien, Frankreich, Italien, UEFA-Europapokalen (inkl. Ligaphase, Top-8-Direktquali, Play-offs &amp; Hin-/Rückspielen), MLS Playoffs, Meisterrunden oder lege ein freies Turnier an.</li>
+                        <li><b>Automatische Pokal-Finanzen:</b> Rundenprämien, Heimspiel-Ticketanteile und Stadion-Betriebskosten werden automatisch passend zu deiner Liga berechnet.</li>
+                        <li><b>Schnell-Auswertung in der Fußzeile:</b> Für jedes aktive Turnier erscheint unten in der Fußzeile ein eigener Button neben dem Liga-Spieltag (inkl. Einsätzen, Auswechslungen &amp; Belastung).</li>
+                        <li><b>Titel-Bilanz &amp; Archiv:</b> Oben siehst du dauerhaft alle gesammelten Pokaltitel deiner Karriere und kannst zwischen aktueller Saison und vergangenen Saisons umschalten.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="guide-acc">
+                <summary>8. Manager-Word-Notizbuch (Notizen-Button oben rechts)</summary>
+                <div class="guide-body">
+                    <p>Über den gelben <b>Notizen</b>-Button oben rechts in der Kopfleiste öffnest du jederzeit dein Vollbild-Word-Notizbuch.</p>
+                    <b>Die wichtigsten Funktionen:</b>
+                    <ul>
+                        <li><b>Word-Schnellzugriffsleiste:</b> Formatiere Texte frei mit 10 Schriftarten, Punktgrößen, Fett/Kursiv/Unterstrichen/Durchgestrichen, Text- &amp; Textmarker-Farben, Ausrichtung, Zeilenabständen, Tabellen, Trennlinien und abhakbaren Checkpunkten (offene Punkte werden als Zähler oben am Notizen-Button angezeigt).</li>
+                        <li><b>Emoji- &amp; Managerspiel-Symbolbibliothek:</b> Wähle aus 11 Kategorien passende Emojis, Sonderzeichen sowie eigene Vereinswappen, Trikots, Positions-Badges, Taktik-Symbole und Pokale in deinen Vereinsfarben.</li>
+                        <li><b>3 Word-Reiter (Einfügen, Manager &amp; Ansicht):</b> Füge Tabellenzeilen, Infokästen, Screenshots (auch per <b>Strg + V</b>), Spieler-Steckbriefe aus deinem Kader, deine aktuelle Startelf oder Berechnungen aus dem integrierten Mini-Taschenrechner direkt in deine Notiz ein und wähle zwischen 4 Blatt-Hintergründen.</li>
+                        <li><b>Notiz-Seitenleiste unten:</b> Lege unten am Blattrand beliebig viele eigene Notiz-Seiten an, benenne sie per Doppelklick um, verschiebe oder dupliziere sie – alle Inhalte werden automatisch im Spielstand gespeichert.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="guide-acc">
+                <summary>9. Empfohlene Reihenfolge für den Einstieg</summary>
                 <div class="guide-body">
                     <ol>
                         <li><b>Startseite:</b> Verein, Liga, Vereinsfarben und Manager einrichten.</li>
+                        <li><b>Pokale &amp; Turniere:</b> Wettbewerbe für die laufende Saison auswählen.</li>
                         <li><b>Manager:</b> Managerprofil und Saisonziele vervollständigen.</li>
                         <li><b>Kader Management:</b> Spieler eintragen, Hierarchie festlegen und Taktik einstellen.</li>
                         <li><b>Personal &amp; Finanzen:</b> Mitarbeiter einstellen und alle 5 Sponsoren-Kategorien vergeben.</li>
@@ -1585,75 +1623,389 @@
                 </p>
                 <div id="infraActiveProjectsBox"></div>
                 <div id="infraLegendStatuesContainer"></div>
-                <div id="infraFacilitiesContainer"></div>
+                      <div id="infraFacilitiesContainer"></div>
             </div>
         </div>
     </div>
 
-</div>
+    <!-- 7. POKALE & TURNIERE -->
+    <div id="tab-competitions" class="tab-content">
+        <div class="card">
+            <h2>➕ Neuen Pokal / Wettbewerb anlegen (jederzeit auch mitten in der Saison)</h2>
+            <div class="grid-3">
+                <div>
+                    <label class="label">Wettbewerbs-Vorlage (inkl. echtem Liga-Einstieg)</label>
+                    <select id="cupTemplate" class="select" onchange="applyCupTemplate()">
+                        <optgroup label="🇩🇪 Deutschland">
+                            <option value="de_dfb">DFB-Pokal (1., 2. Bundesliga &amp; 3. Liga · 6 Einzel-Runden)</option>
+                            <option value="de_supercup">DFL-Supercup (1 Einzelspiel)</option>
+                        </optgroup>
+                        <optgroup label="🏴󠁧󠁢󠁥󠁮󠁧󠁿 England (FA Cup &amp; EFL / Carabao Cup)">
+                            <option value="en_fa_top">FA Cup – Premier League &amp; Championship (ab 3. Runde)</option>
+                            <option value="en_fa_low">FA Cup – League One &amp; League Two (ab 1. Runde)</option>
+                            <option value="en_efl_euro">EFL / Carabao Cup – Premier League mit Europapokal (ab 3. Runde + HF Hin/Rück)</option>
+                            <option value="en_efl_pl">EFL / Carabao Cup – Premier League ohne Europapokal (ab 2. Runde + HF Hin/Rück)</option>
+                            <option value="en_efl_low">EFL / Carabao Cup – Championship, League One &amp; Two (ab 1. Runde + HF Hin/Rück)</option>
+                            <option value="en_shield">FA Community Shield (1 Einzelspiel)</option>
+                        </optgroup>
+                        <optgroup label="🇪🇸 Spanien">
+                            <option value="es_copa">Copa del Rey – LaLiga &amp; LaLiga2 (ab 1. Runde + Halbfinale Hin/Rück)</option>
+                        </optgroup>
+                        <optgroup label="🇫🇷 Frankreich">
+                            <option value="fr_cdf_l1">Coupe de France – Ligue 1 (ab Zweiunddreißigstelfinale)</option>
+                            <option value="fr_cdf_l2">Coupe de France – Ligue 2 (ab 7. Runde)</option>
+                        </optgroup>
+                        <optgroup label="🇮🇹 Italien">
+                            <option value="it_coppa_top">Coppa Italia – Serie A Top-Teams (ab Achtelfinale + HF Hin/Rück)</option>
+                            <option value="it_coppa_std">Coppa Italia – Serie B &amp; Serie A Aufsteiger (ab 1. Runde + HF Hin/Rück)</option>
+                        </optgroup>
+                        <optgroup label="🌍 Europapokal">
+                            <option value="ucl">UEFA Champions League (8 Ligaspiele + Play-offs/K.o. Hin/Rück)</option>
+                            <option value="uel">UEFA Europa League (8 Ligaspiele + Play-offs/K.o. Hin/Rück)</option>
+                            <option value="uecl">UEFA Conference League (6 Ligaspiele + Play-offs/K.o. Hin/Rück)</option>
+                        </optgroup>
+                        <optgroup label="🌎 Sonder-Ligen, Split-Season &amp; Eigenes Turnier">
+                            <option value="mls_playoffs">MLS Cup Playoffs (Wildcard + Conference-Runden + Finale)</option>
+                            <option value="split_season">Meisterrunde / Split-Season (Belgien, Österreich, Schottland, Schweiz · 10 Spiele)</option>
+                            <option value="promo_playoffs">Aufstiegs-Play-offs / Relegation (Halbfinale Hin/Rück + Finale)</option>
+                            <option value="custom">Freies eigenes Turnier (Alle 7 Turnier-Modi frei wählbar)</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <div>
+                    <label class="label">Name des Wettbewerbs</label>
+                    <input type="text" id="cupName" class="input" value="DFB-Pokal">
+                </div>
+                <div>
+                    <label class="label">Trophäen-Typ (bei Turniersieg)</label>
+                    <select id="cupTrophyType" class="select">
+                        <option value="cup">Nationaler Pokal (Goldpokal)</option>
+                        <option value="cl">Champions League Henkelpott</option>
+                        <option value="el">Europa League Trophäe</option>
+                        <option value="other">Sonstiger Pokal / Meisterrunde / Supercup</option>
+                    </select>
+                </div>
+            </div>
 
-<!-- MODAL: SPIELER HINZUFÜGEN / BEARBEITEN -->
-<div class="modal-overlay" id="squadModal">
-    <div class="modal-box">
-        <h2 style="margin-top:0;color:var(--accent);" id="sqModalTitle">Spieler zum Kader hinzufügen</h2>
-        <input type="hidden" id="sqEditId" value="">
-        <div class="grid-3">
-            <div><label class="label">Spielername</label><input type="text" id="sqName" class="input" placeholder="Max Mustermann"></div>
-            <div>
-                <label class="label">Position</label>
-                <select id="sqPos" class="select">
-                    <option value="TW">TW (Torwart)</option>
-                    <option value="IV">IV (Innenverteidiger)</option>
-                    <option value="LV">LV (Linksverteidiger)</option>
-                    <option value="RV">RV (Rechtsverteidiger)</option>
-                    <option value="ZDM">ZDM (Defensives Mittelfeld)</option>
-                    <option value="ZM" selected>ZM (Zentrales Mittelfeld)</option>
-                    <option value="ZOM">ZOM (Offensives Mittelfeld)</option>
-                    <option value="LM">LM (Linkes Mittelfeld)</option>
-                    <option value="RM">RM (Rechtes Mittelfeld)</option>
-                    <option value="LF">LF (Linksaußen)</option>
-                    <option value="RF">RF (Rechtsaußen)</option>
-                    <option value="ST">ST (Stürmer)</option>
-                </select>
+            <div id="customCupSettingsRow" class="grid-3" style="display:none;">
+                <div>
+                    <label class="label">Turnier-Modus (Alle 7 Formate)</label>
+                    <select id="cupMode" class="select" onchange="toggleLeaguePhaseFields()">
+                        <option value="ko_single">1. K.o.-System (Einzelspiele · sofortiges Weiter/Aus)</option>
+                        <option value="ko_sf_two_leg">2. K.o.-System (Einzelspiele, aber Halbfinale Hin- &amp; Rückspiel)</option>
+                        <option value="ko_two_leg">3. K.o.-System komplett mit Hin- &amp; Rückspielen (Finale Einzelspiel)</option>
+                        <option value="league_two_leg">4. Europapokal: Ligaphase (6–8 Spiele) + Play-offs &amp; K.o. (Hin-/Rückspiel)</option>
+                        <option value="group_ko_single">5. Gruppenphase / Vorrunde (3–6 Spiele) + K.o.-Runden (Einzelspiele)</option>
+                        <option value="split_league">6. Meister- / Abstiegsrunde (Split-Season · reine Ligaspiele ohne K.o.)</option>
+                        <option value="mls_playoff_mode">7. MLS / Meisterschafts-Play-offs (Einzelspiele bis Finale)</option>
+                    </select>
+                </div>
+                <div id="leagueGamesWrap" style="display:none;">
+                    <label id="leagueGamesLabel" class="label">Anzahl Vorrunden- / Ligaspiele</label>
+                    <input type="number" id="cupLeagueGames" class="input" value="8" min="2" max="20">
+                </div>
+                <div id="koRoundsWrap">
+                    <label class="label">K.o.-Runden (Finale ist automatisch 1 Einzelspiel)</label>
+                    <input type="text" id="cupKoRounds" class="input" value="1. Runde, 2. Runde, Achtelfinale, Viertelfinale, Halbfinale, Finale">
+                </div>
             </div>
-            <div><label class="label">Gesamtstärke (GES)</label><input type="number" id="sqRating" class="input" value="68" min="40" max="99"></div>
-            <div><label class="label">Alter</label><input type="number" id="sqAge" class="input" value="23" min="15" max="45"></div>
-            <div><label class="label">Bisherige Einsätze</label><input type="number" id="sqApps" class="input" value="0" min="0" max="999"></div>
-            <div>
-                <label class="label">Mannschafts-Hierarchie</label>
-                <select id="sqHierarchy" class="select">
-                    <option value="captain">Kapitän</option>
-                    <option value="vice">Co-Kapitän</option>
-                    <option value="leader">Führungsspieler</option>
-                    <option value="regular" selected>Normaler Spieler</option>
-                    <option value="youth">Jugendspieler</option>
-                </select>
-            </div>
-            <div>
-                <label class="label">Vertragsrolle</label>
-                <select id="sqRole" class="select">
-                    <option value="Schlüsselspieler">Schlüsselspieler</option>
-                    <option value="Wichtig" selected>Wichtig</option>
-                    <option value="Rotation">Rotation</option>
-                    <option value="Perspektiv">Perspektiv</option>
-                    <option value="Sporadisch">Sporadisch</option>
-                </select>
-            </div>
-            <div>
-                <label class="label">Auf Transferliste?</label>
-                <select id="sqTransferList" class="select">
-                    <option value="Nein" selected>Nein</option>
-                    <option value="Ja">Ja</option>
-                </select>
-            </div>
-            <div>
-                <label class="label">Spielerfoto hochladen (optional)</label>
-                <input type="file" id="sqPhotoFile" class="input" accept="image/*" style="padding:6px;">
+
+            <div style="margin-top:6px;">
+                <button class="btn" onclick="createNewCompetition()">🏆 Wettbewerb zur Saison hinzufügen</button>
             </div>
         </div>
-        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;">
-            <button class="btn btn-gray" onclick="closeModal('squadModal')">Abbrechen</button>
-            <button class="btn" onclick="saveSquadPlayer()">Spieler speichern</button>
+
+        <div id="cupTrophySummaryBar" style="background:#131822;border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:0.84rem;color:#cbd5e1;"></div>
+        <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+            <button id="btnCupFilterCurrent" class="btn btn-blue" style="padding:6px 12px;font-size:0.8rem;" onclick="setCupSeasonFilter('current')">Aktuelle Saison</button>
+            <button id="btnCupFilterArchive" class="btn btn-gray" style="padding:6px 12px;font-size:0.8rem;" onclick="setCupSeasonFilter('archive')">Vergangene Saisons (Archiv)</button>
+        </div>
+        <div id="competitionsContainer"></div>
+    </div>
+
+</div>
+
+<!-- POKAL MODALS (ALLE ZENTRAL MITTIG) -->
+<div id="quickCupMatchModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.78);z-index:9999;align-items:center;justify-content:center;padding:16px;">
+    <div class="modal-box" style="max-width:480px;width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:20px;">
+        <h2 id="quickCupModalTitle" style="margin-top:0;">Pokalspiel auswerten</h2>
+        <div id="quickCupModalBody"></div>
+    </div>
+</div>
+<div id="leaguePhaseEndModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.78);z-index:9999;align-items:center;justify-content:center;padding:16px;">
+    <div class="modal-box" style="max-width:500px;width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:20px;">
+        <h2 style="margin-top:0;">🏁 Abschluss der Ligaphase / Gruppenphase</h2>
+        <p id="leaguePhaseEndText" style="font-size:0.9rem;color:#cbd5e1;line-height:1.45;"></p>
+        <div id="leaguePhaseEndButtons" style="display:grid;gap:10px;margin-top:14px;"></div>
+    </div>
+</div>
+<div id="editCupModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.78);z-index:9999;align-items:center;justify-content:center;padding:16px;">
+    <div class="modal-box" style="max-width:640px;width:100%;max-height:90vh;overflow-y:auto;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:20px;">
+        <h2 style="margin-top:0;">✏️ Wettbewerb bearbeiten &amp; anpassen</h2>
+        <input type="hidden" id="editCupId">
+        <label class="label">Name des Wettbewerbs</label>
+        <input type="text" id="editCupName" class="input">
+        <label class="label">Status</label>
+        <select id="editCupStatus" class="select">
+            <option value="active">Aktiv (läuft noch)</option>
+            <option value="eliminated">Ausgeschieden / Beendet</option>
+            <option value="won">Turniersieger / Meister 🏆</option>
+        </select>
+        <div id="editRoundsList" style="margin:10px 0;"></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;">
+            <button class="btn btn-gray" onclick="closeEditModal()">Abbrechen</button>
+            <button class="btn" onclick="saveEditedCup()">Änderungen speichern</button>
+        </div>
+    </div>
+</div>
+<div id="newSeasonCupsModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.78);z-index:9999;align-items:center;justify-content:center;padding:16px;">
+    <div class="modal-box" style="max-width:520px;width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:20px;">
+        <h2 style="margin-top:0;">🏆 Neue Saison: Pokale &amp; Wettbewerbe festlegen</h2>
+        <p style="font-size:0.86rem;color:#cbd5e1;line-height:1.45;">Wähle die Wettbewerbe aus, an denen dein Verein in der neuen Saison teilnimmt (du kannst jederzeit im Tab <b>Pokale &amp; Turniere</b> weitere Turniere hinzufügen):</p>
+        <label class="label">1. Nationaler Pokal</label>
+        <select id="seasonSetupNatCup" class="select">
+            <option value="">-- Kein nationaler Pokal --</option>
+            <option value="de_dfb" selected>🇩🇪 DFB-Pokal</option>
+            <option value="en_fa_top">🏴󠁧󠁢󠁥󠁮󠁧󠁿 FA Cup (Premier League / Championship)</option>
+            <option value="en_fa_low">🏴󠁧󠁢󠁥󠁮󠁧󠁿 FA Cup (League One / League Two)</option>
+            <option value="es_copa">🇪🇸 Copa del Rey</option>
+            <option value="fr_cdf_l1">🇫🇷 Coupe de France (Ligue 1)</option>
+            <option value="fr_cdf_l2">🇫🇷 Coupe de France (Ligue 2)</option>
+            <option value="it_coppa_top">🇮🇹 Coppa Italia (Serie A Top-8)</option>
+            <option value="it_coppa_std">🇮🇹 Coppa Italia (Hauptrunde)</option>
+        </select>
+        <label class="label">2. Zweiter nationaler Pokal (z. B. England EFL Cup / Supercup)</label>
+        <select id="seasonSetupSecondCup" class="select">
+            <option value="" selected>-- Kein zweiter nationaler Pokal --</option>
+            <option value="en_efl_euro">🏴󠁧󠁢󠁥󠁮󠁧󠁿 EFL / Carabao Cup (PL mit Europapokal)</option>
+            <option value="en_efl_pl">🏴󠁧󠁢󠁥󠁮󠁧󠁿 EFL / Carabao Cup (PL ohne Europapokal)</option>
+            <option value="en_efl_low">🏴󠁧󠁢󠁥󠁮󠁧󠁿 EFL / Carabao Cup (Championship / League 1 &amp; 2)</option>
+            <option value="de_supercup">🇩🇪 DFL-Supercup</option>
+            <option value="en_shield">🏴󠁧󠁢󠁥󠁮󠁧󠁿 FA Community Shield</option>
+        </select>
+        <label class="label">3. Europapokal (falls qualifiziert)</label>
+        <select id="seasonSetupEuroCup" class="select">
+            <option value="" selected>-- Kein Europapokal --</option>
+            <option value="ucl">🌍 UEFA Champions League</option>
+            <option value="uel">🌍 UEFA Europa League</option>
+            <option value="uecl">🌍 UEFA Conference League</option>
+        </select>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;">
+            <button class="btn btn-gray" onclick="closeNewSeasonCupsModal()">Überspringen</button>
+            <button class="btn" onclick="applyNewSeasonCupsSelection()">Ausgewählte Wettbewerbe starten</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: VERLETZUNG / SPERRE EINTRAGEN -->
+<div id="playerAbsenceModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.78);z-index:9999;align-items:center;justify-content:center;padding:16px;">
+    <div class="modal-box" style="max-width:420px;width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:20px;">
+        <h2 style="margin-top:0;">🏥 Ausfall / Sperre eintragen</h2>
+        <input type="hidden" id="absencePlayerId">
+        <div id="absencePlayerName" style="font-weight:800;color:#fff;margin-bottom:10px;"></div>
+        <label class="label">Art des Ausfalls</label>
+        <select id="absenceTypeSelect" class="select">
+            <option value="injury">Verletzt</option>
+            <option value="suspended">Gesperrt</option>
+        </select>
+        <label class="label">Dauer (Anzahl Spiele)</label>
+        <input type="number" id="absenceGamesInput" class="input" value="2" min="1" max="40">
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
+            <button class="btn btn-gray" onclick="closePlayerAbsenceModal()">Abbrechen</button>
+            <button class="btn" onclick="savePlayerAbsence()">Übernehmen</button>
+        </div>
+    </div>
+</div>
+<!-- MODAL: MANAGER VOLLBILD-WORD-NOTIZBUCH -->
+<div id="managerNotesModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(5,8,13,0.92);z-index:9999;align-items:center;justify-content:center;padding:8px;">
+    <div id="notesModalContainer" style="width:98vw;height:96vh;display:flex;flex-direction:column;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;box-shadow:0 12px 40px rgba(0,0,0,0.85);">
+        <!-- KOPFZEILE -->
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid var(--border);">
+            <div style="display:flex;align-items:center;gap:8px;">
+                <span style="font-size:1.25rem;">📝</span>
+                <b style="font-size:1.08rem;color:#fff;">Manager-Word-Notizbuch &amp; Taktik-Mappe</b>
+                <span id="noteSaveStatus" style="font-size:0.76rem;color:#34d399;margin-left:8px;">✓ Automatisch gespeichert</span>
+            </div>
+            <button class="btn btn-gray" style="padding:5px 11px;font-size:0.8rem;" onclick="closeManagerNotesModal()">✖ Schließen</button>
+        </div>
+
+        <!-- DAUERHAFTE SCHNELLZUGRIFFSLEISTE (IMMER SICHTBAR) -->
+        <div style="background:#0b0e14;border:1px solid var(--border);border-radius:8px;padding:6px 8px;margin-top:8px;display:flex;flex-direction:column;gap:6px;">
+            <!-- REIHE 1: RÜCKGÄNGIG, SCHRIFTART, SCHRIFTGRÖSSE, STIL, FARBEN -->
+            <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+                <button type="button" class="btn btn-gray" style="padding:4px 8px;font-size:0.78rem;" onclick="execNoteCmd('undo')" title="Rückgängig">↩</button>
+                <button type="button" class="btn btn-gray" style="padding:4px 8px;font-size:0.78rem;" onclick="execNoteCmd('redo')" title="Wiederholen">↪</button>
+                <span style="width:1px;height:18px;background:var(--border);"></span>
+                <select id="noteFontFamilySel" class="select" style="width:auto;margin:0;padding:4px 7px;font-size:0.78rem;" onchange="if(this.value){execNoteCmd('fontName', this.value);}" title="Schriftart">
+                    <option value="Arial">Arial</option>
+                    <option value="Times New Roman">Times New Roman</option>
+                    <option value="Calibri">Calibri</option>
+                    <option value="Aptos">Aptos</option>
+                    <option value="Cambria">Cambria</option>
+                    <option value="Verdana">Verdana</option>
+                    <option value="Georgia">Georgia</option>
+                    <option value="Tahoma">Tahoma</option>
+                    <option value="Garamond">Garamond</option>
+                    <option value="Trebuchet MS">Trebuchet MS</option>
+                </select>
+                <select id="noteFontSizeSel" class="select" style="width:auto;margin:0;padding:4px 7px;font-size:0.78rem;" onchange="if(this.value){applyNoteFontSizePt(this.value);this.value='';}" title="Schriftgröße">
+                    <option value="">Größe (pt)...</option>
+                    <option value="10pt">10 pt</option>
+                    <option value="11pt">11 pt</option>
+                    <option value="12pt">12 pt</option>
+                    <option value="14pt">14 pt</option>
+                    <option value="16pt">16 pt</option>
+                    <option value="20pt">20 pt</option>
+                    <option value="24pt">24 pt</option>
+                    <option value="30pt">30 pt</option>
+                    <option value="36pt">36 pt</option>
+                </select>
+                <span style="width:1px;height:18px;background:var(--border);"></span>
+                <button type="button" class="btn btn-gray" style="padding:4px 9px;font-size:0.8rem;font-weight:900;" onclick="execNoteCmd('bold')" title="Fett">B</button>
+                <button type="button" class="btn btn-gray" style="padding:4px 9px;font-size:0.8rem;font-style:italic;" onclick="execNoteCmd('italic')" title="Kursiv">I</button>
+                <button type="button" class="btn btn-gray" style="padding:4px 9px;font-size:0.8rem;text-decoration:underline;" onclick="execNoteCmd('underline')" title="Unterstrichen">U</button>
+                <button type="button" class="btn btn-gray" style="padding:4px 9px;font-size:0.8rem;text-decoration:line-through;" onclick="execNoteCmd('strikeThrough')" title="Durchgestrichen">S</button>
+                <span style="width:1px;height:18px;background:var(--border);"></span>
+                <label style="display:inline-flex;align-items:center;gap:4px;background:#1e293b;border:1px solid var(--border);border-radius:6px;padding:2px 7px;font-size:0.76rem;cursor:pointer;" title="Textfarbe wählen">
+                    <span style="font-weight:800;">A</span>
+                    <input type="color" id="noteTextColorPicker" value="#38bdf8" style="width:22px;height:20px;border:none;background:none;cursor:pointer;" onchange="execNoteCmd('foreColor', this.value)">
+                </label>
+                <label style="display:inline-flex;align-items:center;gap:4px;background:#1e293b;border:1px solid var(--border);border-radius:6px;padding:2px 7px;font-size:0.76rem;cursor:pointer;" title="Textmarker-Farbe wählen">
+                    <span>🖍</span>
+                    <input type="color" id="noteHighlightColorPicker" value="#854d0e" style="width:22px;height:20px;border:none;background:none;cursor:pointer;" onchange="execNoteCmd('hiliteColor', this.value)">
+                </label>
+                <button type="button" class="btn btn-gray" style="padding:4px 8px;font-size:0.78rem;" onclick="execNoteCmd('removeFormat')" title="Formatierung zurücksetzen">🧹</button>
+            </div>
+
+            <!-- REIHE 2: AUSRICHTUNG, ZEILENABSTAND, LISTEN, CHECKPUNKTE, TABELLE, TRENNLINIE, EMOJIS -->
+            <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+                <button type="button" class="btn btn-gray" style="padding:4px 8px;font-size:0.76rem;" onclick="execNoteCmd('justifyLeft')" title="Linksbündig">⬅ Links</button>
+                <button type="button" class="btn btn-gray" style="padding:4px 8px;font-size:0.76rem;" onclick="execNoteCmd('justifyCenter')" title="Zentriert">⬌ Mitte</button>
+                <button type="button" class="btn btn-gray" style="padding:4px 8px;font-size:0.76rem;" onclick="execNoteCmd('justifyRight')" title="Rechtsbündig">➡ Rechts</button>
+                <button type="button" class="btn btn-gray" style="padding:4px 8px;font-size:0.76rem;" onclick="execNoteCmd('justifyFull')" title="Blocksatz">☰ Block</button>
+                <span style="width:1px;height:18px;background:var(--border);"></span>
+                <select id="noteLineHeightSel" class="select" style="width:auto;margin:0;padding:4px 7px;font-size:0.78rem;" onchange="applyNoteLineHeight(this.value)" title="Zeilenabstand">
+                    <option value="1.5">Zeilenabstand: 1,5 (Standard)</option>
+                    <option value="1.0">Zeilenabstand: 1,0 (Einfach)</option>
+                    <option value="1.2">Zeilenabstand: 1,2 (Kompakt)</option>
+                    <option value="2.0">Zeilenabstand: 2,0 (Weit)</option>
+                    <option value="custom">Genau (individuell...)</option>
+                </select>
+                <span style="width:1px;height:18px;background:var(--border);"></span>
+                <button type="button" class="btn btn-gray" style="padding:4px 8px;font-size:0.76rem;" onclick="execNoteCmd('insertUnorderedList')" title="Aufzählungsliste">• Liste</button>
+                <button type="button" class="btn btn-gray" style="padding:4px 8px;font-size:0.76rem;" onclick="execNoteCmd('insertOrderedList')" title="Nummerierte Liste">1. Liste</button>
+                <button type="button" class="btn btn-gray" style="padding:4px 8px;font-size:0.76rem;" onclick="insertNoteCheckbox()" title="Abhakbarer Checkpunkt">☑ Checkpunkt</button>
+                <span style="width:1px;height:18px;background:var(--border);"></span>
+                <button type="button" class="btn btn-gray" style="padding:4px 8px;font-size:0.76rem;" onclick="insertCustomNoteTable()" title="Eigene Tabelle einfügen">📊 Tabelle</button>
+                <button type="button" class="btn btn-gray" style="padding:4px 8px;font-size:0.76rem;" onclick="execNoteCmd('insertHorizontalRule')" title="Horizontale Trennlinie">― Trennlinie</button>
+                <button type="button" class="btn btn-gray" style="padding:4px 8px;font-size:0.76rem;" onclick="insertNotePageBreak()" title="Seitenumbruch einfügen">📄 Umbruch</button>
+                <span style="width:1px;height:18px;background:var(--border);"></span>
+                <button type="button" class="btn btn-warn" style="padding:4px 10px;font-size:0.78rem;" onclick="toggleNoteEmojiDrawer()">😊 Emojis &amp; Manager-Symbole</button>
+            </div>
+        </div>
+
+        <!-- EMOJI-, SONDERZEICHEN- & MANAGERSPIEL-SYMBOL-FENSTER (AUSKLAPPBAR) -->
+        <div id="noteEmojiDrawer" style="display:none;background:#101622;border:1px solid var(--accent);border-radius:8px;padding:8px 10px;margin-top:6px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+                <select id="noteEmojiCatSelect" class="select" style="width:auto;margin:0;padding:5px 9px;font-size:0.8rem;" onchange="renderNoteEmojiGrid()">
+                    <option value="cat_football">1. Fußball &amp; Spielbetrieb</option>
+                    <option value="cat_players">2. Spieler &amp; Mannschaft</option>
+                    <option value="cat_management">3. Vereinsführung &amp; Management</option>
+                    <option value="cat_transfers">4. Transfers &amp; Spielermarkt</option>
+                    <option value="cat_finances">5. Finanzen &amp; Wirtschaft</option>
+                    <option value="cat_stadium">6. Stadion &amp; Infrastruktur</option>
+                    <option value="cat_comm">7. Kommunikation &amp; Nachrichten</option>
+                    <option value="cat_awards">8. Erfolge &amp; Auszeichnungen</option>
+                    <option value="cat_warnings">9. Warnungen &amp; Statusmeldungen</option>
+                    <option value="cat_office">10. Allgemeine Office- und Textsymbole</option>
+                    <option value="cat_manager_svg">11. Managerspiel-Symbole (Wappen, Trikots, Taktik &amp; Pokale)</option>
+                </select>
+                <button type="button" class="btn btn-gray" style="padding:4px 8px;font-size:0.76rem;" onclick="toggleNoteEmojiDrawer()">✖ Schließen</button>
+            </div>
+            <div id="noteEmojiGrid" style="display:flex;gap:5px;flex-wrap:wrap;max-height:115px;overflow-y:auto;padding:2px;"></div>
+        </div>
+
+        <!-- WORD-REITER (RIBBON TABS) -->
+        <div style="display:flex;gap:4px;margin-top:8px;border-bottom:1px solid var(--border);padding-bottom:4px;">
+            <button type="button" id="ribbonTabBtn_insert" class="btn btn-blue" style="padding:4px 12px;font-size:0.78rem;" onclick="switchNoteRibbonTab('insert')">Einfügen &amp; Tabellen</button>
+            <button type="button" id="ribbonTabBtn_manager" class="btn btn-gray" style="padding:4px 12px;font-size:0.78rem;" onclick="switchNoteRibbonTab('manager')">Manager &amp; Kader</button>
+            <button type="button" id="ribbonTabBtn_view" class="btn btn-gray" style="padding:4px 12px;font-size:0.78rem;" onclick="switchNoteRibbonTab('view')">Blatt &amp; Ansicht</button>
+        </div>
+
+        <!-- RIBBON INHALT -->
+        <div style="background:#131822;border:1px solid var(--border);border-radius:7px;padding:6px 10px;margin-top:5px;margin-bottom:8px;">
+            <!-- REITER 1: EINFÜGEN & TABELLEN -->
+            <div id="ribbonPanel_insert" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                <span style="font-size:0.75rem;color:var(--text-muted);font-weight:700;">Tabelle:</span>
+                <button type="button" class="btn btn-gray" style="padding:4px 8px;font-size:0.75rem;" onclick="modifyNoteTable('addRow')">+ Zeile</button>
+                <button type="button" class="btn btn-gray" style="padding:4px 8px;font-size:0.75rem;" onclick="modifyNoteTable('delRow')">- Zeile</button>
+                <button type="button" class="btn btn-gray" style="padding:4px 8px;font-size:0.75rem;" onclick="modifyNoteTable('addCol')">+ Spalte</button>
+                <button type="button" class="btn btn-gray" style="padding:4px 8px;font-size:0.75rem;" onclick="modifyNoteTable('delCol')">- Spalte</button>
+                <span style="width:1px;height:18px;background:var(--border);"></span>
+                <span style="font-size:0.75rem;color:var(--text-muted);font-weight:700;">Rahmen &amp; Kästen:</span>
+                <button type="button" class="btn btn-gray" style="padding:4px 8px;font-size:0.75rem;" onclick="insertNoteCallout('info')">📘 Infokasten</button>
+                <button type="button" class="btn btn-gray" style="padding:4px 8px;font-size:0.75rem;" onclick="insertNoteCallout('warn')">📒 Merkzettel-Box</button>
+                <button type="button" class="btn btn-gray" style="padding:4px 8px;font-size:0.75rem;" onclick="insertNoteCallout('dashed')">⬜ Textrahmen</button>
+                <span style="width:1px;height:18px;background:var(--border);"></span>
+                <label class="btn btn-blue" style="padding:4px 9px;font-size:0.75rem;cursor:pointer;margin:0;" title="Bild auswählen oder per Strg+V direkt einfügen">
+                    🖼️ Bild / Screenshot einfügen
+                    <input type="file" accept="image/*" style="display:none;" onchange="insertNoteImageFile(this)">
+                </label>
+                <span style="font-size:0.72rem;color:var(--text-muted);">(Tipp: Screenshots gehen auch per <b>Strg + V</b>)</span>
+            </div>
+
+            <!-- REITER 2: MANAGER & KADER -->
+            <div id="ribbonPanel_manager" style="display:none;gap:8px;flex-wrap:wrap;align-items:center;">
+                <select id="noteSquadPlayerSel" class="select" style="width:auto;margin:0;padding:4px 8px;font-size:0.78rem;"></select>
+                <button type="button" class="btn btn-blue" style="padding:4px 9px;font-size:0.76rem;" onclick="insertSquadPlayerCardToNote()">👤 Spieler-Steckbrief einfügen</button>
+                <button type="button" class="btn" style="padding:4px 9px;font-size:0.76rem;" onclick="insertStartingXIToNote()">⚽ Aktuelle Startelf einfügen</button>
+                <span style="width:1px;height:18px;background:var(--border);"></span>
+                <div style="display:inline-flex;align-items:center;gap:4px;background:#0b0e14;border:1px solid var(--border);border-radius:6px;padding:3px 7px;">
+                    <span style="font-size:0.76rem;">🧮</span>
+                    <input type="text" id="noteMiniCalcInput" placeholder="z.B. 450000*2 + 120000" style="width:150px;background:transparent;border:none;color:#fff;font-size:0.78rem;outline:none;" onkeydown="if(event.key==='Enter')runNoteMiniCalc()">
+                    <button type="button" class="btn btn-gray" style="padding:2px 7px;font-size:0.74rem;" onclick="runNoteMiniCalc()">=</button>
+                    <span id="noteMiniCalcResult" style="font-size:0.78rem;font-weight:800;color:#34d399;min-width:55px;">0 €</span>
+                    <button type="button" class="btn btn-blue" style="padding:2px 7px;font-size:0.72rem;" onclick="insertMiniCalcResultToNote()" title="Ergebnis in Text einfügen">Einfügen</button>
+                </div>
+            </div>
+
+            <!-- REITER 3: BLATT & ANSICHT -->
+            <div id="ribbonPanel_view" style="display:none;gap:8px;flex-wrap:wrap;align-items:center;">
+                <span style="font-size:0.75rem;color:var(--text-muted);font-weight:700;">Blatt-Hintergrund:</span>
+                <select id="notePaperStyleSel" class="select" style="width:auto;margin:0;padding:4px 8px;font-size:0.78rem;" onchange="applyNotePaperStyle(this.value)">
+                    <option value="dark">Dunkles Manager-Blatt</option>
+                    <option value="white">Weißes Word-Papier</option>
+                    <option value="grid">Kariertes Taktik-Blatt</option>
+                    <option value="lined">Liniertes Notizheft</option>
+                </select>
+                <label style="display:inline-flex;align-items:center;gap:5px;font-size:0.78rem;color:#cbd5e1;cursor:pointer;">
+                    <input type="checkbox" id="noteHeaderFooterToggle" onchange="toggleNoteHeaderFooter(this.checked)"> Kopf- &amp; Fußzeile (Verein &amp; Saison)
+                </label>
+                <button type="button" class="btn btn-gray" style="padding:4px 9px;font-size:0.76rem;" onclick="toggleNoteFullscreenMode()">⛶ Vollbild / Kompakt umschalten</button>
+            </div>
+        </div>
+
+        <!-- KOPFZEILE DES BLATTES (OPTIONAL) -->
+        <div id="noteSheetHeader" style="display:none;justify-content:space-between;font-size:0.75rem;padding:4px 12px;border-bottom:1px dashed #64748b;opacity:0.8;"></div>
+
+        <!-- GROSSES SCHREIBBLATT -->
+        <div id="noteEditorArea" contenteditable="true" oninput="saveCurrentNoteContent()" onpaste="handleNoteEditorPaste(event)" style="flex:1;overflow-y:auto;background:#0b0e14;border:1px solid var(--border);border-radius:8px;padding:18px 22px;color:#f1f5f9;font-size:12pt;font-family:Arial,sans-serif;line-height:1.5;outline:none;"></div>
+
+        <!-- FUSSZEILE DES BLATTES (OPTIONAL) -->
+        <div id="noteSheetFooter" style="display:none;justify-content:space-between;font-size:0.75rem;padding:4px 12px;border-top:1px dashed #64748b;opacity:0.8;"></div>
+
+        <!-- NOTIZ-SEITENLEISTE UNTER DEM TEXTFELD (WIE IN WORD / EXCEL) -->
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px solid var(--border);">
+            <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;flex:1;">
+                <div id="notesTabsBar" style="display:flex;gap:5px;flex-wrap:wrap;"></div>
+                <button type="button" class="btn btn-blue" style="padding:4px 10px;font-size:0.78rem;" onclick="addNewNotePage()" title="Neue Notiz-Seite anlegen">+ Seite</button>
+            </div>
+            <div style="display:flex;gap:5px;align-items:center;">
+                <button type="button" class="btn btn-gray" style="padding:4px 8px;font-size:0.76rem;" onclick="moveNotePage(-1)" title="Seite nach links verschieben">◀</button>
+                <button type="button" class="btn btn-gray" style="padding:4px 8px;font-size:0.76rem;" onclick="moveNotePage(1)" title="Seite nach rechts verschieben">▶</button>
+                <button type="button" class="btn btn-gray" style="padding:4px 9px;font-size:0.76rem;" onclick="duplicateCurrentNotePage()" title="Aktuelle Seite duplizieren">📋 Duplizieren</button>
+                <button type="button" class="btn btn-red" style="padding:4px 9px;font-size:0.76rem;" onclick="deleteCurrentNotePage()" title="Aktuelle Seite löschen">🗑️ Löschen</button>
+            </div>
         </div>
     </div>
 </div>
@@ -3801,15 +4153,15 @@ function openSquadModal(playerId) {
         document.getElementById('sqTransferList').value = 'Nein';
     }
     document.getElementById('sqPhotoFile').value = '';
-    modal.classList.add('open');
+    modal.style.display = 'flex';
 }
 
 function openBulkSquadModal() {
-    document.getElementById('bulkSquadModal').classList.add('open');
+    document.getElementById('bulkSquadModal').style.display = 'flex';
 }
 
 function closeModal(id) {
-    document.getElementById(id).classList.remove('open');
+    document.getElementById(id).style.display = 'none';
 }
 
 function saveSquadPlayer() {
@@ -4024,7 +4376,7 @@ function openTeamCouncilModal() {
     if (!cap) {
         body.innerHTML = '<p>Du hast noch keinen <b>Kapitän</b> bestimmt! Bitte lege zuerst einen Kapitän in der Team-Hierarchie fest, bevor du den Mannschaftsrat einberufst.</p>' +
             '<div style="text-align:right;margin-top:12px;"><button class="btn btn-gray" onclick="closeModal(\'councilModal\')">Schließen</button></div>';
-        document.getElementById('councilModal').classList.add('open');
+        document.getElementById('councilModal').style.display = 'flex';
         return;
     }
 
@@ -4041,7 +4393,7 @@ function openTeamCouncilModal() {
             '<button class="btn btn-warn" onclick="resolveCouncilMeeting(\'bonus\')">3. Siegprämie für nächstes Spiel versprechen (+3% Ruf, -35.000 €)</button>' +
             '<button class="btn btn-gray" onclick="closeModal(\'councilModal\')">Sitzung vertagen</button>' +
         '</div>';
-    document.getElementById('councilModal').classList.add('open');
+    document.getElementById('councilModal').style.display = 'flex';
 }
 
 function resolveCouncilMeeting(topic) {
@@ -4872,7 +5224,7 @@ function openEventModal(title, bodyHtml) {
     document.getElementById('eventModalTitle').textContent = title;
     document.getElementById('eventModalBody').innerHTML = bodyHtml;
     document.getElementById('eventModalActions').innerHTML = '';
-    document.getElementById('eventModal').classList.add('open');
+    document.getElementById('eventModal').style.display = 'flex';
 }
 
 function openMatchdayModal() {
@@ -5248,6 +5600,7 @@ function updateAllUI() {
             const loadCls = load >= 75 ? 'load-red' : (load >= 45 ? 'load-orange' : 'load-green');
             const outfit = p.pos === 'TW' ? 'gk' : 'player';
             const avHtml = p.customPhoto ? '<img src="' + p.customPhoto + '">' : getPersonAvatarSVG(p.avatarSeed || p.name, outfit);
+            p._cachedAvHtml = avHtml;
 
             let milestoneHtml = '';
             if (p.apps >= 500) milestoneHtml = '<span class="milestone-badge">🗿 500+ LEGENDE</span>';
@@ -5265,7 +5618,7 @@ function updateAllUI() {
 
             return '<tr>' +
                 '<td style="width:44px;"><span class="pos-badge ' + posCls + '">' + p.pos + '</span></td>' +
-                '<td style="width:46px;"><div class="avatar-box avatar-sm">' + avHtml + '</div></td>' +
+		'<td style="width:58px;"><div class="avatar-box" style="width:50px;height:50px;min-width:50px;">' + avHtml + '</div></td>' +
                 '<td><b style="font-size:0.92rem;">' + p.name + '</b> ' + milestoneHtml + '</td>' +
                 '<td style="white-space:nowrap;">' + p.age + ' J.</td>' +
                 '<td><b>' + p.rating + '</b></td>' +
@@ -5285,11 +5638,10 @@ function updateAllUI() {
                         '<option value="Perspektiv"' + (curRole === 'Perspektiv' ? ' selected' : '') + '>Perspektiv</option>' +
                         '<option value="Sporadisch"' + (curRole === 'Sporadisch' ? ' selected' : '') + '>Sporadisch</option>' +
                     '</select>' +
-                '</td>' +
                 '<td style="white-space:nowrap;">' +
                     (p.injuryGames > 0
-                        ? '<span style="color:#f87171;font-weight:800;">🏥 Verletzt (' + p.injuryGames + ' Sp.)</span><br><button class="cap-btn" onclick="togglePlayerInjuryManual(' + p.id + ')">Fit melden</button>'
-                        : '<span style="color:#34d399;font-weight:700;">Fit</span><br><button class="cap-btn" onclick="togglePlayerInjuryManual(' + p.id + ')">+ Verletzung</button>') +
+                        ? '<span style="color:#f87171;font-weight:800;">' + (p.absenceType === 'suspended' ? '🟥 Gesperrt' : '🏥 Verletzt') + ' (' + p.injuryGames + ' Sp.)</span><br><button class="cap-btn" onclick="clearPlayerAbsence(' + p.id + ')">Fit melden</button>'
+                        : '<span style="color:#34d399;font-weight:700;">Fit</span><br><button class="cap-btn" onclick="openPlayerAbsenceModal(' + p.id + ')">+ Verletzt / Sperre</button>') +
                 '</td>' +
                 '<td style="white-space:nowrap;">' +
                     '<button class="cap-btn ' + (p.transferList === 'Ja' ? 'active' : '') + '" onclick="toggleTransferList(' + p.id + ')">' + (p.transferList === 'Ja' ? 'Auf Transferliste' : 'Transferliste') + '</button>' +
@@ -5315,7 +5667,12 @@ function updateAllUI() {
         if (!arr || arr.length === 0) return '<span style="font-size:0.8rem;color:var(--text-muted);">' + emptyTxt + '</span>';
         return arr.map(p => {
             const av = p.customPhoto ? '<img src="' + p.customPhoto + '">' : getPersonAvatarSVG(p.avatarSeed || p.name, p.pos === 'TW' ? 'gk' : 'player');
-            return '<div class="hier-player-chip"><div class="avatar-box avatar-sm" style="width:32px;height:32px;">' + av + '</div><div><b style="font-size:0.83rem;">' + p.name + '</b><div style="font-size:0.72rem;color:var(--text-muted);">' + p.pos + ' · GES ' + p.rating + '</div></div></div>';
+            const rawAv = p._cachedAvHtml || av;
+            const uidSuffix = '_h' + p.id;
+            const fixedAv = rawAv
+                .replace(/id="([^"]+)"/g, 'id="$1' + uidSuffix + '"')
+                .replace(/url\(#([^)]+)\)/g, 'url(#$1' + uidSuffix + ')');
+            return '<div class="hier-player-chip"><div class="avatar-box" style="width:58px;height:58px;min-width:58px;">' + fixedAv + '</div><div><b style="font-size:0.83rem;">' + p.name + '</b><div style="font-size:0.72rem;color:var(--text-muted);">' + p.pos + ' · GES ' + p.rating + '</div></div></div>';
         }).join('');
     };
 
@@ -5420,11 +5777,25 @@ function updateAllUI() {
         const roleOpts = roleKeys.map(r => '<option value="' + r + '"' + (r === savedRole ? ' selected' : '') + '>' + r + '</option>').join('');
         const focusOpts = focusList.map(f => '<option value="' + f + '"' + (f === savedFocus ? ' selected' : '') + '>' + f + '</option>').join('');
 
+        const rawSlotAv = selPlayer
+            ? (selPlayer._cachedAvHtml || (selPlayer.customPhoto ? '<img src="' + selPlayer.customPhoto + '">' : getPersonAvatarSVG(selPlayer.avatarSeed || selPlayer.name, selPlayer.pos === 'TW' ? 'gk' : 'player')))
+            : '';
+        const uidSuffix = '_p' + (selPlayer ? selPlayer.id : 0);
+        const slotAvHtml = rawSlotAv
+            .replace(/id="([^"]+)"/g, 'id="$1' + uidSuffix + '"')
+            .replace(/url\(#([^)]+)\)/g, 'url(#$1' + uidSuffix + ')');
+
+        const avatarCircleHtml = selPlayer
+            ? '<div class="avatar-box" style="width:58px;height:58px;margin:0 auto 4px auto;border:2px solid var(--border);box-shadow:0 3px 8px rgba(0,0,0,0.65);">' + slotAvHtml + '</div>'
+            : '';
+
         return '<div class="pitch-slot" style="left:' + sl.x + '%;top:' + sl.y + '%;">' +
+            avatarCircleHtml +
             '<div class="jersey-chip ' + (isGk ? 'is-gk' : '') + '">' +
                 (selPlayer ? (selPlayer.pos + ' · ' + selPlayer.rating) : sl.role) +
                 (isCap ? '<span class="cap-armband">C</span>' : '') +
             '</div>' +
+
             '<select class="slot-select" onchange="setStartingSlot(' + idx + ', this.value)">' + opts + '</select>' +
             '<select class="slot-role-select" title="Spielerrolle" onchange="setSlotRole(' + idx + ', this.value)">' + roleOpts + '</select>' +
             '<select class="slot-focus-select" title="Schwerpunkt" onchange="setSlotFocus(' + idx + ', this.value)">' + focusOpts + '</select>' +
@@ -5894,16 +6265,27 @@ function updateAllUI() {
         : 'Spieltag ' + state.matchday + ' / ' + state.maxMatchdays + ' spielen & auswerten';
 
     document.getElementById('stickyFooter').innerHTML =
-        '<div class="footer-inner">' +
-            '<div style="display:flex;gap:14px;flex-wrap:wrap;font-size:0.83rem;">' +
-                '<span><b>' + state.clubName + '</b> (' + state.league + ')</span>' +
-                '<span>Saison: <b>' + getSeasonString(state.seasonStartYear) + '</b></span>' +
-                '<span>Spieltag: <b style="color:var(--accent);">' + Math.min(state.matchday, state.maxMatchdays) + ' / ' + state.maxMatchdays + '</b></span>' +
-                '<span>Baukonto: <b style="color:' + (visBal >= 0 ? '#34d399' : '#f87171') + ';">' + formatMoney(visBal) + '</b> (Frei n. Gehalt: <b style="color:' + (freeAfterSal >= 0 ? '#34d399' : '#fbbf24') + ';">' + formatMoney(freeAfterSal) + '</b>)</span>' +
-
-                '<span>Offener Scout-Pool: <b style="color:' + (state.finances.scoutPool > 0 ? '#f87171' : '#34d399') + ';">' + formatMoney(state.finances.scoutPool) + '</b></span>' +
+        '<div style="max-width:1360px;margin:0 auto;display:flex;flex-direction:column;gap:8px;width:100%;">' +
+            '<div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;width:100%;">' +
+                '<div style="font-size:0.86rem;text-align:left;white-space:nowrap;">' +
+                    '<b>' + state.clubName + '</b> <span style="color:var(--text-muted);">(' + state.league + ')</span>' +
+                '</div>' +
+                '<div style="display:flex;gap:8px;align-items:center;justify-content:center;">' +
+                    '<div style="background:#151b26;border:1px solid var(--border);border-radius:8px;padding:6px 12px;font-size:0.82rem;white-space:nowrap;">' +
+                        '<span style="color:var(--text-muted);">Baukonto:</span> <b style="color:' + (visBal >= 0 ? '#34d399' : '#f87171') + ';">' + formatMoney(visBal) + '</b>' +
+                    '</div>' +
+                    '<div style="background:#151b26;border:1px solid var(--border);border-radius:8px;padding:6px 12px;font-size:0.82rem;white-space:nowrap;">' +
+                        '<span style="color:var(--text-muted);">Offener Scout-Pool:</span> <b style="color:' + (state.finances.scoutPool > 0 ? '#f87171' : '#34d399') + ';">' + formatMoney(state.finances.scoutPool) + '</b>' +
+                    '</div>' +
+                '</div>' +
+                '<div style="font-size:0.82rem;color:var(--text-muted);text-align:right;white-space:nowrap;">' +
+                    'Saison: <b style="color:#fff;">' + getSeasonString(state.seasonStartYear) + '</b>' +
+                '</div>' +
             '</div>' +
-            '<button class="btn" onclick="openMatchdayModal()">' + mdBtnLabel + '</button>' +
+            '<div id="footerActionButtonsRow" style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:nowrap;overflow-x:auto;width:100%;">' +
+                '<span id="footerCupButtons" style="display:contents;"></span>' +
+                '<button class="btn" style="padding:8px 14px;font-size:0.84rem;white-space:nowrap;flex-shrink:0;margin-left:auto;" onclick="openMatchdayModal()">' + mdBtnLabel + '</button>' +
+            '</div>' +
         '</div>';
 }
 function getCurrentTicketPrices() {
@@ -5944,6 +6326,1465 @@ if (Object.keys(state.staff.candidates).length === 0) {
 }
 saveState();
 updateAllUI();
+// ==========================================
+// POKALE & TURNIERE – AUTOMATISCHE FINANZEN & LOGIK
+// ==========================================
+let pendingLeagueCompId = null;
+
+function getCupLeagueRankFactor() {
+    const map = { '4. Liga': 0.55, '3. Liga': 1.0, '2. Liga': 1.65, '1. Liga': 2.60 };
+    return map[state && state.league] || 1.0;
+}
+
+function getCupFinanceMultiplier() {
+    const finLvl = (state && state.infra && state.infra.levels && state.infra.levels['finanz_abteilung']) || 0;
+    const hasFinLead = (state && state.staff && state.staff.hired && state.staff.hired['finanzleiter']) ? 0.08 : 0;
+    return 1 + (finLvl * 0.04) + hasFinLead;
+}
+
+function getAutoCompetitionPrizes(tpl, mode) {
+    const lgFactor = getCupLeagueRankFactor();
+    const finMult = getCupFinanceMultiplier();
+
+    const table = {
+        'de_dfb':       { base: 140000 * Math.max(0.85, lgFactor * 0.75), scale: 1.72, label: 'DFB-Pokal-Prämienordnung' },
+        'de_supercup':  { base: 1150000, scale: 1.0, label: 'DFL-Supercup-Prämie' },
+        'en_fa_top':    { base: 135000 * Math.max(1.0, lgFactor * 0.70), scale: 1.68, label: 'FA Cup (ab 3. Runde)' },
+        'en_fa_low':    { base: 45000, scale: 1.58, label: 'FA Cup (ab 1. Runde)' },
+        'en_efl_euro':  { base: 85000, scale: 1.62, label: 'EFL Cup (Europapokal-Einstieg)' },
+        'en_efl_pl':    { base: 65000, scale: 1.60, label: 'EFL Cup (Premier League)' },
+        'en_efl_low':   { base: 30000, scale: 1.56, label: 'EFL Cup (EFL-Klubs)' },
+        'en_shield':    { base: 850000, scale: 1.0, label: 'Community Shield Prämie' },
+        'es_copa':      { base: 120000 * Math.max(0.9, lgFactor * 0.70), scale: 1.68, label: 'Copa del Rey Prämienordnung' },
+        'fr_cdf_l1':    { base: 130000 * Math.max(0.9, lgFactor * 0.70), scale: 1.66, label: 'Coupe de France (Ligue 1)' },
+        'fr_cdf_l2':    { base: 50000, scale: 1.58, label: 'Coupe de France (Ligue 2)' },
+        'it_coppa_top': { base: 420000, scale: 1.68, label: 'Coppa Italia (Top-8-Einstieg)' },
+        'it_coppa_std': { base: 110000 * Math.max(0.9, lgFactor * 0.70), scale: 1.66, label: 'Coppa Italia (Hauptrunde)' },
+        'ucl':          { base: 2100000, scale: 1.58, label: 'UEFA Champions League Prämien' },
+        'uel':          { base: 650000, scale: 1.56, label: 'UEFA Europa League Prämien' },
+        'uecl':         { base: 400000, scale: 1.54, label: 'UEFA Conference League Prämien' },
+        'mls_playoffs': { base: 160000 * lgFactor, scale: 1.48, label: 'MLS Play-off-Prämien' },
+        'split_season': { base: 95000 * lgFactor, scale: 1.0, label: 'Meisterrunden-Spielprämie' },
+        'promo_playoffs': { base: 220000 * lgFactor, scale: 1.55, label: 'Relegations- & Play-off-Prämie' },
+        'custom':       { base: 95000 * lgFactor, scale: (mode === 'split_league' ? 1.0 : 1.48), label: 'Liga-angepasste Turnierprämie' }
+    };
+
+    const cfg = table[tpl] || table['custom'];
+    const isEuro = (tpl === 'ucl' || tpl === 'uel' || tpl === 'uecl');
+    const scaleCap = { '4. Liga': 1.32, '3. Liga': 1.38, '2. Liga': 1.52, '1. Liga': 1.68 };
+    const effectiveScale = cfg.scale > 1
+        ? (isEuro ? cfg.scale : Math.min(cfg.scale, scaleCap[state && state.league] || 1.45))
+        : 1.0;
+
+    return {
+        basePrize: Math.round(cfg.base * finMult),
+        scale: effectiveScale,
+        label: cfg.label
+    };
+}
+
+function getCupMatchTicketAndOps(venue) {
+    const blocks = (state && state.stadium && state.stadium.blocks) || [];
+    let steh = 0, sitz = 0, vip = 0, totalBlockLevels = 0;
+
+    if (blocks.length > 0) {
+        blocks.forEach(b => {
+            const lvl = b.level || 1;
+            totalBlockLevels += lvl;
+            if (lvl === 1) steh += 300;
+            else if (lvl === 2) steh += 1000;
+            else if (lvl === 3) sitz += 1800;
+            else if (lvl === 4) sitz += 2400;
+            else if (lvl === 5) vip += 3000;
+        });
+    } else {
+        steh = 9000;
+        totalBlockLevels = 30;
+    }
+
+    const tcLvl = Math.max(1, Math.min(5, (state && state.infra && state.infra.levels && state.infra.levels['ticketshop']) || 1));
+    const pSteh = 13 + tcLvl;
+    const pSitz = 15 + tcLvl;
+    const pVip = 19 + tcLvl;
+
+    const ticketInfraLvl = (state && state.infra && state.infra.levels && state.infra.levels['ticketshop']) || 0;
+    const hasStadMgr = (state && state.staff && state.staff.hired && state.staff.hired['stadionmanager']);
+    const ticketMult = 1 + (ticketInfraLvl * 0.03) + (hasStadMgr ? 0.08 : 0);
+
+    if (venue === 'home') {
+        const fillRate = 0.45;
+        const ticketIncome = Math.round(((steh * pSteh) + (sitz * pSitz) + (vip * pVip)) * fillRate * ticketMult);
+        const stadDisc = hasStadMgr ? 0.85 : 1.0;
+        const stadiumOps = Math.round(totalBlockLevels * 2400 * stadDisc);
+        return { ticketIncome, stadiumOps };
+    } else if (venue === 'neutral') {
+        const neutralShare = Math.round(((steh * pSteh) + (sitz * pSitz) + (vip * pVip)) * 0.40);
+        return { ticketIncome: neutralShare, stadiumOps: 0 };
+    }
+    return { ticketIncome: 0, stadiumOps: 0 };
+}
+
+function applyCupTemplate() {
+    const tplEl = document.getElementById('cupTemplate');
+    if (!tplEl) return;
+    const tpl = tplEl.value;
+    const nameEl = document.getElementById('cupName');
+    const modeEl = document.getElementById('cupMode');
+    const lgGamesEl = document.getElementById('cupLeagueGames');
+    const koEl = document.getElementById('cupKoRounds');
+    const trophyEl = document.getElementById('cupTrophyType');
+
+    const presets = {
+        'de_dfb': { name: 'DFB-Pokal', mode: 'ko_single', rounds: '1. Runde, 2. Runde, Achtelfinale, Viertelfinale, Halbfinale, Finale', trophy: 'cup' },
+        'de_supercup': { name: 'DFL-Supercup', mode: 'ko_single', rounds: 'Finale', trophy: 'other' },
+        'en_fa_top': { name: 'FA Cup', mode: 'ko_single', rounds: '3. Runde, 4. Runde, 5. Runde (Achtelfinale), Viertelfinale, Halbfinale, Finale', trophy: 'cup' },
+        'en_fa_low': { name: 'FA Cup', mode: 'ko_single', rounds: '1. Runde, 2. Runde, 3. Runde, 4. Runde, 5. Runde (Achtelfinale), Viertelfinale, Halbfinale, Finale', trophy: 'cup' },
+        'en_efl_euro': { name: 'EFL / Carabao Cup', mode: 'ko_sf_two_leg', rounds: '3. Runde, 4. Runde (Achtelfinale), Viertelfinale, Halbfinale, Finale', trophy: 'other' },
+        'en_efl_pl': { name: 'EFL / Carabao Cup', mode: 'ko_sf_two_leg', rounds: '2. Runde, 3. Runde, 4. Runde (Achtelfinale), Viertelfinale, Halbfinale, Finale', trophy: 'other' },
+        'en_efl_low': { name: 'EFL / Carabao Cup', mode: 'ko_sf_two_leg', rounds: '1. Runde, 2. Runde, 3. Runde, 4. Runde (Achtelfinale), Viertelfinale, Halbfinale, Finale', trophy: 'other' },
+        'en_shield': { name: 'FA Community Shield', mode: 'ko_single', rounds: 'Finale', trophy: 'other' },
+        'es_copa': { name: 'Copa del Rey', mode: 'ko_sf_two_leg', rounds: '1. Runde, 2. Runde, Sechzehntelfinale, Achtelfinale, Viertelfinale, Halbfinale, Finale', trophy: 'cup' },
+        'fr_cdf_l1': { name: 'Coupe de France', mode: 'ko_single', rounds: 'Zweiunddreißigstelfinale, Sechzehntelfinale, Achtelfinale, Viertelfinale, Halbfinale, Finale', trophy: 'cup' },
+        'fr_cdf_l2': { name: 'Coupe de France', mode: 'ko_single', rounds: '7. Runde, 8. Runde, Zweiunddreißigstelfinale, Sechzehntelfinale, Achtelfinale, Viertelfinale, Halbfinale, Finale', trophy: 'cup' },
+        'it_coppa_top': { name: 'Coppa Italia', mode: 'ko_sf_two_leg', rounds: 'Achtelfinale, Viertelfinale, Halbfinale, Finale', trophy: 'cup' },
+        'it_coppa_std': { name: 'Coppa Italia', mode: 'ko_sf_two_leg', rounds: '1. Runde, 2. Runde, Achtelfinale, Viertelfinale, Halbfinale, Finale', trophy: 'cup' },
+        'ucl': { name: 'UEFA Champions League', mode: 'league_two_leg', lgGames: 8, rounds: 'Play-offs, Achtelfinale, Viertelfinale, Halbfinale, Finale', trophy: 'cl' },
+        'uel': { name: 'UEFA Europa League', mode: 'league_two_leg', lgGames: 8, rounds: 'Play-offs, Achtelfinale, Viertelfinale, Halbfinale, Finale', trophy: 'el' },
+        'uecl': { name: 'UEFA Conference League', mode: 'league_two_leg', lgGames: 6, rounds: 'Play-offs, Achtelfinale, Viertelfinale, Halbfinale, Finale', trophy: 'other' },
+        'mls_playoffs': { name: 'MLS Cup Playoffs', mode: 'mls_playoff_mode', rounds: 'Wildcard-Spiel, Runde 1 (Play-offs), Conference-Halbfinale, Conference-Finale, Finale', trophy: 'cup' },
+        'split_season': { name: 'Meisterrunde (Play-off Round)', mode: 'split_league', lgGames: 10, rounds: '', trophy: 'league1' },
+        'promo_playoffs': { name: 'Aufstiegs-Play-offs / Relegation', mode: 'ko_two_leg', rounds: 'Halbfinale, Finale', trophy: 'other' },
+        'custom': { name: 'Eigenes Turnier', mode: 'ko_single', rounds: 'Viertelfinale, Halbfinale, Finale', trophy: 'other' }
+    };
+
+    const p = presets[tpl] || presets['custom'];
+    nameEl.value = p.name;
+    modeEl.value = p.mode;
+    if (p.lgGames) lgGamesEl.value = p.lgGames;
+    koEl.value = p.rounds;
+    trophyEl.value = p.trophy;
+
+    const customRow = document.getElementById('customCupSettingsRow');
+    if (customRow) customRow.style.display = (tpl === 'custom') ? 'grid' : 'none';
+    toggleLeaguePhaseFields();
+    updateAutoFinancePreview();
+}
+
+function updateAutoFinancePreview() {
+    const tplEl = document.getElementById('cupTemplate');
+    const modeEl = document.getElementById('cupMode');
+    const prevEl = document.getElementById('autoFinancePreview');
+    if (!tplEl || !modeEl || !prevEl) return;
+    const auto = getAutoCompetitionPrizes(tplEl.value, modeEl.value);
+    prevEl.innerHTML =
+        '💰 <b>' + auto.label + ' (' + ((state && state.league) || '3. Liga') + '):</b> ' +
+        'Start-/Rundenbasis <b style="color:#34d399;">' + formatMoney(auto.basePrize) + '</b>' +
+        (auto.scale > 1 ? ' · Steigerung je K.o.-Runde <b>×' + auto.scale.toFixed(2).replace('.', ',') + '</b>' : '') +
+        ' · Pokal-Heimanteil 45 % Tickets abzgl. Stadionbetrieb.';
+}
+
+function toggleLeaguePhaseFields() {
+    const modeEl = document.getElementById('cupMode');
+    const lgWrap = document.getElementById('leagueGamesWrap');
+    const lgLabel = document.getElementById('leagueGamesLabel');
+    const koWrap = document.getElementById('koRoundsWrap');
+    if (!modeEl || !lgWrap || !koWrap) return;
+    const mode = modeEl.value;
+
+    if (mode === 'league_two_leg' || mode === 'group_ko_single' || mode === 'split_league') {
+        lgWrap.style.display = 'block';
+        lgLabel.textContent = (mode === 'split_league')
+            ? 'Anzahl Spiele in der Meister-/Abstiegsrunde (z. B. 5 oder 10)'
+            : 'Anzahl Vorrunden- / Gruppenspiele (z. B. 3, 6 oder 8)';
+    } else {
+        lgWrap.style.display = 'none';
+    }
+    koWrap.style.display = (mode === 'split_league') ? 'none' : 'block';
+    updateAutoFinancePreview();
+}
+
+function createNewCompetition() {
+    if (!Array.isArray(state.competitions)) state.competitions = [];
+    const tpl = document.getElementById('cupTemplate').value;
+    const name = document.getElementById('cupName').value.trim();
+    const mode = document.getElementById('cupMode').value;
+    const trophyType = document.getElementById('cupTrophyType').value;
+
+    const autoFin = getAutoCompetitionPrizes(tpl, mode);
+    const basePrize = autoFin.basePrize;
+    const scale = autoFin.scale;
+    const lgGamesCount = Math.max(2, parseInt(document.getElementById('cupLeagueGames').value, 10) || 8);
+    const koNames = document.getElementById('cupKoRounds').value.split(',').map(s => s.trim()).filter(Boolean);
+
+    if (!name) return alert('Bitte gib einen Namen für den Wettbewerb ein.');
+    if (mode !== 'split_league' && koNames.length === 0) return alert('Bitte gib mindestens eine K.o.-Runde ein.');
+
+    const rounds = [];
+    const uid = Date.now();
+
+    if (mode === 'league_two_leg' || mode === 'group_ko_single' || mode === 'split_league') {
+        const prefix = (mode === 'split_league') ? 'Runden-Spiel' : (mode === 'group_ko_single' ? 'Gruppenspiel' : 'Ligaphase · Spiel');
+        for (let i = 1; i <= lgGamesCount; i++) {
+            rounds.push({
+                id: 'r_lg_' + i + '_' + uid,
+                phase: 'league',
+                legType: 'single',
+                roundGroup: (mode === 'split_league') ? 'Meister-/Abstiegsrunde' : 'Vorrunde',
+                label: prefix + ' ' + i + ' / ' + lgGamesCount,
+                venue: (i % 2 === 1) ? 'home' : 'away',
+                prize: basePrize,
+                status: 'pending'
+            });
+        }
+    }
+
+    if (mode !== 'split_league') {
+        koNames.forEach((rName, idx) => {
+            const roundPrize = Math.round(basePrize * Math.pow(scale, idx));
+            const lower = rName.toLowerCase();
+            const isFinal = (lower === 'finale');
+            const isSemi = (lower.indexOf('halbfinale') !== -1);
+            const useTwoLegs = (!isFinal) && (
+                mode === 'league_two_leg' ||
+                mode === 'ko_two_leg' ||
+                (mode === 'ko_sf_two_leg' && isSemi)
+            );
+
+            if (useTwoLegs) {
+                rounds.push({
+                    id: 'r_ko_' + idx + '_leg1_' + uid,
+                    phase: 'ko',
+                    legType: 'leg1',
+                    roundGroup: rName,
+                    label: rName + ' – Hinspiel',
+                    venue: 'home',
+                    prize: 0,
+                    status: 'pending'
+                });
+                rounds.push({
+                    id: 'r_ko_' + idx + '_leg2_' + uid,
+                    phase: 'ko',
+                    legType: 'leg2',
+                    roundGroup: rName,
+                    label: rName + ' – Rückspiel',
+                    venue: 'away',
+                    prize: roundPrize,
+                    status: 'pending'
+                });
+            } else {
+                rounds.push({
+                    id: 'r_ko_' + idx + '_single_' + uid,
+                    phase: 'ko',
+                    legType: 'single',
+                    roundGroup: rName,
+                    label: rName,
+                    venue: isFinal ? 'neutral' : 'home',
+                    prize: roundPrize,
+                    status: 'pending'
+                });
+            }
+        });
+    }
+
+    state.competitions.unshift({
+        id: 'comp_' + uid,
+        season: getSeasonString(state.seasonStartYear || 2025),
+        name: name,
+        mode: mode,
+        trophyType: trophyType,
+        status: 'active',
+        eliminatedIn: '',
+        rounds: rounds
+    });
+
+    saveState();
+    updateAllUI();
+}
+
+function setRoundVenue(compId, roundId, venue) {
+    const comp = (state.competitions || []).find(c => c.id === compId);
+    if (!comp) return;
+    const rnd = comp.rounds.find(r => r.id === roundId);
+    if (!rnd) return;
+    rnd.venue = venue;
+    saveState();
+    updateAllUI();
+}
+
+function openQuickCupModal(compId) {
+    const comp = (state.competitions || []).find(c => c.id === compId);
+    if (!comp || comp.status !== 'active') return;
+    const rnd = comp.rounds.find(r => r.status === 'pending');
+    if (!rnd) return;
+
+    document.getElementById('quickCupModalTitle').textContent = comp.name + ' – ' + rnd.label;
+    let btnsHtml = '';
+    if (rnd.phase === 'league' || rnd.legType === 'leg1') {
+        btnsHtml =
+            '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px;">' +
+                '<button class="btn" style="padding:12px;" onclick="closeQuickCupModal();recordCupMatch(\'' + comp.id + '\',\'' + rnd.id + '\',\'won\')">SIEG</button>' +
+                '<button class="btn btn-warn" style="padding:12px;" onclick="closeQuickCupModal();recordCupMatch(\'' + comp.id + '\',\'' + rnd.id + '\',\'draw\')">REMIS</button>' +
+                '<button class="btn btn-red" style="padding:12px;" onclick="closeQuickCupModal();recordCupMatch(\'' + comp.id + '\',\'' + rnd.id + '\',\'lost\')">NIEDERLAGE</button>' +
+            '</div>';
+    } else {
+        btnsHtml =
+            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">' +
+                '<button class="btn" style="padding:12px;" onclick="closeQuickCupModal();recordCupMatch(\'' + comp.id + '\',\'' + rnd.id + '\',\'won\')">' + (rnd.legType === 'leg2' ? 'WEITER (Gesamtsieg)' : 'WEITER / SIEG') + '</button>' +
+                '<button class="btn btn-red" style="padding:12px;" onclick="closeQuickCupModal();recordCupMatch(\'' + comp.id + '\',\'' + rnd.id + '\',\'lost\')">' + (rnd.legType === 'leg2' ? 'AUSGESCHIEDEN (Gesamt)' : 'NIEDERLAGE (Ausscheiden)') + '</button>' +
+            '</div>';
+    }
+
+    document.getElementById('quickCupModalBody').innerHTML =
+        '<p style="font-size:0.88rem;color:#cbd5e1;">Austragungsort &amp; Ergebnis für <b>' + rnd.label + '</b> wählen (inkl. Startelf &amp; ' + ((state.tactics && state.tactics.matchSubs) || []).length + ' Auswechslungen):</p>' +
+        '<label class="label">Spielort</label>' +
+        '<select class="select" onchange="setRoundVenue(\'' + comp.id + '\',\'' + rnd.id + '\',this.value)">' +
+            '<option value="home"' + (rnd.venue === 'home' ? ' selected' : '') + '>Heimspiel</option>' +
+            '<option value="away"' + (rnd.venue === 'away' ? ' selected' : '') + '>Auswärtsspiel</option>' +
+            '<option value="neutral"' + (rnd.venue === 'neutral' ? ' selected' : '') + '>Neutraler Platz (z. B. Finale)</option>' +
+        '</select>' +
+        btnsHtml +
+        '<div style="text-align:right;margin-top:12px;"><button class="btn btn-gray" onclick="closeQuickCupModal()">Abbrechen</button></div>';
+
+    document.getElementById('quickCupMatchModal').style.display = 'flex';
+}
+
+function closeQuickCupModal() {
+    document.getElementById('quickCupMatchModal').style.display = 'none';
+}
+
+function recordCupMatch(compId, roundId, outcome) {
+    const comp = (state.competitions || []).find(c => c.id === compId);
+    if (!comp || comp.status !== 'active') return;
+    const rIdx = comp.rounds.findIndex(r => r.id === roundId);
+    if (rIdx === -1) return;
+    const rnd = comp.rounds[rIdx];
+
+    let prizeIncome = 0;
+    if (rnd.phase === 'league') {
+        if (outcome === 'won') prizeIncome += rnd.prize;
+        else if (outcome === 'draw') prizeIncome += Math.round(rnd.prize * 0.35);
+    } else if (rnd.legType === 'leg1') {
+        prizeIncome += 0;
+    } else {
+        prizeIncome += (outcome === 'won') ? rnd.prize : Math.round(rnd.prize * 0.35);
+    }
+
+    const venueFin = getCupMatchTicketAndOps(rnd.venue);
+    const totalIncome = prizeIncome + venueFin.ticketIncome;
+
+    if (totalIncome > 0) {
+        state.finances.visualBalance = (state.finances.visualBalance || 0) + totalIncome;
+        state.finances.totalIncome = (state.finances.totalIncome || 0) + totalIncome;
+        state.finances.ledger.unshift({
+            id: 'led_cup_' + Date.now(),
+            time: 'Saison ' + comp.season + ' · ' + comp.name,
+            desc: comp.name + ' (' + rnd.label + (venueFin.ticketIncome > 0 ? ' · inkl. Tickets' : '') + ')',
+            type: 'income_visual',
+            amount: totalIncome
+        });
+    }
+
+    if (venueFin.stadiumOps > 0) {
+        const bal = state.finances.visualBalance || 0;
+        let scoutPart = 0;
+        if (bal >= venueFin.stadiumOps) {
+            state.finances.visualBalance = bal - venueFin.stadiumOps;
+        } else {
+            scoutPart = venueFin.stadiumOps - Math.max(0, bal);
+            state.finances.visualBalance = 0;
+            state.finances.scoutPool = (state.finances.scoutPool || 0) + scoutPart;
+        }
+        state.finances.totalExpense = (state.finances.totalExpense || 0) + venueFin.stadiumOps;
+        state.finances.ledger.unshift({
+            id: 'led_cup_ops_' + (Date.now() + 1),
+            time: 'Saison ' + comp.season + ' · ' + comp.name,
+            desc: 'Stadion-Betriebskosten (' + comp.name + ' · ' + rnd.label + ')',
+            type: 'expense_ops',
+            amount: venueFin.stadiumOps,
+            scoutPart: scoutPart
+        });
+    }
+
+    const startXI = (state.tactics && state.tactics.startingXI) || [];
+    const subs = (state.tactics && state.tactics.matchSubs) || [];
+    if (Array.isArray(state.squad) && startXI.length > 0) {
+        const startSet = new Set(startXI.filter(Boolean));
+        const subInSet = new Set(subs.map(s => s.inId));
+        const subOutSet = new Set(subs.map(s => s.outId));
+        const activePlayers = new Set([...startSet, ...subInSet, ...subOutSet]);
+
+        state.squad.forEach(p => {
+            if (p.injuryGames > 0) {
+                p.injuryGames = Math.max(0, p.injuryGames - 1);
+                p.load = Math.max(0, (p.load || 0) - 20);
+                return;
+            }
+            if (activePlayers.has(p.id)) {
+                p.apps = (p.apps || 0) + 1;
+                const isSubOnly = subInSet.has(p.id) && !subOutSet.has(p.id);
+                const gain = isSubOnly ? 10 : (p.pos === 'TW' ? 7 : 16);
+                p.load = Math.min(100, (p.load || 0) + gain);
+            } else {
+                p.load = Math.max(0, (p.load || 0) - 12);
+            }
+        });
+        if (state.tactics) state.tactics.matchSubs = [];
+    }
+
+    if (rnd.phase === 'league') {
+        rnd.status = outcome;
+        const remainingLeague = comp.rounds.filter(r => r.phase === 'league' && r.status === 'pending');
+        if (remainingLeague.length === 0) {
+            pendingLeagueCompId = comp.id;
+            const btnsEl = document.getElementById('leaguePhaseEndButtons');
+            if (comp.mode === 'split_league') {
+                document.getElementById('leaguePhaseEndText').innerHTML =
+                    'Alle Spiele in <b>' + comp.name + '</b> sind absolviert! Wie hast du die Meister-/Abstiegsrunde abgeschlossen?';
+                btnsEl.innerHTML =
+                    '<button class="btn" style="padding:12px;text-align:left;" onclick="resolveLeaguePhaseOutcome(\'split_champ\')">🏆 <b>Meister / Saisonziel erreicht</b> (inkl. Trophäen-Eintrag)</button>' +
+                    '<button class="btn btn-blue" style="padding:12px;text-align:left;" onclick="resolveLeaguePhaseOutcome(\'split_done\')">✅ <b>Runde regulär beendet</b> (Klassenerhalt / Qualifikation)</button>';
+            } else if (comp.mode === 'group_ko_single') {
+                document.getElementById('leaguePhaseEndText').innerHTML =
+                    'Alle Gruppenspiele in <b>' + comp.name + '</b> sind absolviert! Hast du die K.o.-Runde erreicht?';
+                btnsEl.innerHTML =
+                    '<button class="btn" style="padding:12px;text-align:left;" onclick="resolveLeaguePhaseOutcome(\'playoffs\')">✅ <b>Weitergekommen</b> → In die K.o.-Phase starten</button>' +
+                    '<button class="btn btn-red" style="padding:12px;text-align:left;" onclick="resolveLeaguePhaseOutcome(\'out\')">❌ <b>Ausgeschieden</b> → Nach der Gruppenphase beendet</button>';
+            } else {
+                document.getElementById('leaguePhaseEndText').innerHTML =
+                    'Alle Ligaspiele in <b>' + comp.name + '</b> wurden absolviert! Auf welchem Tabellenplatz hast du die Ligaphase beendet?';
+                btnsEl.innerHTML =
+                    '<button class="btn" style="padding:12px;text-align:left;" onclick="resolveLeaguePhaseOutcome(\'top8\')">🏆 <b>Top 8 erreicht</b> → Play-off Hin- &amp; Rückspiel überspringen &amp; direkt ins Achtelfinale</button>' +
+                    '<button class="btn btn-blue" style="padding:12px;text-align:left;" onclick="resolveLeaguePhaseOutcome(\'playoffs\')">⚔️ <b>Platz 9–24 erreicht</b> → In die Play-offs (Hin- &amp; Rückspiel)</button>' +
+                    '<button class="btn btn-red" style="padding:12px;text-align:left;" onclick="resolveLeaguePhaseOutcome(\'out\')">❌ <b>Platz 25+ erreicht</b> → Nach der Ligaphase ausgeschieden</button>';
+            }
+            document.getElementById('leaguePhaseEndModal').style.display = 'flex';
+        }
+    } else if (rnd.legType === 'leg1') {
+        rnd.status = outcome;
+    } else {
+        if (outcome === 'lost') {
+            rnd.status = 'lost';
+            comp.status = 'eliminated';
+            comp.eliminatedIn = rnd.roundGroup || rnd.label;
+            for (let i = rIdx + 1; i < comp.rounds.length; i++) {
+                comp.rounds[i].status = 'skipped';
+            }
+            alert('Ausgeschieden! Dein Weg in "' + comp.name + '" endet in der Runde: ' + comp.eliminatedIn + '.');
+        } else {
+            rnd.status = 'won';
+            const isLastRound = (rIdx === comp.rounds.length - 1);
+            if (isLastRound) {
+                comp.status = 'won';
+                if (state.manager) state.manager.reputation = Math.min(100, (state.manager.reputation || 15) + 3);
+                if (confirm('🏆 HERZLICHEN GLÜCKWUNSCH! Du hast "' + comp.name + '" gewonnen!\n\nSoll der Pokal direkt in deinen Trophäenschrank eingetragen werden?')) {
+                    state.trophies.push({
+                        id: Date.now(),
+                        title: comp.name + ' Sieger',
+                        season: comp.season,
+                        club: state.clubName || 'Mein Verein',
+                        svgType: comp.trophyType || 'cup',
+                        customImg: ''
+                    });
+                }
+            }
+        }
+    }
+
+    saveState();
+    updateAllUI();
+}
+
+function resolveLeaguePhaseOutcome(choice) {
+    document.getElementById('leaguePhaseEndModal').style.display = 'none';
+    const comp = (state.competitions || []).find(c => c.id === pendingLeagueCompId);
+    if (!comp) return;
+
+    if (choice === 'top8') {
+        comp.rounds.forEach(r => {
+            if (r.phase === 'ko' && r.status === 'pending' && r.label.toLowerCase().indexOf('play-off') !== -1) {
+                r.status = 'skipped_top8';
+            }
+        });
+        alert('Stark! Als Top-8-Team überspringst du die Play-offs (Hin- & Rückspiel) und stehst direkt im Achtelfinale!');
+    } else if (choice === 'playoffs') {
+        alert('Weiter geht es in der K.o.-Phase!');
+    } else if (choice === 'split_champ') {
+        comp.status = 'won';
+        if (state.manager) state.manager.reputation = Math.min(100, (state.manager.reputation || 15) + 3);
+        if (confirm('🏆 Glückwunsch zum Triumph in "' + comp.name + '"! Direkt in den Trophäenschrank eintragen?')) {
+            state.trophies.push({
+                id: Date.now(),
+                title: comp.name + ' Sieger',
+                season: comp.season,
+                club: state.clubName || 'Mein Verein',
+                svgType: comp.trophyType || 'league1',
+                customImg: ''
+            });
+        }
+    } else if (choice === 'split_done') {
+        comp.status = 'eliminated';
+        comp.eliminatedIn = 'Runde beendet';
+    } else {
+        comp.status = 'eliminated';
+        comp.eliminatedIn = 'Vorrunde / Ligaphase';
+        comp.rounds.forEach(r => { if (r.status === 'pending') r.status = 'skipped'; });
+        alert('Du bist nach der Vorrunde aus "' + comp.name + '" ausgeschieden.');
+    }
+
+    pendingLeagueCompId = null;
+    saveState();
+    updateAllUI();
+}
+
+function openEditCupModal(compId) {
+    const comp = (state.competitions || []).find(c => c.id === compId);
+    if (!comp) return;
+    document.getElementById('editCupId').value = comp.id;
+    document.getElementById('editCupName').value = comp.name;
+    document.getElementById('editCupStatus').value = comp.status;
+
+    const listEl = document.getElementById('editRoundsList');
+    listEl.innerHTML = '<div class="label">Runden &amp; Status bearbeiten (Prämien werden automatisch berechnet):</div>' +
+        comp.rounds.map((r, idx) =>
+            '<div style="display:grid;grid-template-columns:2fr 1.1fr 1.2fr;gap:6px;margin-bottom:6px;align-items:center;">' +
+                '<input type="text" class="input" style="margin:0;" id="ed_lbl_' + idx + '" value="' + r.label + '">' +
+                '<span style="font-size:0.78rem;color:#34d399;text-align:right;padding-right:4px;">' + (r.prize > 0 ? formatMoney(r.prize) : 'Hinspiel') + '</span>' +
+                '<select class="select" style="margin:0;" id="ed_st_' + idx + '">' +
+                    '<option value="pending"' + (r.status === 'pending' ? ' selected' : '') + '>Offen</option>' +
+                    '<option value="won"' + (r.status === 'won' ? ' selected' : '') + '>Gewonnen / Weiter</option>' +
+                    '<option value="draw"' + (r.status === 'draw' ? ' selected' : '') + '>Remis</option>' +
+                    '<option value="lost"' + (r.status === 'lost' ? ' selected' : '') + '>Verloren / Aus</option>' +
+                    '<option value="skipped_top8"' + (r.status === 'skipped_top8' ? ' selected' : '') + '>Übersprungen (Top 8)</option>' +
+                    '<option value="skipped"' + (r.status === 'skipped' ? ' selected' : '') + '>Entfallen</option>' +
+                '</select>' +
+            '</div>'
+        ).join('');
+
+    document.getElementById('editCupModal').style.display = 'flex';
+}
+
+function closeEditModal() {
+    document.getElementById('editCupModal').style.display = 'none';
+}
+
+function saveEditedCup() {
+    const compId = document.getElementById('editCupId').value;
+    const comp = (state.competitions || []).find(c => c.id === compId);
+    if (!comp) return;
+    comp.name = document.getElementById('editCupName').value.trim() || comp.name;
+    comp.status = document.getElementById('editCupStatus').value;
+    comp.rounds.forEach((r, idx) => {
+        const lEl = document.getElementById('ed_lbl_' + idx);
+        const sEl = document.getElementById('ed_st_' + idx);
+        if (lEl) r.label = lEl.value.trim() || r.label;
+        if (sEl) r.status = sEl.value;
+    });
+    closeEditModal();
+    saveState();
+    updateAllUI();
+}
+
+function addExtraRoundToCup(compId) {
+    const comp = (state.competitions || []).find(c => c.id === compId);
+    if (!comp) return;
+    const rName = prompt('Name der neuen Runde (z. B. Entscheidungsspiel):', 'Zusatzrunde');
+    if (!rName) return;
+    const autoFin = getAutoCompetitionPrizes('custom', 'ko_single');
+    comp.rounds.push({
+        id: 'r_extra_' + Date.now(),
+        phase: 'ko',
+        legType: 'single',
+        roundGroup: rName.trim(),
+        label: rName.trim(),
+        venue: 'home',
+        prize: autoFin.basePrize,
+        status: 'pending'
+    });
+    if (comp.status === 'eliminated') comp.status = 'active';
+    saveState();
+    updateAllUI();
+}
+
+function deleteCompetition(compId) {
+    if (!confirm('Diesen Wettbewerb wirklich aus der Liste entfernen?')) return;
+    state.competitions = (state.competitions || []).filter(c => c.id !== compId);
+    saveState();
+    updateAllUI();
+}
+
+function renderCompetitionsModule() {
+    if (!Array.isArray(state.competitions)) state.competitions = [];
+    updateAutoFinancePreview();
+
+    // 1. Dynamische Turnier-Buttons in der 2. Zeile der Fußzeile direkt vor dem Spieltag-Button rendern
+    const cupBar = document.getElementById('footerCupButtons');
+    if (cupBar) {
+        const activeComps = state.competitions.filter(c => c.status === 'active');
+        cupBar.innerHTML = activeComps.map(c => {
+            const nextRnd = c.rounds.find(r => r.status === 'pending');
+            const rndShort = nextRnd ? nextRnd.label : 'Runde';
+            return '<button class="btn btn-blue" style="padding:8px 12px;font-size:0.82rem;white-space:nowrap;" onclick="openQuickCupModal(\'' + c.id + '\')">🏆 ' + c.name + ': ' + rndShort + '</button>';
+        }).join('');
+    }
+
+    // 2. Dauerhafte Titel-Bilanz & Pokal-Tab-Inhalt (mit Saison-Archiv) rendern
+    const trophyBar = document.getElementById('cupTrophySummaryBar');
+    if (trophyBar) {
+        const cupTrophies = (state.trophies || []).filter(t => t && t.title && t.title.toLowerCase().indexOf('meister') === -1);
+        if (cupTrophies.length === 0) {
+            trophyBar.innerHTML = '🏆 <b>Karriere-Pokalbilanz:</b> Noch keine Pokaltitel gewonnen.';
+        } else {
+            const counts = {};
+            cupTrophies.forEach(t => {
+                const cleanTitle = t.title.replace(/\s*Sieger$/i, '').trim();
+                counts[cleanTitle] = (counts[cleanTitle] || 0) + 1;
+            });
+            const summaryStr = Object.keys(counts).map(k => '<b style="color:#fde047;">' + counts[k] + '× ' + k + '</b>').join(' · ');
+            trophyBar.innerHTML = '🏆 <b>Gesammelte Pokaltitel in dieser Karriere (' + cupTrophies.length + '):</b> ' + summaryStr;
+        }
+    }
+
+    const curSeasonStr = getSeasonString(state.seasonStartYear || 2025);
+    const curBtn = document.getElementById('btnCupFilterCurrent');
+    const arcBtn = document.getElementById('btnCupFilterArchive');
+    if (curBtn && arcBtn) {
+        curBtn.className = (cupSeasonFilter === 'current') ? 'btn btn-blue' : 'btn btn-gray';
+        arcBtn.className = (cupSeasonFilter === 'archive') ? 'btn btn-blue' : 'btn btn-gray';
+    }
+
+    const filteredComps = state.competitions.filter(c =>
+        cupSeasonFilter === 'current' ? (c.season === curSeasonStr) : (c.season !== curSeasonStr)
+    );
+
+    const container = document.getElementById('competitionsContainer');
+    if (!container) return;
+    if (filteredComps.length === 0) {
+        container.innerHTML = '<div class="card" style="text-align:center;color:var(--text-muted);padding:26px;">' +
+            (cupSeasonFilter === 'current'
+                ? 'Noch keine Pokale oder Turniere für die aktuelle Saison (' + curSeasonStr + ') angelegt.'
+                : 'Noch keine abgeschlossenen Pokale aus vergangenen Saisons im Archiv.') +
+            '</div>';
+        return;
+    }
+
+    container.innerHTML = filteredComps.map(comp => {
+        const firstPendingIdx = comp.rounds.findIndex(r => r.status === 'pending');
+        let badgeHtml = '<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:0.74rem;font-weight:800;background:rgba(56,189,248,0.16);color:#38bdf8;border:1px solid #38bdf8;">Aktiv</span>';
+        if (comp.status === 'won') badgeHtml = '<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:0.74rem;font-weight:800;background:rgba(234,179,8,0.18);color:#fde047;border:1px solid #eab308;">🏆 Turniersieger</span>';
+        else if (comp.status === 'eliminated') badgeHtml = '<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:0.74rem;font-weight:800;background:rgba(239,68,68,0.16);color:#f87171;border:1px solid #ef4444;">❌ ' + (comp.eliminatedIn || 'Ausgeschieden') + '</span>';
+
+        const roundsHtml = comp.rounds.map((r, idx) => {
+            const isCurrent = (comp.status === 'active' && idx === firstPendingIdx);
+            const borderCol = isCurrent ? 'var(--accent)' : 'var(--border)';
+            const bgCol = isCurrent ? '#101724' : '#0b0e14';
+            const opVal = (r.status === 'skipped') ? '0.45' : '1';
+            const txtDec = (r.status === 'skipped') ? 'line-through' : 'none';
+
+            let rightHtml = '';
+            if (isCurrent) {
+                const venueSel =
+                    '<select class="select" style="width:auto;margin:0;padding:5px 7px;font-size:0.78rem;" onchange="setRoundVenue(\'' + comp.id + '\',\'' + r.id + '\',this.value)">' +
+                        '<option value="home"' + (r.venue === 'home' ? ' selected' : '') + '>Heimspiel</option>' +
+                        '<option value="away"' + (r.venue === 'away' ? ' selected' : '') + '>Auswärtsspiel</option>' +
+                        '<option value="neutral"' + (r.venue === 'neutral' ? ' selected' : '') + '>Neutraler Platz</option>' +
+                    '</select>';
+
+                if (r.phase === 'league' || r.legType === 'leg1') {
+                    rightHtml =
+                        '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                            venueSel +
+                            '<button class="btn" style="padding:6px 10px;font-size:0.78rem;" onclick="recordCupMatch(\'' + comp.id + '\',\'' + r.id + '\',\'won\')">Sieg</button>' +
+                            '<button class="btn btn-warn" style="padding:6px 10px;font-size:0.78rem;" onclick="recordCupMatch(\'' + comp.id + '\',\'' + r.id + '\',\'draw\')">Remis</button>' +
+                            '<button class="btn btn-red" style="padding:6px 10px;font-size:0.78rem;" onclick="recordCupMatch(\'' + comp.id + '\',\'' + r.id + '\',\'lost\')">Niederlage</button>' +
+                        '</div>';
+                } else {
+                    rightHtml =
+                        '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                            venueSel +
+                            '<button class="btn" style="padding:6px 10px;font-size:0.78rem;" onclick="recordCupMatch(\'' + comp.id + '\',\'' + r.id + '\',\'won\')">' + (r.legType === 'leg2' ? 'Weitergekommen (Gesamt)' : 'Weiter / Sieg') + '</button>' +
+                            '<button class="btn btn-red" style="padding:6px 10px;font-size:0.78rem;" onclick="recordCupMatch(\'' + comp.id + '\',\'' + r.id + '\',\'lost\')">' + (r.legType === 'leg2' ? 'Ausgeschieden (Gesamt)' : 'Niederlage (Ausscheiden)') + '</button>' +
+                        '</div>';
+                }
+            } else if (r.status === 'won') {
+                const przTxt = r.prize > 0 ? ' (+' + formatMoney(r.prize) + ')' : '';
+                rightHtml = '<span style="color:#34d399;font-weight:800;font-size:0.83rem;">✓ ' + (r.legType === 'leg1' ? 'Hinspiel gewonnen' : 'Weiter / Gewonnen' + przTxt) + '</span>';
+            } else if (r.status === 'draw') {
+                rightHtml = '<span style="color:#fbbf24;font-weight:800;font-size:0.83rem;">═ Unentschieden</span>';
+            } else if (r.status === 'lost') {
+                const outTxt = (r.phase === 'ko' && r.legType !== 'leg1') ? ' (Ausgeschieden)' : '';
+                rightHtml = '<span style="color:#f87171;font-weight:800;font-size:0.83rem;">✖ Verloren' + outTxt + '</span>';
+            } else if (r.status === 'skipped_top8') {
+                rightHtml = '<span style="color:#38bdf8;font-weight:700;font-size:0.8rem;">Übersprungen (Top 8 Direkt-Quali)</span>';
+            } else if (r.status === 'skipped') {
+                rightHtml = '<span style="color:var(--text-muted);font-size:0.8rem;">Entfallen (vorher ausgeschieden)</span>';
+            } else {
+                const futureTxt = (r.legType === 'leg1') ? 'Hinspiel' : ('Prämie: ' + formatMoney(r.prize));
+                rightHtml = '<span style="color:var(--text-muted);font-size:0.8rem;">' + futureTxt + '</span>';
+            }
+
+            return '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;background:' + bgCol + ';border:1px solid ' + borderCol + ';border-radius:9px;padding:10px 13px;margin-bottom:8px;opacity:' + opVal + ';text-decoration:' + txtDec + ';">' +
+                '<div><b>' + r.label + '</b> <span style="font-size:0.76rem;color:var(--text-muted);">(' + (r.venue === 'home' ? 'Heim' : (r.venue === 'away' ? 'Auswärts' : 'Neutral')) + ')</span></div>' +
+                rightHtml +
+            '</div>';
+        }).join('');
+
+        return '<div class="card">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">' +
+                '<div>' +
+                    '<b style="font-size:1.1rem;color:#fff;margin-right:8px;">' + comp.name + '</b>' +
+                    badgeHtml +
+                    '<span style="font-size:0.78rem;color:var(--text-muted);margin-left:8px;">Saison ' + comp.season + '</span>' +
+                '</div>' +
+                '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+                    '<button class="btn btn-blue" style="padding:5px 10px;font-size:0.78rem;" onclick="openEditCupModal(\'' + comp.id + '\')">✏️ Bearbeiten</button>' +
+                    '<button class="btn btn-red" style="padding:5px 9px;font-size:0.78rem;" onclick="deleteCompetition(\'' + comp.id + '\')">✖</button>' +
+                '</div>' +
+            '</div>' +
+            roundsHtml +
+        '</div>';
+    }).join('');
+}
+
+function openNewSeasonCupsModal() {
+    const m = document.getElementById('newSeasonCupsModal');
+    if (m) m.style.display = 'flex';
+}
+
+function closeNewSeasonCupsModal() {
+    const m = document.getElementById('newSeasonCupsModal');
+    if (m) m.style.display = 'none';
+}
+
+function applyNewSeasonCupsSelection() {
+    const picks = [
+        document.getElementById('seasonSetupNatCup').value,
+        document.getElementById('seasonSetupSecondCup').value,
+        document.getElementById('seasonSetupEuroCup').value
+    ].filter(Boolean);
+
+    const tplSel = document.getElementById('cupTemplate');
+    picks.forEach(tplVal => {
+        if (tplSel) {
+            tplSel.value = tplVal;
+            applyCupTemplate();
+            createNewCompetition();
+        }
+    });
+
+    closeNewSeasonCupsModal();
+    saveState();
+    updateAllUI();
+}
+
+// Automatisch beim Klick auf "Nächste Saison starten" das Pokal-Fenster öffnen
+if (typeof startNextSeason === 'function') {
+    const _origStartNextSeasonForCups = startNextSeason;
+    startNextSeason = function() {
+        _origStartNextSeasonForCups();
+        setTimeout(openNewSeasonCupsModal, 250);
+    };
+}
+
+// Automatisch nach dem Karriere-Setup das Pokal-Fenster öffnen
+if (typeof applyCareerSetup === 'function') {
+    const _origFinishSetupForCups = applyCareerSetup;
+    applyCareerSetup = function() {
+        _origFinishSetupForCups();
+        setTimeout(openNewSeasonCupsModal, 250);
+    };
+}
+
+const _origUpdateAllUIForCups = updateAllUI;
+updateAllUI = function() {
+    _origUpdateAllUIForCups();
+    renderCompetitionsModule();
+};
+
+let cupSeasonFilter = 'current';
+
+function setCupSeasonFilter(mode) {
+    cupSeasonFilter = mode;
+    renderCompetitionsModule();
+}
+
+function openPlayerAbsenceModal(playerId) {
+    const p = (state.squad || []).find(x => x.id === playerId);
+    if (!p) return;
+    document.getElementById('absencePlayerId').value = p.id;
+    document.getElementById('absencePlayerName').textContent = p.name + ' (' + p.pos + ' · ' + p.rating + ')';
+    document.getElementById('absenceTypeSelect').value = p.absenceType || 'injury';
+    document.getElementById('absenceGamesInput').value = p.injuryGames > 0 ? p.injuryGames : 2;
+    document.getElementById('playerAbsenceModal').style.display = 'flex';
+}
+
+function closePlayerAbsenceModal() {
+    document.getElementById('playerAbsenceModal').style.display = 'none';
+}
+
+function savePlayerAbsence() {
+    const pid = parseInt(document.getElementById('absencePlayerId').value, 10);
+    const p = (state.squad || []).find(x => x.id === pid);
+    if (!p) return;
+    p.absenceType = document.getElementById('absenceTypeSelect').value;
+    p.injuryGames = Math.max(1, parseInt(document.getElementById('absenceGamesInput').value, 10) || 1);
+
+    // Automatisch aus Startelf & Bank entfernen, da nicht einsatzbereit
+    if (state.tactics && Array.isArray(state.tactics.startingXI)) {
+        state.tactics.startingXI = state.tactics.startingXI.map(id => (id === pid ? null : id));
+    }
+    if (state.tactics && Array.isArray(state.tactics.bench)) {
+        state.tactics.bench = state.tactics.bench.map(id => (id === pid ? null : id));
+    }
+    closePlayerAbsenceModal();
+    saveState();
+    updateAllUI();
+}
+
+function clearPlayerAbsence(playerId) {
+    const p = (state.squad || []).find(x => x.id === playerId);
+    if (!p) return;
+    p.injuryGames = 0;
+    p.absenceType = '';
+    p.doctorRest = false;
+    saveState();
+    updateAllUI();
+}
+
+// Blendet automatisch alle verletzten, gesperrten oder vom Arzt geschonten Spieler aus allen Taktik-Dropdowns aus
+function filterUnavailablePlayersFromTacticsDropdowns() {
+    if (!state || !Array.isArray(state.squad)) return;
+    const blockedIds = new Set(
+        state.squad
+            .filter(p => (p.injuryGames > 0) || p.doctorRest)
+            .map(p => String(p.id))
+    );
+
+    const tacticsRoot = document.getElementById('sub-taktik');
+    if (!tacticsRoot) return;
+    tacticsRoot.querySelectorAll('select').forEach(sel => {
+        Array.from(sel.options).forEach(opt => {
+            if (opt.value && blockedIds.has(String(opt.value))) {
+                opt.hidden = true;
+                opt.disabled = true;
+                if (sel.value === opt.value) sel.value = '';
+            }
+        });
+    });
+}
+
+const _origUpdateAllUIForAbsence = updateAllUI;
+updateAllUI = function() {
+    _origUpdateAllUIForAbsence();
+    filterUnavailablePlayersFromTacticsDropdowns();
+};
+
+applyCupTemplate();
+renderCompetitionsModule();
+filterUnavailablePlayersFromTacticsDropdowns();
+
+// ==========================================
+// MANAGER VOLLBILD-WORD-NOTIZBUCH & SYMBOLBIBLIOTHEK
+// ==========================================
+let activeNotePageId = null;
+let noteIsFullscreen = true;
+let noteLastCalcResult = 0;
+
+function ensureManagerNotesState() {
+    if (!state) return;
+    if (!Array.isArray(state.managerNotes) || state.managerNotes.length === 0) {
+        state.managerNotes = [
+            {
+                id: 'note_transfers',
+                title: 'Transfer-Ziele',
+                paper: 'dark',
+                showHF: false,
+                content: '<h3>Transfer- &amp; Kaderplanung</h3><ul><li>Positionen mit Verstärkungsbedarf notieren...</li></ul>'
+            },
+            {
+                id: 'note_tactics',
+                title: 'Taktik & Gegner',
+                paper: 'dark',
+                showHF: false,
+                content: '<h3>Taktische Notizen</h3><p>Hier kannst du Formationen, Gegner-Analysen oder Standards festhalten.</p>'
+            },
+            {
+                id: 'note_general',
+                title: 'Allgemein',
+                paper: 'dark',
+                showHF: false,
+                content: '<p>Deine persönlichen Manager-Notizen...</p>'
+            }
+        ];
+    }
+    if (!activeNotePageId || !state.managerNotes.some(n => n.id === activeNotePageId)) {
+        activeNotePageId = state.managerNotes[0].id;
+    }
+}
+
+function updateOpenCheckboxesBadge() {
+    const btn = document.querySelector('button[onclick*="openManagerNotesModal"]');
+    if (!btn || !state || !Array.isArray(state.managerNotes)) return;
+    let openCount = 0;
+    state.managerNotes.forEach(page => {
+        const tmp = document.createElement('div');
+        tmp.innerHTML = page.content || '';
+        tmp.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+            if (!cb.checked && !cb.hasAttribute('checked')) openCount++;
+        });
+    });
+    let badge = document.getElementById('notesOpenTasksBadge');
+    if (openCount > 0) {
+        if (!badge) {
+            badge = document.createElement('span');
+            badge.id = 'notesOpenTasksBadge';
+            badge.style.cssText = 'background:#ef4444;color:#fff;font-size:0.72rem;font-weight:900;padding:1px 6px;border-radius:999px;margin-left:2px;';
+            btn.appendChild(badge);
+        }
+        badge.textContent = openCount;
+    } else if (badge) {
+        badge.remove();
+    }
+}
+
+function openManagerNotesModal() {
+    ensureManagerNotesState();
+    populateNoteSquadDropdown();
+    renderNoteTabsAndContent();
+    renderNoteEmojiGrid();
+    const m = document.getElementById('managerNotesModal');
+    if (m) m.style.display = 'flex';
+}
+
+function closeManagerNotesModal() {
+    saveCurrentNoteContent();
+    updateOpenCheckboxesBadge();
+    const m = document.getElementById('managerNotesModal');
+    if (m) m.style.display = 'none';
+}
+
+function switchNoteRibbonTab(tabKey) {
+    ['insert', 'manager', 'view'].forEach(k => {
+        const btn = document.getElementById('ribbonTabBtn_' + k);
+        const pnl = document.getElementById('ribbonPanel_' + k);
+        if (btn) btn.className = (k === tabKey) ? 'btn btn-blue' : 'btn btn-gray';
+        if (pnl) pnl.style.display = (k === tabKey) ? 'flex' : 'none';
+    });
+}
+
+function renderNoteTabsAndContent() {
+    ensureManagerNotesState();
+    const tabsBar = document.getElementById('notesTabsBar');
+    const editor = document.getElementById('noteEditorArea');
+    if (!tabsBar || !editor) return;
+
+    tabsBar.innerHTML = state.managerNotes.map(n => {
+        const isAct = (n.id === activeNotePageId);
+        const cls = isAct ? 'btn btn-blue' : 'btn btn-gray';
+        return '<button type="button" class="' + cls + '" style="padding:4px 11px;font-size:0.79rem;" ondblclick="renameNotePage(\'' + n.id + '\')" onclick="switchNotePage(\'' + n.id + '\')" title="Klicken zum Wechseln · Doppelklick zum Umbenennen">' + n.title + '</button>';
+    }).join('');
+
+    const curPage = state.managerNotes.find(n => n.id === activeNotePageId);
+    if (curPage) {
+        editor.innerHTML = curPage.content || '';
+        const paperSel = document.getElementById('notePaperStyleSel');
+        if (paperSel) paperSel.value = curPage.paper || 'dark';
+        applyNotePaperStyle(curPage.paper || 'dark', true);
+        const hfToggle = document.getElementById('noteHeaderFooterToggle');
+        if (hfToggle) hfToggle.checked = !!curPage.showHF;
+        toggleNoteHeaderFooter(!!curPage.showHF, true);
+    }
+}
+
+function switchNotePage(noteId) {
+    saveCurrentNoteContent();
+    activeNotePageId = noteId;
+    renderNoteTabsAndContent();
+}
+
+function saveCurrentNoteContent() {
+    if (!state || !Array.isArray(state.managerNotes)) return;
+    const editor = document.getElementById('noteEditorArea');
+    const curPage = state.managerNotes.find(n => n.id === activeNotePageId);
+    if (editor && curPage) {
+        editor.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+            if (cb.checked) cb.setAttribute('checked', 'checked');
+            else cb.removeAttribute('checked');
+        });
+        curPage.content = editor.innerHTML;
+        saveState();
+        updateOpenCheckboxesBadge();
+        const stEl = document.getElementById('noteSaveStatus');
+        if (stEl) {
+            stEl.textContent = '✓ Gespeichert (' + new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ')';
+        }
+    }
+}
+
+function addNewNotePage() {
+    saveCurrentNoteContent();
+    const title = prompt('Titel der neuen Notiz-Seite:', 'Neue Seite');
+    if (!title || !title.trim()) return;
+    ensureManagerNotesState();
+    const newId = 'note_' + Date.now();
+    state.managerNotes.push({
+        id: newId,
+        title: title.trim(),
+        paper: 'dark',
+        showHF: false,
+        content: '<h3>' + title.trim() + '</h3><p></p>'
+    });
+    activeNotePageId = newId;
+    saveState();
+    renderNoteTabsAndContent();
+}
+
+function renameNotePage(noteId) {
+    ensureManagerNotesState();
+    const page = state.managerNotes.find(n => n.id === noteId);
+    if (!page) return;
+    const newTitle = prompt('Neuer Name für diese Notiz-Seite:', page.title);
+    if (!newTitle || !newTitle.trim()) return;
+    page.title = newTitle.trim();
+    saveState();
+    renderNoteTabsAndContent();
+}
+
+function moveNotePage(dir) {
+    ensureManagerNotesState();
+    saveCurrentNoteContent();
+    const idx = state.managerNotes.findIndex(n => n.id === activeNotePageId);
+    const newIdx = idx + dir;
+    if (idx < 0 || newIdx < 0 || newIdx >= state.managerNotes.length) return;
+    const item = state.managerNotes.splice(idx, 1)[0];
+    state.managerNotes.splice(newIdx, 0, item);
+    saveState();
+    renderNoteTabsAndContent();
+}
+
+function duplicateCurrentNotePage() {
+    ensureManagerNotesState();
+    saveCurrentNoteContent();
+    const cur = state.managerNotes.find(n => n.id === activeNotePageId);
+    if (!cur) return;
+    const copyId = 'note_' + Date.now();
+    state.managerNotes.push({
+        id: copyId,
+        title: cur.title + ' (Kopie)',
+        paper: cur.paper || 'dark',
+        showHF: !!cur.showHF,
+        content: cur.content || ''
+    });
+    activeNotePageId = copyId;
+    saveState();
+    renderNoteTabsAndContent();
+}
+
+function deleteCurrentNotePage() {
+    ensureManagerNotesState();
+    if (state.managerNotes.length <= 1) {
+        alert('Mindestens eine Notiz-Seite muss erhalten bleiben.');
+        return;
+    }
+    const curPage = state.managerNotes.find(n => n.id === activeNotePageId);
+    if (!confirm('Notiz-Seite "' + (curPage ? curPage.title : '') + '" wirklich löschen?')) return;
+    state.managerNotes = state.managerNotes.filter(n => n.id !== activeNotePageId);
+    activeNotePageId = state.managerNotes[0].id;
+    saveState();
+    renderNoteTabsAndContent();
+}
+
+function execNoteCmd(cmd, val) {
+    const editor = document.getElementById('noteEditorArea');
+    if (!editor) return;
+    editor.focus();
+    document.execCommand(cmd, false, val || null);
+    saveCurrentNoteContent();
+}
+
+function applyNoteFontSizePt(ptVal) {
+    const editor = document.getElementById('noteEditorArea');
+    if (!editor) return;
+    editor.focus();
+    const sel = window.getSelection();
+    if (sel && sel.rangeCount > 0 && !sel.isCollapsed) {
+        document.execCommand('fontSize', false, '7');
+        editor.querySelectorAll('font[size="7"]').forEach(f => {
+            const span = document.createElement('span');
+            span.style.fontSize = ptVal;
+            span.innerHTML = f.innerHTML;
+            f.replaceWith(span);
+        });
+    } else {
+        document.execCommand('insertHTML', false, '<span style="font-size:' + ptVal + ';">&nbsp;</span>');
+    }
+    saveCurrentNoteContent();
+}
+
+function applyNoteLineHeight(val) {
+    const editor = document.getElementById('noteEditorArea');
+    if (!editor) return;
+    if (val === 'custom') {
+        const customVal = prompt('Individuellen Zeilenabstand eingeben (z. B. 1.35 oder 1.8):', '1.35');
+        if (!customVal) return;
+        const num = parseFloat(customVal.replace(',', '.'));
+        if (!isNaN(num) && num >= 0.8 && num <= 4.0) {
+            editor.style.lineHeight = String(num);
+        }
+    } else {
+        editor.style.lineHeight = val;
+    }
+    saveCurrentNoteContent();
+}
+
+function insertNoteCheckbox() {
+    const editor = document.getElementById('noteEditorArea');
+    if (!editor) return;
+    editor.focus();
+    document.execCommand('insertHTML', false, '<div style="margin:3px 0;"><input type="checkbox" style="margin-right:7px;transform:scale(1.15);cursor:pointer;"> <span>Checkpunkt...</span></div>');
+    saveCurrentNoteContent();
+}
+
+function insertNotePageBreak() {
+    const editor = document.getElementById('noteEditorArea');
+    if (!editor) return;
+    editor.focus();
+    document.execCommand('insertHTML', false, '<div style="border-top:2px dashed #64748b;margin:16px 0;text-align:center;font-size:0.72rem;color:#94a3b8;user-select:none;">--- SEITENUMBRUCH ---</div><p><br></p>');
+    saveCurrentNoteContent();
+}
+
+// TABELLEN EINFÜGEN & BEARBEITEN
+function insertCustomNoteTable() {
+    const rows = Math.min(20, Math.max(1, parseInt(prompt('Anzahl Zeilen (inkl. Kopfzeile):', '4'), 10) || 4));
+    const cols = Math.min(10, Math.max(1, parseInt(prompt('Anzahl Spalten:', '3'), 10) || 3));
+    let html = '<table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:0.88rem;"><thead><tr>';
+    for (let c = 0; c < cols; c++) {
+        html += '<th style="border:1px solid #475569;background:rgba(56,189,248,0.18);padding:7px 9px;text-align:left;">Spalte ' + (c + 1) + '</th>';
+    }
+    html += '</tr></thead><tbody>';
+    for (let r = 1; r < rows; r++) {
+        html += '<tr>';
+        for (let c = 0; c < cols; c++) {
+            html += '<td style="border:1px solid #475569;padding:6px 9px;">&nbsp;</td>';
+        }
+        html += '</tr>';
+    }
+    html += '</tbody></table><p><br></p>';
+    const editor = document.getElementById('noteEditorArea');
+    editor.focus();
+    document.execCommand('insertHTML', false, html);
+    saveCurrentNoteContent();
+}
+
+function getSelectedNoteTableCell() {
+    const sel = window.getSelection();
+    if (!sel || !sel.anchorNode) return null;
+    let node = sel.anchorNode.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode;
+    while (node && node.id !== 'noteEditorArea') {
+        if (node.tagName === 'TD' || node.tagName === 'TH') return node;
+        node = node.parentElement;
+    }
+    return null;
+}
+
+function modifyNoteTable(action) {
+    const cell = getSelectedNoteTableCell();
+    if (!cell) {
+        alert('Bitte klicke zuerst mit dem Cursor in eine Zelle der Tabelle.');
+        return;
+    }
+    const row = cell.parentElement;
+    const table = row.closest('table');
+    if (!table) return;
+    const colIdx = Array.from(row.children).indexOf(cell);
+
+    if (action === 'addRow') {
+        const newRow = row.cloneNode(true);
+        Array.from(newRow.children).forEach(td => { td.innerHTML = '&nbsp;'; });
+        row.parentElement.insertBefore(newRow, row.nextSibling);
+    } else if (action === 'delRow') {
+        if (table.rows.length <= 1) table.remove();
+        else row.remove();
+    } else if (action === 'addCol') {
+        Array.from(table.rows).forEach((r, rIdx) => {
+            const el = document.createElement(rIdx === 0 ? 'th' : 'td');
+            el.style.cssText = 'border:1px solid #475569;padding:6px 9px;' + (rIdx === 0 ? 'background:rgba(56,189,248,0.18);text-align:left;' : '');
+            el.innerHTML = rIdx === 0 ? 'Neu' : '&nbsp;';
+            r.appendChild(el);
+        });
+    } else if (action === 'delCol') {
+        if (row.children.length <= 1) table.remove();
+        else Array.from(table.rows).forEach(r => { if (r.children[colIdx]) r.children[colIdx].remove(); });
+    }
+    saveCurrentNoteContent();
+}
+
+// RAHMEN & INFOKÄSTEN
+function insertNoteCallout(type) {
+    let style = 'border-left:4px solid #38bdf8;background:rgba(56,189,248,0.12);padding:10px 14px;border-radius:6px;margin:8px 0;';
+    if (type === 'warn') style = 'border-left:4px solid #eab308;background:rgba(234,179,8,0.14);padding:10px 14px;border-radius:6px;margin:8px 0;';
+    if (type === 'dashed') style = 'border:2px dashed #64748b;padding:10px 14px;border-radius:8px;margin:8px 0;';
+    const editor = document.getElementById('noteEditorArea');
+    editor.focus();
+    document.execCommand('insertHTML', false, '<div style="' + style + '"><b>Notiz-Box:</b> Hier Text eintragen...</div><p><br></p>');
+    saveCurrentNoteContent();
+}
+
+// BILDER & SCREENSHOTS (UPLOAD & STRG+V)
+function insertNoteImageFile(inp) {
+    if (!inp.files || !inp.files[0]) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+        const editor = document.getElementById('noteEditorArea');
+        editor.focus();
+        document.execCommand('insertHTML', false, '<div style="margin:8px 0;"><img src="' + e.target.result + '" style="max-width:100%;max-height:360px;border-radius:8px;border:1px solid #475569;"></div><p><br></p>');
+        saveCurrentNoteContent();
+    };
+    reader.readAsDataURL(inp.files[0]);
+    inp.value = '';
+}
+
+function handleNoteEditorPaste(e) {
+    const items = (e.clipboardData || window.clipboardData)?.items;
+    if (!items) return;
+    for (let i = 0; i < items.length; i++) {
+        if (items[i].type.indexOf('image') !== -1) {
+            e.preventDefault();
+            const blob = items[i].getAsFile();
+            const reader = new FileReader();
+            reader.onload = ev => {
+                document.execCommand('insertHTML', false, '<div style="margin:8px 0;"><img src="' + ev.target.result + '" style="max-width:100%;max-height:360px;border-radius:8px;border:1px solid #475569;"></div><p><br></p>');
+                saveCurrentNoteContent();
+            };
+            reader.readAsDataURL(blob);
+            break;
+        }
+    }
+}
+
+// MANAGER & KADER BAUSTEINE + MINI-RECHNER
+function populateNoteSquadDropdown() {
+    const sel = document.getElementById('noteSquadPlayerSel');
+    if (!sel || !state) return;
+    const list = (state.squad || []).slice().sort((a, b) => (b.rating || 0) - (a.rating || 0));
+    sel.innerHTML = list.length > 0
+        ? list.map(p => '<option value="' + p.id + '">' + p.pos + ' · ' + p.name + ' (GES ' + p.rating + ')</option>').join('')
+        : '<option value="">-- Kein Spieler im Kader --</option>';
+}
+
+function insertSquadPlayerCardToNote() {
+    const sel = document.getElementById('noteSquadPlayerSel');
+    if (!sel || !sel.value) return;
+    const p = (state.squad || []).find(x => String(x.id) === String(sel.value));
+    if (!p) return;
+    const cardHtml =
+        '<div style="display:inline-flex;align-items:center;gap:10px;background:rgba(56,189,248,0.12);border:1px solid #38bdf8;border-radius:8px;padding:7px 12px;margin:5px 0;">' +
+            '<b style="background:#0284c7;color:#fff;padding:2px 7px;border-radius:5px;font-size:0.8rem;">' + p.pos + '</b>' +
+            '<span><b>' + p.name + '</b> · GES <b>' + p.rating + '</b> · ' + (p.age || '-') + ' J. · Einsätze: ' + (p.apps || 0) + '</span>' +
+        '</div><p><br></p>';
+    const editor = document.getElementById('noteEditorArea');
+    editor.focus();
+    document.execCommand('insertHTML', false, cardHtml);
+    saveCurrentNoteContent();
+}
+
+function insertStartingXIToNote() {
+    const xi = (state.tactics && state.tactics.startingXI) || [];
+    const players = xi.map(id => (state.squad || []).find(p => p.id === id)).filter(Boolean);
+    if (players.length === 0) {
+        alert('Aktuell sind noch keine Spieler in der Startelf aufgestellt.');
+        return;
+    }
+    const form = (state.tactics && state.tactics.formation) || '4-3-3';
+    const listItems = players.map(p => '<li><b>' + p.pos + '</b> – ' + p.name + ' (GES ' + p.rating + ')</li>').join('');
+    const html = '<div style="border:1px solid #475569;border-radius:8px;padding:10px 14px;margin:8px 0;"><b>⚽ Startelf (' + form + ' · Spieltag ' + (state.matchday || 1) + '):</b><ul style="margin:6px 0 0 0;">' + listItems + '</ul></div><p><br></p>';
+    const editor = document.getElementById('noteEditorArea');
+    editor.focus();
+    document.execCommand('insertHTML', false, html);
+    saveCurrentNoteContent();
+}
+
+function runNoteMiniCalc() {
+    const inp = document.getElementById('noteMiniCalcInput');
+    const out = document.getElementById('noteMiniCalcResult');
+    if (!inp || !out) return;
+    const expr = inp.value.replace(/,/g, '.').replace(/[^0-9+\-*/().\s]/g, '');
+    if (!expr.trim()) return;
+    try {
+        const res = Function('"use strict";return (' + expr + ')')();
+        if (typeof res === 'number' && isFinite(res)) {
+            noteLastCalcResult = res;
+            out.textContent = Math.round(res).toLocaleString('de-DE') + ' €';
+        }
+    } catch (e) {
+        out.textContent = 'Fehler';
+    }
+}
+
+function insertMiniCalcResultToNote() {
+    runNoteMiniCalc();
+    const editor = document.getElementById('noteEditorArea');
+    editor.focus();
+    document.execCommand('insertHTML', false, '<b>' + Math.round(noteLastCalcResult).toLocaleString('de-DE') + ' €</b> ');
+    saveCurrentNoteContent();
+}
+
+// BLATT-HINTERGRUND, KOPF-/FUSSZEILE & VOLLBILD
+function applyNotePaperStyle(styleKey, skipSave) {
+    const editor = document.getElementById('noteEditorArea');
+    if (!editor) return;
+    editor.style.backgroundImage = 'none';
+    editor.style.backgroundSize = 'auto';
+
+    if (styleKey === 'white') {
+        editor.style.backgroundColor = '#f8fafc';
+        editor.style.color = '#0f172a';
+    } else if (styleKey === 'grid') {
+        editor.style.backgroundColor = '#f8fafc';
+        editor.style.color = '#0f172a';
+        editor.style.backgroundImage = 'linear-gradient(to right, #cbd5e1 1px, transparent 1px), linear-gradient(to bottom, #cbd5e1 1px, transparent 1px)';
+        editor.style.backgroundSize = '22px 22px';
+    } else if (styleKey === 'lined') {
+        editor.style.backgroundColor = '#fffbeb';
+        editor.style.color = '#1e293b';
+        editor.style.backgroundImage = 'linear-gradient(to bottom, transparent 27px, #cbd5e1 28px)';
+        editor.style.backgroundSize = '100% 28px';
+    } else {
+        editor.style.backgroundColor = '#0b0e14';
+        editor.style.color = '#f1f5f9';
+    }
+
+    if (!skipSave && state && Array.isArray(state.managerNotes)) {
+        const cur = state.managerNotes.find(n => n.id === activeNotePageId);
+        if (cur) cur.paper = styleKey;
+        saveState();
+    }
+}
+
+function toggleNoteHeaderFooter(show, skipSave) {
+    const hEl = document.getElementById('noteSheetHeader');
+    const fEl = document.getElementById('noteSheetFooter');
+    if (!hEl || !fEl) return;
+    if (show) {
+        const cur = (state.managerNotes || []).find(n => n.id === activeNotePageId);
+        hEl.innerHTML = '<span><b>' + (state.clubName || 'Verein') + '</b> (' + (state.league || 'Liga') + ')</span><span>' + (cur ? cur.title : 'Notiz') + '</span>';
+        fEl.innerHTML = '<span>Saison ' + getSeasonString(state.seasonStartYear || 2025) + ' · Spieltag ' + (state.matchday || 1) + '</span><span>Manager: ' + ((state.manager && state.manager.name) || '') + '</span>';
+        hEl.style.display = 'flex';
+        fEl.style.display = 'flex';
+    } else {
+        hEl.style.display = 'none';
+        fEl.style.display = 'none';
+    }
+    if (!skipSave && state && Array.isArray(state.managerNotes)) {
+        const cur = state.managerNotes.find(n => n.id === activeNotePageId);
+        if (cur) cur.showHF = show;
+        saveState();
+    }
+}
+
+function toggleNoteFullscreenMode() {
+    const box = document.getElementById('notesModalContainer');
+    if (!box) return;
+    noteIsFullscreen = !noteIsFullscreen;
+    if (noteIsFullscreen) {
+        box.style.width = '98vw';
+        box.style.height = '96vh';
+    } else {
+        box.style.width = '820px';
+        box.style.height = '76vh';
+    }
+}
+
+// EMOJI-, SONDERZEICHEN- & MANAGERSPIEL-SYMBOLBIBLIOTHEK (11 KATEGORIEN)
+function toggleNoteEmojiDrawer() {
+    const dr = document.getElementById('noteEmojiDrawer');
+    if (!dr) return;
+    const open = (dr.style.display === 'none');
+    dr.style.display = open ? 'block' : 'none';
+    if (open) renderNoteEmojiGrid();
+}
+
+function getManagerSvgSymbols() {
+    const c1 = (state && state.colors && state.colors.primary) || '#eab308';
+    const c2 = (state && state.colors && state.colors.secondary) || '#111827';
+    const cGk = (state && state.colors && state.colors.gk) || '#10b981';
+
+    const items = [
+        { title: 'Vereinswappen', svg: '<svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:middle;"><path d="M4 3H20V11C20 16.5 12 21 12 21C12 21 4 16.5 4 11V3Z" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="2"/><path d="M12 3V21" stroke="' + c2 + '" stroke-width="2"/></svg>' },
+        { title: 'Feldspieler-Trikot', svg: '<svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:middle;"><path d="M7 3L3 7L6 9L7 8V21H17V8L18 9L21 7L17 3H14C14 4.5 10 4.5 10 3H7Z" fill="' + c1 + '" stroke="' + c2 + '" stroke-width="1.8"/></svg>' },
+        { title: 'Torwart-Trikot', svg: '<svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:middle;"><path d="M7 3L3 7L6 9L7 8V21H17V8L18 9L21 7L17 3H14C14 4.5 10 4.5 10 3H7Z" fill="' + cGk + '" stroke="#064e3b" stroke-width="1.8"/></svg>' },
+        { title: 'Taktik-Spielfeld', svg: '<svg width="20" height="16" viewBox="0 0 28 20" style="vertical-align:middle;"><rect x="1" y="1" width="26" height="18" rx="2" fill="#15803d" stroke="#bbf7d0" stroke-width="1.5"/><line x1="14" y1="1" x2="14" y2="19" stroke="#bbf7d0" stroke-width="1.2"/><circle cx="14" cy="10" r="3" fill="none" stroke="#bbf7d0" stroke-width="1.2"/></svg>' },
+        { title: 'Taktik-Laufweg', svg: '<svg width="20" height="16" viewBox="0 0 26 20" style="vertical-align:middle;"><circle cx="5" cy="15" r="3" fill="#38bdf8"/><path d="M8 14Q14 4 21 6" fill="none" stroke="#fde047" stroke-width="2"/><polygon points="23,6 18,3 19,9" fill="#fde047"/></svg>' },
+        { title: 'Kapitänsbinde', svg: '<span style="display:inline-block;background:#eab308;color:#0f172a;font-weight:900;font-size:0.72rem;padding:0 5px;border-radius:4px;">C</span>' },
+        { title: 'Meisterstern', svg: '<span style="color:#fde047;font-weight:900;font-size:0.95rem;">★</span>' },
+        { title: 'Goldpokal', svg: '<svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:middle;"><path d="M7 3H17V10C17 13 14.8 15 12 15C9.2 15 7 13 7 10V3Z" fill="#facc15" stroke="#a16207" stroke-width="1.5"/><rect x="10" y="15" width="4" height="4" fill="#ca8a04"/><rect x="7" y="19" width="10" height="2" fill="#854d0e"/></svg>' },
+        { title: 'Europapokal-Henkelpott', svg: '<svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:middle;"><path d="M8 3H16L15 13C15 14.5 13.7 15.5 12 15.5C10.3 15.5 9 14.5 9 13L8 3Z" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/><path d="M8 5C5 5 5 11 8.5 11M16 5C19 5 19 11 15.5 11" fill="none" stroke="#94a3b8" stroke-width="1.6"/><rect x="8" y="18" width="8" height="3" fill="#475569"/></svg>' }
+    ];
+
+    ['TW', 'IV', 'LV', 'RV', 'ZDM', 'ZM', 'ZOM', 'LM', 'RM', 'LF', 'RF', 'ST'].forEach(pos => {
+        const bg = pos === 'TW' ? '#d97706' : (['IV', 'LV', 'RV'].includes(pos) ? '#0284c7' : (['ZDM', 'ZM', 'ZOM', 'LM', 'RM'].includes(pos) ? '#059669' : '#dc2626'));
+        items.push({
+            title: 'Position ' + pos,
+            svg: '<span style="display:inline-block;background:' + bg + ';color:#fff;font-weight:800;font-size:0.72rem;padding:1px 6px;border-radius:4px;">' + pos + '</span>'
+        });
+    });
+
+    return items;
+}
+
+function renderNoteEmojiGrid() {
+    const sel = document.getElementById('noteEmojiCatSelect');
+    const grid = document.getElementById('noteEmojiGrid');
+    if (!sel || !grid) return;
+    const cat = sel.value;
+
+    if (cat === 'cat_manager_svg') {
+        const svgs = getManagerSvgSymbols();
+        grid.innerHTML = svgs.map((item, idx) =>
+            '<button type="button" class="btn btn-gray" style="padding:4px 8px;font-size:0.78rem;display:inline-flex;align-items:center;gap:5px;" onclick="insertManagerSvgToNote(' + idx + ')" title="' + item.title + '">' + item.svg + '<span>' + item.title + '</span></button>'
+        ).join('');
+        return;
+    }
+
+    const sets = {
+        cat_football:   ['⚽','🥅','🏟️','🟨','🟥','⏱️','📋','🎯','🔥','⚡','🏃','👟','🧤','🚩','📣',' whistle','🔄','🆚','1️⃣','2️⃣'],
+        cat_players:    ['👤','👥','💪','🔋','🪫','🏥','🩹','🩺','💊','🏋️','🧠','❤️','🤝','🌟','😤','😎','🤕','🦵','🫀','🧬'],
+        cat_management: ['👔','🤵','💼','📊','📈','📉','🧭','♟️','🎯','🗂️','📌','🔑','⚖️','🏛️','🗓️','📝','💡','🧠','🛠️','📋'],
+        cat_transfers:  ['✍️','🤝','🔄','💸','🏷️','🔍','🔭','🆕','✈️','📦','⏳','✅','❌','📣','💎','📜','🖊️','🧳','🚪','🔔'],
+        cat_finances:   ['💰','💶','💵','💳','🏦','🧾','📉','📈','💎','🪙','🧮','📑','🔒','⚖️','💲','💹','🏧','📊','💼','🏷️'],
+        cat_stadium:    ['🏟️','🏗️','🧱','🔨','🔧','⚙️','💡','🌱','🚿','🏥','🎓','🚌','🎟️','📣','🚧','📐','🏢','🌳','⚡','🔦'],
+        cat_comm:       ['✉️','📩','📰','🎙️','📢','💬','🗨️','📞','📺','📻','🔔','🗞️','✍️','ℹ️','📨','📤','📥','🗣️','📡','🎤'],
+        cat_awards:     ['🏆','🥇','🥈','🥉','🏅','🎖️','👑','⭐','🌟','🎉','🎊','🥂','🔥','💯','👏','🙌','✨','💫','🎗️','🏵️'],
+        cat_warnings:   ['✅','✔️','❌','⚠️','🚨','❗','❓','🔴','🟡','🟢','🔵','⏳','🔒','🔓','⛔','🚫','🆘','♻️','⚡','🔔'],
+        cat_office:     ['📄','📝','📁','📂','📎','📌','🖨️','💾','✂️','📋','🔗','➔','➤','➜','★','☆','•','§','Ø','±','≈','©','®','™','…','✓','✗']
+    };
+
+    const list = (sets[cat] || sets.cat_football).filter(x => x !== ' whistle');
+    grid.innerHTML = list.map(ch =>
+        '<button type="button" class="btn btn-gray" style="padding:4px 8px;font-size:0.95rem;min-width:34px;" onclick="insertEmojiCharToNote(\'' + ch + '\')">' + ch + '</button>'
+    ).join('');
+}
+
+function insertEmojiCharToNote(ch) {
+    const editor = document.getElementById('noteEditorArea');
+    if (!editor) return;
+    editor.focus();
+    document.execCommand('insertText', false, ch + ' ');
+    saveCurrentNoteContent();
+}
+
+function insertManagerSvgToNote(idx) {
+    const items = getManagerSvgSymbols();
+    const item = items[idx];
+    if (!item) return;
+    const editor = document.getElementById('noteEditorArea');
+    if (!editor) return;
+    editor.focus();
+    document.execCommand('insertHTML', false, item.svg + '&nbsp;');
+    saveCurrentNoteContent();
+}
+
+ensureManagerNotesState();
+updateOpenCheckboxesBadge();
 </script>
 </body>
 </html>
