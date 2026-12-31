@@ -1526,6 +1526,7 @@
                             <option value="expense_scout">Ausgabe (Erhöht Scout-Abzugs-Pool direkt)</option>
                             <option value="income_scout">Einnahme / Gutschrift (Reduziert Scout-Pool direkt)</option>
                             <option value="income_visual">Einnahme (Nur aufs Betriebs- &amp; Baukonto – kein Scout-Abzug)</option>
+<option value="expense_visual">Ausgabe: Betriebs- &amp; Baukonto (-)</option>
                         </select>
                     </div>
                     <div>
@@ -3725,9 +3726,32 @@ function addManualTransaction() {
         alert('Bitte Verwendungszweck und positiven Betrag eingeben.');
         return;
     }
-    if (type === 'expense_scout') recordTransferExpense(desc, amount);
-    else if (type === 'income_scout') recordScoutPoolCredit(desc, amount);
-    else recordVisualIncome(desc, amount);
+    if (type === 'expense_scout') {
+        recordTransferExpense(desc, amount);
+    } else if (type === 'income_scout') {
+        recordScoutPoolCredit(desc, amount);
+    } else if (type === 'expense_visual') {
+        const bal = state.finances.visualBalance || 0;
+        let scoutPart = 0;
+        if (bal >= amount) {
+            state.finances.visualBalance = bal - amount;
+        } else {
+            scoutPart = amount - Math.max(0, bal);
+            state.finances.visualBalance = 0;
+            state.finances.scoutPool = (state.finances.scoutPool || 0) + scoutPart;
+        }
+        state.finances.totalExpense = (state.finances.totalExpense || 0) + amount;
+        state.finances.ledger.unshift({
+            id: 'led_man_ops_' + Date.now(),
+            time: 'Saison ' + getSeasonString(state.seasonStartYear || 2025) + ' · Spieltag ' + (state.matchday || 1),
+            desc: desc,
+            type: 'expense_ops',
+            amount: amount,
+            scoutPart: scoutPart
+        });
+    } else {
+        recordVisualIncome(desc, amount);
+    }
 
     document.getElementById('manDesc').value = '';
     document.getElementById('manAmount').value = '';
