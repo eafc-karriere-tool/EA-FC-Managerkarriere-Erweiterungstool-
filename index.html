@@ -2139,14 +2139,21 @@
 <div class="modal-overlay" id="bulkSquadModal">
     <div class="modal-box">
         <h2 style="margin-top:0;color:var(--accent);">Mehrere Spieler per Text importieren</h2>
-        <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:8px;">Format pro Zeile: <b>Position, Vorname Nachname, Gesamtstärke, Alter</b> (z.B. <i>ST, Kai Brünker, 69, 30</i>)</p>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;padding:8px;background:#0f172a;border:1px solid #334155;border-radius:8px;">
-            <input type="file" id="squadOcrFileInput" accept="image/*" style="display:none;" onchange="extractSquadTextFromImage(this)">
-            <button type="button" class="btn btn-blue" style="padding:6px 11px;font-size:0.8rem;" onclick="document.getElementById('squadOcrFileInput').click()">📷 Text aus Screenshot / Foto auslesen (OCR)</button>
-            <span id="squadOcrStatus" style="font-size:0.78rem;color:#38bdf8;font-weight:700;"></span>
+        <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:8px;">Format pro Zeile: <b>Position, Name, Alter, GES</b> (z. B. <i>ST, Kai Brünker, 30, 69</i> – genau wie in EA FC unter <i>Teamzentrale → Attribute</i>)</p>
+        <div style="margin-bottom:8px;padding:9px 11px;background:#0f172a;border:1px solid #334155;border-radius:8px;">
+            <div style="font-size:0.78rem;color:#cbd5e1;margin-bottom:6px;line-height:1.4;">
+                💡 <b>Tipp für Foto-Import:</b> Mache in EA FC unter <b>Teamzentrale → Attribute</b> einen Screenshot/Foto und schneide das Bild so zu, dass nur die 4 Spalten <b>Pos, Name, Alter, GES</b> zu sehen sind – das Tool filtert Gesichter automatisch heraus!
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <input type="file" id="squadOcrFileInput" accept="image/*" style="display:none;" onchange="extractSquadTextFromImage(this)">
+                <button type="button" class="btn btn-blue" style="padding:6px 11px;font-size:0.8rem;" onclick="document.getElementById('squadOcrFileInput').click()">📷 Text aus Screenshot / Foto auslesen (OCR)</button>
+                <span id="squadOcrStatus" style="font-size:0.78rem;color:#38bdf8;font-weight:700;"></span>
+            </div>
         </div>
-
-        <textarea id="bulkSquadText" class="input" rows="8" placeholder="TW, Phillip Menzel, 68, 26&#10;IV, Manuel Zeitz, 66, 34&#10;ZM, Patrick Sontheimer, 68, 26&#10;ST, Kai Brünker, 69, 30"></textarea>
+        <textarea id="bulkSquadText" class="input" rows="8" placeholder="TW, H. Friis, 25, 56
+TW, T. Krebs, 20, 55
+TW, M. Bach, 18, 68
+ST, Kai Brünker, 30, 69"></textarea>
         <div style="display:flex;gap:8px;justify-content:flex-end;">
             <button class="btn btn-gray" onclick="closeModal('bulkSquadModal')">Abbrechen</button>
             <button class="btn" onclick="importBulkSquad()">Alle importieren</button>
@@ -9046,8 +9053,43 @@ function triggerPwaAppInstall() {
     injectLineupConfirmBox();
 })();
 // ==========================================
-// ETAPPE 1: FOTO-OCR FÜR KADER-SCHNELL-IMPORT
+// ETAPPE 1: FOTO-OCR FÜR KADER-SCHNELL-IMPORT (EA FC TEAMZENTRALE -> ATTRIBUTE)
 // ==========================================
+function parseEaFcSquadOcrText(rawText) {
+    const lines = String(rawText || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    const parsedPlayers = [];
+
+    lines.forEach(line => {
+        if (/pos/i.test(line) && /name/i.test(line) && /ges/i.test(line)) return;
+
+        const posMatch = line.match(/^(TW|IV|LV|RV|LAV|RAV|ZDM|ZM|ZOM|LM|RM|LF|RF|MS|ST)\b/i);
+        if (!posMatch) return;
+        const pos = posMatch[1].toUpperCase();
+
+        const numsMatch = line.match(/(\d{2})\s+(\d{2})\s*$/);
+        if (!numsMatch) return;
+        const age = parseInt(numsMatch[1], 10);
+        const ges = parseInt(numsMatch[2], 10);
+        if (age < 14 || age > 50 || ges < 30 || ges > 99) return;
+
+        let mid = line.slice(posMatch[0].length, line.lastIndexOf(numsMatch[0])).trim();
+        mid = mid.replace(/[\s=\[\]\(\)©]+$/g, '').replace(/\s+C$/i, '').trim();
+
+        const cleanNameMatch = mid.match(/([A-ZÄÖÜ]\.\s*[A-ZÄÖÜa-zäöüß\-]{2,}(?:\s+[A-ZÄÖÜa-zäöüß\-]{2,})?|[A-ZÄÖÜ][a-zäöüß\-]{2,}\s+[A-ZÄÖÜa-zäöüß\-]{2,})/);
+        let playerName = cleanNameMatch ? cleanNameMatch[1].replace(/\s+/g, ' ').trim() : '';
+
+        if (!playerName) {
+            playerName = mid.replace(/^[^A-ZÄÖÜa-zäöüß]+/, '').replace(/^[A-ZÄÖÜa-zäöüß]{1,2}\s+(?=[A-ZÄÖÜ]\.)/, '').trim();
+        }
+
+        if (playerName && playerName.length >= 3) {
+            parsedPlayers.push(pos + ', ' + playerName + ', ' + age + ', ' + ges);
+        }
+    });
+
+    return parsedPlayers.join('\n');
+}
+
 function extractSquadTextFromImage(inp) {
     if (!inp || !inp.files || !inp.files[0]) return;
     const file = inp.files[0];
@@ -9069,7 +9111,9 @@ function extractSquadTextFromImage(inp) {
                     if (statusEl) statusEl.textContent = '⚠️ Kein Text im Bild erkannt.';
                     return;
                 }
-                const cleanedLines = rawText
+
+                const smartFormatted = parseEaFcSquadOcrText(rawText);
+                const finalLines = smartFormatted || rawText
                     .split(/\r?\n/)
                     .map(line => line.trim())
                     .filter(Boolean)
@@ -9077,11 +9121,16 @@ function extractSquadTextFromImage(inp) {
 
                 const box = document.getElementById('bulkSquadText');
                 if (box) {
-                    box.value = box.value.trim() ? (box.value.trim() + '\n' + cleanedLines) : cleanedLines;
+                    box.value = box.value.trim() ? (box.value.trim() + '\n' + finalLines) : finalLines;
                     box.focus();
                 }
-                if (statusEl) statusEl.textContent = '✅ Text eingefügt! Bitte kurz prüfen & importieren.';
-                setTimeout(() => { if (statusEl) statusEl.textContent = ''; }, 5000);
+                const count = smartFormatted ? smartFormatted.split('\n').length : 0;
+                if (statusEl) {
+                    statusEl.textContent = count > 0
+                        ? ('✅ ' + count + ' Spieler erkannt & formatiert! Bitte kurz prüfen & importieren.')
+                        : '✅ Text eingefügt! Bitte kurz prüfen & importieren.';
+                }
+                setTimeout(() => { if (statusEl) statusEl.textContent = ''; }, 6000);
             }).catch(() => {
                 if (statusEl) statusEl.textContent = '❌ Fehler bei der Texterkennung.';
             });
@@ -9264,14 +9313,25 @@ function extractSquadTextFromImage(inp) {
         st.id = 'tacticsBiggerFontCss';
         st.textContent =
             '#sub-taktik select, #squad-sub-taktik select, .pitch-slot select, .lineup-select, #matchCaptainSelect {' +
-                'font-size: 0.93rem !important;' +
+                'font-size: 0.84rem !important;' +
                 'font-weight: 600 !important;' +
-                'padding: 7px 9px !important;' +
-                'line-height: 1.3 !important;' +
+                'padding: 5px 7px !important;' +
+                'line-height: 1.25 !important;' +
+                'width: 100% !important;' +
+                'max-width: 100% !important;' +
+                'box-sizing: border-box !important;' +
+            '}' +
+            '.pitch-slot, [data-slot] {' +
+                'min-width: 164px !important;' +
+                'width: 168px !important;' +
+                'max-width: 185px !important;' +
+                'padding: 6px 7px !important;' +
             '}' +
             '.pitch-slot .slot-player-name, .pitch-player-label {' +
-                'font-size: 0.86rem !important;' +
+                'font-size: 0.82rem !important;' +
                 'font-weight: 700 !important;' +
+                'white-space: nowrap !important;' +
+                'overflow: visible !important;' +
             '}';
         document.head.appendChild(st);
     }
@@ -9387,14 +9447,43 @@ function extractSquadTextFromImage(inp) {
             });
         });
 
-        // Auch auf dem Spielfeld-Text (Rasen-Karten) das ©-Symbol aktualisieren & kurzen Namen zeigen
-        tacticsSub.querySelectorAll('.pitch-slot, [data-slot]').forEach(slot => {
+        // 1) Alle automatischen © / [C] Abzeichen auf dem Spielfeld zuerst bereinigen
+        tacticsSub.querySelectorAll('.pitch-slot, [data-slot], .pitch-card').forEach(slot => {
+            slot.querySelectorAll('span, div, b, small').forEach(el => {
+                if (el.children.length === 0) {
+                    const txt = el.textContent.trim();
+                    if (txt === '©' || txt === 'C' || txt === '[C]' || txt === '(C)') {
+                        el.remove();
+                    }
+                }
+            });
+        });
+
+        // 2) Namen & Kapitäns-Abzeichen auf den Spielfeld-Karten exakt nach effectiveCapId setzen
+        tacticsSub.querySelectorAll('.pitch-slot, [data-slot], .pitch-card').forEach(slot => {
             const sel = slot.querySelector('select');
             if (!sel) return;
             const p = playerMapById.get(String(sel.value || ''));
+            const isMatchCap = !!(p && p.id === effectiveCapId);
+
+            // Falls ein Name-Badge existiert, sauber mit V. Nachname + © aktualisieren
             const nameBadge = slot.querySelector('.slot-player-name, .pitch-player-label');
             if (nameBadge && p) {
-                nameBadge.textContent = formatShortInitialName(p) + (p.id === effectiveCapId ? ' ©' : '');
+                nameBadge.textContent = formatShortInitialName(p) + (isMatchCap ? ' ©' : '');
+            } else if (p) {
+                // Falls kein eigenes Name-Badge existiert, vorhandene Text-Nodes mit © bereinigen
+                slot.querySelectorAll('span, div, b').forEach(el => {
+                    if (el.children.length === 0 && el.tagName !== 'OPTION') {
+                        el.textContent = el.textContent.replace(/\s*(?:©|\[C\]|\(C\))\s*/g, '').trim();
+                    }
+                });
+            }
+
+            // Goldenen Kapitäns-Rahmen an der Kachel des gewählten Kapitäns setzen
+            if (isMatchCap) {
+                slot.style.boxShadow = '0 0 0 2px #eab308, 0 4px 12px rgba(234,179,8,0.35)';
+            } else {
+                slot.style.boxShadow = '';
             }
         });
     }
