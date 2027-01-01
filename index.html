@@ -9544,26 +9544,13 @@ function extractSquadTextFromImage(inp) {
             const sel = slot.querySelector('select');
             if (!sel) return;
             const p = playerMapById.get(String(sel.value || ''));
-            const isMatchCap = !!(p && p.id === effectiveCapId);
-
-            // Falls ein Name-Badge existiert, sauber mit V. Nachname + © aktualisieren
-            const nameBadge = slot.querySelector('.slot-player-name, .pitch-player-label');
-            if (nameBadge && p) {
-                nameBadge.textContent = formatShortInitialName(p) + (isMatchCap ? ' ©' : '');
-            } else if (p) {
-                // Falls kein eigenes Name-Badge existiert, vorhandene Text-Nodes mit © bereinigen
-                slot.querySelectorAll('span, div, b').forEach(el => {
-                    if (el.children.length === 0 && el.tagName !== 'OPTION') {
-                        el.textContent = el.textContent.replace(/\s*(?:©|\[C\]|\(C\))\s*/g, '').trim();
-                    }
-                });
-            }
-
-            // Goldenen Kapitäns-Rahmen an der Kachel des gewählten Kapitäns setzen
-            if (isMatchCap) {
-                slot.style.boxShadow = '0 0 0 2px #eab308, 0 4px 12px rgba(234,179,8,0.35)';
-            } else {
-                slot.style.boxShadow = '';
+            if (p && p.id === effectiveCapId) {
+                const cBadge = document.createElement('span');
+                cBadge.className = 'manual-captain-c-badge';
+                cBadge.textContent = 'C';
+                cBadge.title = 'Spieltags-Kapitän';
+                cBadge.style.cssText = 'position:absolute;top:4px;right:24px;width:20px;height:20px;border-radius:50%;background:#eab308;color:#0b0e14;font-weight:900;font-size:0.76rem;display:flex;align-items:center;justify-content:center;border:1.5px solid #0b0e14;box-shadow:0 2px 6px rgba(0,0,0,0.7);z-index:5;pointer-events:none;';
+                slot.appendChild(cBadge);
             }
         });
     }
@@ -9578,9 +9565,11 @@ function extractSquadTextFromImage(inp) {
 
     enhanceTacticsDropdownsAndCaptain();
 })();
+
 // ==========================================
 // ETAPPE 4: DOPPELTE POKALE VERHINDERN & TURNIERE SAUBER ENTFERNEN
 // ==========================================
+
 (function initUniqueCompetitionsAndDeleteGuard() {
     function getCurrentSeasonStr() {
         return (typeof getSeasonString === 'function')
