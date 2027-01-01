@@ -871,7 +871,7 @@
 
                         <li><b>Mannschaftsrat:</b> Die 5-stufige Pyramide zeigt Kapitän, Co-Kapitän, bis zu 3 Führungsspieler, normale Kaderspieler und Jugendspieler.</li>
                         <li><b>Transfers und Leihen:</b> Dokumentiere Käufe, Verkäufe, Leihen, ablösefreie Zugänge, Jugendspieler und Vertragsauflösungen.</li>
-                        <li><b>Aufstellung und Taktik:</b> Wähle Formation, Spielaufbau, Defensiv-Höhe, Spielerrollen und bis zu 5 Auswechslungen. Verletzte, gesperrte oder vom Arzt geschonte Spieler werden automatisch aus den Dropdown-Menüs ausgeblendet.</li>
+                        <li><b>Aufstellung, Taktik &amp; Pflicht-Bestätigung:</b> Wähle Formation, Spielaufbau, Defensiv-Höhe, Spielerrollen und bis zu 5 Auswechslungen und setze ganz oben das <b>Pflicht-Häkchen zur Bestätigung für das aktuelle Spiel</b> (erst danach sind Liga-Spieltags-, Pokal- und Turnier-Buttons freigeschaltet). Verletzte, gesperrte oder vom Arzt geschonte Spieler werden automatisch aus den Dropdown-Menüs ausgeblendet.</li>
                         <li><b>Trainingslager und Saisonvorbereitung:</b> Organisiere Sommer- und Wintertrainingslager (Fristen: Sommer bis 3. Spieltag, Winter bis 14. Spieltag).</li>
                     </ul>
                 </div>
@@ -921,7 +921,7 @@
                     <ul>
                         <li><b>Echte Ligen-Vorlagen &amp; eigene Turniere:</b> Wähle aus den echten Pokal-Formaten für Deutschland, England (FA Cup &amp; EFL Cup), Spanien, Frankreich, Italien, UEFA-Europapokalen (inkl. Ligaphase, Top-8-Direktquali, Play-offs &amp; Hin-/Rückspielen), MLS Playoffs, Meisterrunden oder lege ein freies Turnier an.</li>
                         <li><b>Automatische Pokal-Finanzen:</b> Rundenprämien, Heimspiel-Ticketanteile und Stadion-Betriebskosten werden automatisch passend zu deiner Liga berechnet.</li>
-                        <li><b>Schnell-Auswertung in der Fußzeile:</b> Für jedes aktive Turnier erscheint unten in der Fußzeile ein eigener Button neben dem Liga-Spieltag (inkl. Einsätzen, Auswechslungen &amp; Belastung).</li>
+                        <li><b>Schnell-Auswertung &amp; Verlängerung in der Fußzeile:</b> Für jedes aktive Turnier erscheint unten in der Fußzeile ein eigener Button neben dem Liga-Spieltag. Ging ein Pokalspiel über 120 Minuten, hake im Fenster <b>„Verlängerung (120 Min.)“</b> an – alle Spieler, die am Ende auf dem Platz stehen (durchspielende Startelf &amp; eingewechselte Spieler), erhalten automatisch <b>+6 % Zusatzbelastung</b> (1/3 Spielzeit).</li>
                         <li><b>Titel-Bilanz &amp; Archiv:</b> Oben siehst du dauerhaft alle gesammelten Pokaltitel deiner Karriere und kannst zwischen aktueller Saison und vergangenen Saisons umschalten.</li>
                     </ul>
                 </div>
@@ -8885,6 +8885,159 @@ function triggerPwaAppInstall() {
         copyBar.style.padding = '12px 8px 95px 8px';
         document.body.appendChild(copyBar);
     }
+})();
+// ==========================================
+// 1. POKAL-VERLÄNGERUNG (+1/3 BELASTUNG = +6%)
+// 2. AUFSTELLUNGS- & WECHSEL-BESTÄTIGUNG VOR JEDEM SPIEL
+// ==========================================
+(function initCupExtraTimeAndLineupConfirm() {
+    // A) Verlängerungs-Checkbox automatisch ins Pokal-Auswertungsfenster einfügen
+    function injectCupExtraTimeBox() {
+        if (document.getElementById('cupExtraTimeCheckWrap')) return;
+        const cupBtn = document.querySelector('button[onclick*="submitQuickCupMatch"]');
+        if (!cupBtn) return;
+
+        const wrap = document.createElement('div');
+        wrap.id = 'cupExtraTimeCheckWrap';
+        wrap.style.cssText = 'margin:10px 0;padding:9px 11px;background:#0f172a;border:1px solid #38bdf8;border-radius:8px;';
+        wrap.innerHTML =
+            '<label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:0.84rem;color:#f1f5f9;font-weight:700;">' +
+                '<input type="checkbox" id="cupExtraTimeCheckbox" style="width:17px;height:17px;accent-color:#38bdf8;cursor:pointer;">' +
+                '<span>⏱️ Verlängerung (120 Min.) gespielt <span style="color:#38bdf8;font-weight:600;">(+6 % Zusatzbelastung für durchspielende &amp; eingewechselte Spieler)</span></span>' +
+            '</label>';
+
+        cupBtn.parentElement.insertBefore(wrap, cupBtn);
+    }
+
+    // B) Bestätigungs-Box oben in "Aufstellung & Taktik" einfügen
+    function injectLineupConfirmBox() {
+        const tacticsSub = document.getElementById('sub-taktik') || document.getElementById('squad-sub-taktik');
+        if (!tacticsSub) return;
+
+        let box = document.getElementById('lineupMatchConfirmBox');
+        if (!box) {
+            box = document.createElement('div');
+            box.id = 'lineupMatchConfirmBox';
+            tacticsSub.insertBefore(box, tacticsSub.firstChild);
+        }
+
+        const isConfirmed = !!(state && state.lineupConfirmedForCurrentMatch);
+        const mdLabel = state ? ('Spieltag ' + (state.matchday || 1) + '/' + (state.maxMatchdays || 38) + ' oder Pokal') : 'aktuelles Spiel';
+
+        box.style.cssText = isConfirmed
+            ? 'margin-bottom:12px;padding:11px 14px;background:rgba(16,185,129,0.14);border:1.5px solid #10b981;border-radius:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;'
+            : 'margin-bottom:12px;padding:11px 14px;background:rgba(245,158,11,0.15);border:1.5px solid #f59e0b;border-radius:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;';
+
+        box.innerHTML =
+            '<label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:0.88rem;font-weight:800;color:' + (isConfirmed ? '#34d399' : '#fde047') + ';">' +
+                '<input type="checkbox" id="lineupConfirmCheckbox" ' + (isConfirmed ? 'checked' : '') + ' onchange="toggleLineupMatchConfirm(this.checked)" style="width:19px;height:19px;accent-color:#10b981;cursor:pointer;">' +
+                '<span>' + (isConfirmed ? '✅ Aufstellung &amp; Wechsel für aktuelles Spiel (' + mdLabel + ') bestätigt!' : '⚠️ Pflicht-Check: Aufstellung &amp; Wechsel für aktuelles Spiel (' + mdLabel + ') bestätigen') + '</span>' +
+            '</label>' +
+            '<span style="font-size:0.76rem;color:#cbd5e1;">' + (isConfirmed ? 'Spieltags- &amp; Pokal-Buttons sind freigeschaltet.' : 'Vor jedem Spiel erforderlich, damit Einsätze &amp; Wechsel korrekt gezählt werden.') + '</span>';
+    }
+
+    window.toggleLineupMatchConfirm = function(checked) {
+        if (!state) return;
+        state.lineupConfirmedForCurrentMatch = !!checked;
+        saveState();
+        injectLineupConfirmBox();
+    };
+
+    function checkLineupConfirmedBeforePlay() {
+        if (!state || !state.lineupConfirmedForCurrentMatch) {
+            const md = state ? (state.matchday || 1) : 1;
+            alert('⚠️ AUFSTELLUNG & WECHSEL NOCH NICHT BESTÄTIGT!\n\nBitte gehe zuerst unter „Kader Management → Aufstellung & Taktik“ und setze ganz oben das Häkchen bei:\n„Aufstellung & Wechsel für aktuelles Spiel (Spieltag ' + md + ' / Pokal) bestätigt“.\n\nErst danach kann das Spiel ausgewertet werden!');
+            return false;
+        }
+        return true;
+    }
+
+    // C) Liga-Spieltag absichern & nach dem Spiel Häkchen wieder zurücksetzen
+    if (typeof submitMatchday === 'function') {
+        const _origMdForConfirm = submitMatchday;
+        submitMatchday = function() {
+            if (!checkLineupConfirmedBeforePlay()) return;
+            _origMdForConfirm();
+            if (state) {
+                state.lineupConfirmedForCurrentMatch = false;
+                saveState();
+            }
+            injectLineupConfirmBox();
+        };
+    }
+
+    // D) Pokalspiel absichern, Verlängerung (+6% Belastung) berechnen & Häkchen zurücksetzen
+    if (typeof submitQuickCupMatch === 'function') {
+        const _origCupForExtra = submitQuickCupMatch;
+        submitQuickCupMatch = function() {
+            if (!checkLineupConfirmedBeforePlay()) return;
+
+            const etBox = document.getElementById('cupExtraTimeCheckbox');
+            const hadExtraTime = !!(etBox && etBox.checked);
+
+            // Startelf & geplante Wechsel vor dem Zurücksetzen sichern
+            const xiSnapshot = (state && state.tactics && Array.isArray(state.tactics.startingXI))
+                ? state.tactics.startingXI.slice() : [];
+            const subsSnapshot = (state && state.tactics && Array.isArray(state.tactics.matchSubs))
+                ? state.tactics.matchSubs.map(s => ({ outId: s.outId, inId: s.inId })) : [];
+
+            _origCupForExtra();
+
+            // Verlängerung: +6% Zusatzbelastung (1/3 Spiel) für alle, die am Ende auf dem Platz standen
+            if (hadExtraTime && state && Array.isArray(state.squad)) {
+                const subbedOutIds = new Set(subsSnapshot.map(s => s.outId).filter(Boolean));
+                const subbedInIds = new Set(subsSnapshot.map(s => s.inId).filter(Boolean));
+                const onPitchAtEnd = new Set();
+
+                xiSnapshot.forEach(pid => {
+                    if (pid && !subbedOutIds.has(pid)) onPitchAtEnd.add(pid);
+                });
+                subbedInIds.forEach(pid => {
+                    if (pid) onPitchAtEnd.add(pid);
+                });
+
+                state.squad.forEach(p => {
+                    if (onPitchAtEnd.has(p.id)) {
+                        p.load = Math.min(100, (parseInt(p.load, 10) || 0) + 6);
+                    }
+                });
+            }
+
+            if (etBox) etBox.checked = false;
+            if (state) {
+                state.lineupConfirmedForCurrentMatch = false;
+                saveState();
+            }
+            if (typeof updateAllUI === 'function') updateAllUI();
+        };
+    }
+
+    // E) Vorbereitungsturnier ebenfalls absichern
+    if (typeof playPrepTournamentMatch === 'function') {
+        const _origPrepMatch = playPrepTournamentMatch;
+        playPrepTournamentMatch = function() {
+            if (!checkLineupConfirmedBeforePlay()) return;
+            _origPrepMatch();
+            if (state) {
+                state.lineupConfirmedForCurrentMatch = false;
+                saveState();
+            }
+            injectLineupConfirmBox();
+        };
+    }
+
+    // Bei jedem UI-Update beide Boxen aktuell halten
+    if (typeof updateAllUI === 'function') {
+        const _origUiForLineup = updateAllUI;
+        updateAllUI = function() {
+            _origUiForLineup();
+            injectCupExtraTimeBox();
+            injectLineupConfirmBox();
+        };
+    }
+
+    injectCupExtraTimeBox();
+    injectLineupConfirmBox();
 })();
 </script>
 </body>
