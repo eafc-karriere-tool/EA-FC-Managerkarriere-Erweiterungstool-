@@ -8704,14 +8704,22 @@ if (typeof updateAllUI === 'function') {
     };
 }
 
-// Beim Start prüfen, ob für laufende Saison schon ein Land hinterlegt wurde
+// Beim Start prüfen, ob für bereits laufende Karriere schon ein Land hinterlegt wurde
 (function initCountryAndRecordsOnBoot() {
     if (!state) return;
     ensureClubRecordsState();
     renderClubRecordsBox();
     renderSquadDepthRadar();
-    if (!state.clubCountry) {
+
+    const isOngoingCareer = (state.matchday && state.matchday > 1)
+        || (Array.isArray(state.seasonResults) && state.seasonResults.length > 0)
+        || (state.manager && state.manager.stats && (state.manager.stats.played || 0) > 0);
+
+    if (!state.clubCountry && isOngoingCareer) {
         openClubCountryModal();
+    } else if (!state.clubCountry) {
+        // Bei komplett neuem Start Standard auf Deutschland setzen (wird beim Klick auf "Karriere-Daten übernehmen" überschrieben)
+        state.clubCountry = 'Deutschland';
     }
 })();
 // ==========================================
