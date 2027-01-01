@@ -2139,7 +2139,13 @@
 <div class="modal-overlay" id="bulkSquadModal">
     <div class="modal-box">
         <h2 style="margin-top:0;color:var(--accent);">Mehrere Spieler per Text importieren</h2>
-        <p style="font-size:0.84rem;color:var(--text-muted);">Format pro Zeile: <b>Position, Name, Gesamtstärke, Alter</b> (z.B. <i>ST, Kai Brünker, 69, 30</i>)</p>
+        <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:8px;">Format pro Zeile: <b>Position, Vorname Nachname, Gesamtstärke, Alter</b> (z.B. <i>ST, Kai Brünker, 69, 30</i>)</p>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;padding:8px;background:#0f172a;border:1px solid #334155;border-radius:8px;">
+            <input type="file" id="squadOcrFileInput" accept="image/*" style="display:none;" onchange="extractSquadTextFromImage(this)">
+            <button type="button" class="btn btn-blue" style="padding:6px 11px;font-size:0.8rem;" onclick="document.getElementById('squadOcrFileInput').click()">📷 Text aus Screenshot / Foto auslesen (OCR)</button>
+            <span id="squadOcrStatus" style="font-size:0.78rem;color:#38bdf8;font-weight:700;"></span>
+        </div>
+
         <textarea id="bulkSquadText" class="input" rows="8" placeholder="TW, Phillip Menzel, 68, 26&#10;IV, Manuel Zeitz, 66, 34&#10;ZM, Patrick Sontheimer, 68, 26&#10;ST, Kai Brünker, 69, 30"></textarea>
         <div style="display:flex;gap:8px;justify-content:flex-end;">
             <button class="btn btn-gray" onclick="closeModal('bulkSquadModal')">Abbrechen</button>
@@ -9038,6 +9044,544 @@ function triggerPwaAppInstall() {
 
     injectCupExtraTimeBox();
     injectLineupConfirmBox();
+})();
+// ==========================================
+// ETAPPE 1: FOTO-OCR FÜR KADER-SCHNELL-IMPORT
+// ==========================================
+function extractSquadTextFromImage(inp) {
+    if (!inp || !inp.files || !inp.files[0]) return;
+    const file = inp.files[0];
+    const statusEl = document.getElementById('squadOcrStatus');
+    if (statusEl) statusEl.textContent = '⏳ Texterkennung wird geladen...';
+
+    const runSquadOcr = () => {
+        if (statusEl) statusEl.textContent = '🔍 Bild wird optimiert...';
+        const doRecognize = (imgSource) => {
+            window.Tesseract.recognize(imgSource, 'deu+eng', {
+                logger: m => {
+                    if (m.status === 'recognizing text' && statusEl) {
+                        statusEl.textContent = '🔍 Lese Spielerdaten (' + Math.round((m.progress || 0) * 100) + ' %)...';
+                    }
+                }
+            }).then(result => {
+                const rawText = (result && result.data && result.data.text) ? result.data.text.trim() : '';
+                if (!rawText) {
+                    if (statusEl) statusEl.textContent = '⚠️ Kein Text im Bild erkannt.';
+                    return;
+                }
+                const cleanedLines = rawText
+                    .split(/\r?\n/)
+                    .map(line => line.trim())
+                    .filter(Boolean)
+                    .join('\n');
+
+                const box = document.getElementById('bulkSquadText');
+                if (box) {
+                    box.value = box.value.trim() ? (box.value.trim() + '\n' + cleanedLines) : cleanedLines;
+                    box.focus();
+                }
+                if (statusEl) statusEl.textContent = '✅ Text eingefügt! Bitte kurz prüfen & importieren.';
+                setTimeout(() => { if (statusEl) statusEl.textContent = ''; }, 5000);
+            }).catch(() => {
+                if (statusEl) statusEl.textContent = '❌ Fehler bei der Texterkennung.';
+            });
+        };
+
+        if (typeof preprocessImageForOcr === 'function') {
+            preprocessImageForOcr(file, doRecognize);
+        } else {
+            const reader = new FileReader();
+            reader.onload = ev => doRecognize(ev.target.result);
+            reader.readAsDataURL(file);
+        }
+    };
+
+    if (window.Tesseract) {
+        runSquadOcr();
+    } else {
+        const host1 = ['https:/', 'cdn.jsdelivr.net', 'npm', 'tesseract.js@5', 'dist', 'tesseract.min.js'].join('/');
+        const host2 = ['https:/', 'unpkg.com', 'tesseract.js@5', 'dist', 'tesseract.min.js'].join('/');
+        const script = document.createElement('script');
+        script.src = host1;
+        script.onload = runSquadOcr;
+        script.onerror = () => {
+            const fb = document.createElement('script');
+            fb.src = host2;
+            fb.onload = runSquadOcr;
+            fb.onerror = () => {
+                if (statusEl) statusEl.textContent = '❌ OCR-Modul konnte nicht geladen werden.';
+            };
+            document.head.appendChild(fb);
+        };
+        document.head.appendChild(script);
+    }
+    inp.value = '';
+}
+// ==========================================
+// ETAPPE 2: VOR- & NACHNAME GETRENNT BEARBEITEN + IMPORT-ERKENNUNG
+// ==========================================
+(function initSplitFirstAndLastName() {
+    // Hilfsfunktion: Teilt "Vorname Nachname" sauber auf
+    window.splitPlayerFullName = function(fullStr) {
+        const clean = String(fullStr || '').trim().replace(/\s+/g, ' ');
+        if (!clean) return { firstName: '', lastName: '', fullName: '' };
+        const parts = clean.split(' ');
+        if (parts.length === 1) {
+            return { firstName: '', lastName: parts[0], fullName: parts[0] };
+        }
+        const firstName = parts[0];
+        const lastName = parts.slice(1).join(' ');
+        return { firstName: firstName, lastName: lastName, fullName: firstName + ' ' + lastName };
+    };
+
+    // Vorhandene Kader-Spieler einmalig mit firstName & lastName ergänzen
+    function syncAllSquadNames() {
+        if (!state || !Array.isArray(state.squad)) return;
+        state.squad.forEach(p => {
+            if (p.firstName !== undefined && p.lastName !== undefined) {
+                const combined = [p.firstName, p.lastName].filter(Boolean).join(' ').trim();
+                if (combined) p.name = combined;
+            } else {
+                const sp = splitPlayerFullName(p.name);
+                p.firstName = sp.firstName;
+                p.lastName = sp.lastName;
+                p.name = sp.fullName;
+            }
+        });
+    }
+
+    // Im squadModal das bisherige sqName-Feld durch zwei Felder (Vorname + Nachname) ersetzen
+    function ensureSplitNameInputsInModal() {
+        const oldInp = document.getElementById('sqName');
+        if (!oldInp || document.getElementById('sqFirstName')) return;
+
+        const wrap = document.createElement('div');
+        wrap.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;';
+        wrap.innerHTML =
+            '<div>' +
+                '<label style="display:block;font-size:0.74rem;color:#94a3b8;margin-bottom:2px;">Vorname</label>' +
+                '<input type="text" id="sqFirstName" class="input" placeholder="z. B. Max" oninput="syncHiddenSqFullName()">' +
+            '</div>' +
+            '<div>' +
+                '<label style="display:block;font-size:0.74rem;color:#94a3b8;margin-bottom:2px;">Nachname</label>' +
+                '<input type="text" id="sqLastName" class="input" placeholder="z. B. Mustermann" oninput="syncHiddenSqFullName()">' +
+            '</div>';
+
+        oldInp.style.display = 'none';
+        oldInp.parentElement.insertBefore(wrap, oldInp);
+    }
+
+    window.syncHiddenSqFullName = function() {
+        const f = (document.getElementById('sqFirstName')?.value || '').trim();
+        const l = (document.getElementById('sqLastName')?.value || '').trim();
+        const oldInp = document.getElementById('sqName');
+        if (oldInp) oldInp.value = [f, l].filter(Boolean).join(' ');
+    };
+
+    // openSquadModal erweitern, damit Vor- und Nachname getrennt in die Felder geladen werden
+    if (typeof openSquadModal === 'function') {
+        const _origOpenSquadModal = openSquadModal;
+        openSquadModal = function(playerId) {
+            ensureSplitNameInputsInModal();
+            _origOpenSquadModal(playerId);
+            const fInp = document.getElementById('sqFirstName');
+            const lInp = document.getElementById('sqLastName');
+            if (!fInp || !lInp) return;
+
+            if (playerId) {
+                const p = state.squad.find(x => x.id === playerId);
+                if (p) {
+                    const sp = (p.firstName !== undefined || p.lastName !== undefined)
+                        ? { firstName: p.firstName || '', lastName: p.lastName || '' }
+                        : splitPlayerFullName(p.name);
+                    fInp.value = sp.firstName;
+                    lInp.value = sp.lastName;
+                    syncHiddenSqFullName();
+                }
+            } else {
+                fInp.value = '';
+                lInp.value = '';
+                syncHiddenSqFullName();
+            }
+        };
+    }
+
+    // Nach jedem Speichern (saveSquadPlayer) Vor- und Nachname sauber am Spielerobjekt sichern
+    if (typeof saveSquadPlayer === 'function') {
+        const _origSaveSquadPlayer = saveSquadPlayer;
+        saveSquadPlayer = function() {
+            syncHiddenSqFullName();
+            const f = (document.getElementById('sqFirstName')?.value || '').trim();
+            const l = (document.getElementById('sqLastName')?.value || '').trim();
+            const editId = document.getElementById('sqEditId')?.value;
+
+            _origSaveSquadPlayer();
+
+            if (state && Array.isArray(state.squad)) {
+                let target = editId ? state.squad.find(x => String(x.id) === String(editId)) : state.squad[state.squad.length - 1];
+                if (target && (f || l)) {
+                    target.firstName = f;
+                    target.lastName = l;
+                    target.name = [f, l].filter(Boolean).join(' ');
+                    saveState();
+                    if (typeof updateAllUI === 'function') updateAllUI();
+                }
+            }
+        };
+    }
+
+    // Beim Massen-Import (importBulkSquad) Vor- & Nachname automatisch erkennen
+    if (typeof importBulkSquad === 'function') {
+        const _origImportBulkSquad = importBulkSquad;
+        importBulkSquad = function() {
+            const box = document.getElementById('bulkSquadText');
+            if (box && box.value) {
+                // Falls eine Zeile 5 Teile durch Komma hat (POS, Vorname, Nachname, GES, Alter), sauber zusammenführen
+                box.value = box.value.split(/\r?\n/).map(line => {
+                    const parts = line.split(',').map(s => s.trim());
+                    if (parts.length === 5 && isNaN(parts[1]) && isNaN(parts[2])) {
+                        return parts[0] + ', ' + parts[1] + ' ' + parts[2] + ', ' + parts[3] + ', ' + parts[4];
+                    }
+                    return line;
+                }).join('\n');
+            }
+            _origImportBulkSquad();
+            syncAllSquadNames();
+            saveState();
+        };
+    }
+
+    syncAllSquadNames();
+    ensureSplitNameInputsInModal();
+})();
+// ==========================================
+// ETAPPE 3: DROPDOWN-NAMEN (V. NACHNAME), GRÖSSERE SCHRIFT & SPIELTAGS-KAPITÄN
+// ==========================================
+(function initTacticsFormattingAndMatchCaptain() {
+    // 1) CSS für deutlich größere, gut lesbare Schrift in Aufstellung & Taktik
+    if (!document.getElementById('tacticsBiggerFontCss')) {
+        const st = document.createElement('style');
+        st.id = 'tacticsBiggerFontCss';
+        st.textContent =
+            '#sub-taktik select, #squad-sub-taktik select, .pitch-slot select, .lineup-select, #matchCaptainSelect {' +
+                'font-size: 0.93rem !important;' +
+                'font-weight: 600 !important;' +
+                'padding: 7px 9px !important;' +
+                'line-height: 1.3 !important;' +
+            '}' +
+            '.pitch-slot .slot-player-name, .pitch-player-label {' +
+                'font-size: 0.86rem !important;' +
+                'font-weight: 700 !important;' +
+            '}';
+        document.head.appendChild(st);
+    }
+
+    // Hilfsfunktion: Formatiert "Vorname Nachname" zu "V. Nachname"
+    window.formatShortInitialName = function(p) {
+        if (!p) return '';
+        let f = (p.firstName || '').trim();
+        let l = (p.lastName || '').trim();
+        if (!f && !l && p.name) {
+            const parts = String(p.name).trim().split(/\s+/);
+            if (parts.length > 1) {
+                f = parts[0];
+                l = parts.slice(1).join(' ');
+            } else {
+                l = parts[0];
+            }
+        }
+        if (f && l) return f.charAt(0).toUpperCase() + '. ' + l;
+        return l || f || p.name || '';
+    };
+
+    // Aktuellen Kapitän bestimmen (manueller Spieltags-Kapitän hat Vorrang vor Vereinskapitän)
+    window.getEffectiveMatchCaptainId = function() {
+        if (!state || !state.tactics || !Array.isArray(state.squad)) return null;
+        const xi = Array.isArray(state.tactics.startingXI) ? state.tactics.startingXI.filter(Boolean) : [];
+        if (state.tactics.matchCaptainId && xi.includes(state.tactics.matchCaptainId)) {
+            return state.tactics.matchCaptainId;
+        }
+        // Fallback: regulärer Kapitän oder Vizekapitän aus der Startelf
+        const clubCap = state.squad.find(p => p.hierarchy === 'captain' && xi.includes(p.id));
+        if (clubCap) return clubCap.id;
+        const viceCap = state.squad.find(p => p.hierarchy === 'vice' && xi.includes(p.id));
+        if (viceCap) return viceCap.id;
+        return xi[0] || null;
+    };
+
+    window.setManualMatchCaptain = function(val) {
+        if (!state || !state.tactics) return;
+        state.tactics.matchCaptainId = val ? Number(val) : null;
+        saveState();
+        if (typeof updateAllUI === 'function') updateAllUI();
+    };
+
+    // 2) Auswahlbox für den manuellen Spieltags-Kapitän + Dropdown-Optionen auf "V. Nachname" kürzen
+    function enhanceTacticsDropdownsAndCaptain() {
+        const tacticsSub = document.getElementById('sub-taktik') || document.getElementById('squad-sub-taktik');
+        if (!tacticsSub || !state || !Array.isArray(state.squad)) return;
+
+        const effectiveCapId = getEffectiveMatchCaptainId();
+        if (state.tactics && effectiveCapId && !state.tactics.matchCaptainId) {
+            state.tactics.matchCaptainId = effectiveCapId;
+        }
+
+        // Kapitäns-Auswahlleiste direkt unter der Pflicht-Bestätigungsbox einfügen
+        let capBar = document.getElementById('manualMatchCaptainBar');
+        if (!capBar) {
+            capBar = document.createElement('div');
+            capBar.id = 'manualMatchCaptainBar';
+            capBar.style.cssText = 'margin-bottom:12px;padding:10px 14px;background:#151a24;border:1px solid #eab308;border-radius:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;';
+            const confirmBox = document.getElementById('lineupMatchConfirmBox');
+            if (confirmBox && confirmBox.nextSibling) {
+                tacticsSub.insertBefore(capBar, confirmBox.nextSibling);
+            } else {
+                tacticsSub.insertBefore(capBar, tacticsSub.firstChild);
+            }
+        }
+
+        const xiIds = (state.tactics && Array.isArray(state.tactics.startingXI))
+            ? state.tactics.startingXI.filter(Boolean) : [];
+        const xiPlayers = xiIds.map(id => state.squad.find(p => p.id === id)).filter(Boolean);
+
+        let optionsHtml = '<option value="">-- Startelfspieler als Kapitän wählen --</option>';
+        xiPlayers.forEach(p => {
+            const shortName = formatShortInitialName(p);
+            const roleTag = p.hierarchy === 'captain' ? ' [Vereins-©]' : (p.hierarchy === 'vice' ? ' [Vize-©]' : '');
+            const sel = (p.id === effectiveCapId) ? ' selected' : '';
+            optionsHtml += '<option value="' + p.id + '"' + sel + '>' + p.pos + ' · ' + shortName + ' (' + p.rating + ')' + roleTag + '</option>';
+        });
+
+        capBar.innerHTML =
+            '<div style="display:flex;align-items:center;gap:8px;">' +
+                '<span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#eab308;color:#0b0e14;font-weight:900;font-size:0.9rem;">©</span>' +
+                '<div>' +
+                    '<div style="font-size:0.86rem;font-weight:800;color:#fde047;">Spieltags-Kapitän (Manuelle Zuweisung)</div>' +
+                    '<div style="font-size:0.74rem;color:#94a3b8;">Wähle den Kapitän für das aktuelle Spiel (z. B. wenn der Stammkapitän geschont wird).</div>' +
+                '</div>' +
+            '</div>' +
+            '<select id="matchCaptainSelect" class="input" style="max-width:290px;border-color:#eab308;" onchange="setManualMatchCaptain(this.value)">' +
+                optionsHtml +
+            '</select>';
+
+        // Alle Spieler-Dropdowns im Taktik-Tab auf "POS · V. Nachname (GES)" umformatieren
+        const playerMapById = new Map();
+        const playerMapByFullName = new Map();
+        state.squad.forEach(p => {
+            playerMapById.set(String(p.id), p);
+            if (p.name) playerMapByFullName.set(p.name.trim(), p);
+        });
+
+        tacticsSub.querySelectorAll('select').forEach(sel => {
+            if (sel.id === 'matchCaptainSelect') return;
+            Array.from(sel.options).forEach(opt => {
+                const val = String(opt.value || '').trim();
+                if (!val) return;
+                const p = playerMapById.get(val);
+                if (p) {
+                    const shortName = formatShortInitialName(p);
+                    const capBadge = (p.id === effectiveCapId) ? ' ©' : '';
+                    const isSubOut = opt.textContent.includes('→') || sel.id.toLowerCase().includes('out');
+                    opt.textContent = p.pos + ' · ' + shortName + ' (' + p.rating + ')' + capBadge;
+                }
+            });
+        });
+
+        // Auch auf dem Spielfeld-Text (Rasen-Karten) das ©-Symbol aktualisieren & kurzen Namen zeigen
+        tacticsSub.querySelectorAll('.pitch-slot, [data-slot]').forEach(slot => {
+            const sel = slot.querySelector('select');
+            if (!sel) return;
+            const p = playerMapById.get(String(sel.value || ''));
+            const nameBadge = slot.querySelector('.slot-player-name, .pitch-player-label');
+            if (nameBadge && p) {
+                nameBadge.textContent = formatShortInitialName(p) + (p.id === effectiveCapId ? ' ©' : '');
+            }
+        });
+    }
+
+    if (typeof updateAllUI === 'function') {
+        const _origUiForCaptain = updateAllUI;
+        updateAllUI = function() {
+            _origUiForCaptain();
+            enhanceTacticsDropdownsAndCaptain();
+        };
+    }
+
+    enhanceTacticsDropdownsAndCaptain();
+})();
+// ==========================================
+// ETAPPE 4: DOPPELTE POKALE VERHINDERN & TURNIERE SAUBER ENTFERNEN
+// ==========================================
+(function initUniqueCompetitionsAndDeleteGuard() {
+    function getCurrentSeasonStr() {
+        return (typeof getSeasonString === 'function')
+            ? getSeasonString()
+            : ((state && state.seasonStartYear ? state.seasonStartYear : 2025) + '/' + String((state && state.seasonStartYear ? state.seasonStartYear : 2025) + 1).slice(-2));
+    }
+
+    function normalizeCompTitle(str) {
+        return String(str || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    // Prüft, ob ein Turnier mit diesem Namen in der aktuellen Saison schon aktiv ist
+    window.isCompetitionAlreadyActiveInSeason = function(compName) {
+        if (!state || !Array.isArray(state.competitions)) return false;
+        const target = normalizeCompTitle(compName);
+        if (!target) return false;
+        const curSeason = getCurrentSeasonStr();
+        return state.competitions.some(c =>
+            normalizeCompTitle(c.name) === target && (!c.season || c.season === curSeason)
+        );
+    };
+
+    // Funktion zum sauberen Entfernen eines Turniers (inkl. Fußzeile & Speicher)
+    window.removeCompetitionSafely = function(compId) {
+        if (!state || !Array.isArray(state.competitions)) return;
+        const idx = state.competitions.findIndex(c => String(c.id) === String(compId));
+        if (idx === -1) return;
+
+        const compName = state.competitions[idx].name || 'Turnier';
+        if (!confirm('Möchtest du das Turnier „' + compName + '“ wirklich entfernen?\n\nDanach verschwindet es aus der Fußzeile und kann bei Bedarf neu angelegt werden.')) {
+            return;
+        }
+
+        state.competitions.splice(idx, 1);
+        saveState();
+        if (typeof updateAllUI === 'function') updateAllUI();
+        if (typeof renderCompetitionsTab === 'function') renderCompetitionsTab();
+    };
+
+    // Vor jedem Hinzufügen eines Turniers auf Duplikate prüfen (fängt alle Add-Funktionen ab)
+    const addFnNames = ['addCompetitionFromPreset', 'addCustomCompetition', 'createCompetition', 'addNewCompetition'];
+    addFnNames.forEach(fnName => {
+        if (typeof window[fnName] === 'function') {
+            const _origAdd = window[fnName];
+            window[fnName] = function() {
+                const beforeLen = (state && Array.isArray(state.competitions)) ? state.competitions.length : 0;
+                const beforeNames = new Set(
+                    (state && Array.isArray(state.competitions))
+                        ? state.competitions.map(c => normalizeCompTitle(c.name) + '||' + (c.season || ''))
+                        : []
+                );
+
+                // Falls Name direkt als Argument übergeben wurde, vorab prüfen
+                if (arguments.length > 0 && typeof arguments[0] === 'string' && isCompetitionAlreadyActiveInSeason(arguments[0])) {
+                    alert('⚠️ Das Turnier „' + arguments[0] + '“ ist in dieser Saison bereits angelegt!\n\nBitte entferne es zuerst im Tab „Pokale & Turniere“, wenn du es neu erstellen möchtest.');
+                    return;
+                }
+
+                _origAdd.apply(this, arguments);
+
+                // Nach dem Ausführen prüfen, ob ein Duplikat entstanden ist – falls ja, sofort zurückrollen
+                if (state && Array.isArray(state.competitions) && state.competitions.length > beforeLen) {
+                    const newest = state.competitions[state.competitions.length - 1];
+                    const key = normalizeCompTitle(newest.name) + '||' + (newest.season || '');
+                    if (beforeNames.has(key)) {
+                        state.competitions.pop();
+                        saveState();
+                        alert('⚠️ Das Turnier „' + newest.name + '“ existiert in dieser Saison bereits!\n\nDu kannst ein Turnier nicht doppelt erstellen. Entferne es zuerst unter „Pokale & Turniere“, um es neu anzulegen.');
+                        if (typeof updateAllUI === 'function') updateAllUI();
+                    }
+                }
+            };
+        }
+    });
+
+    // Auch das Saisonstart-/Neustart-Pokalfenster (confirmNewSeasonCups) gegen Doppelungen absichern
+    if (typeof confirmNewSeasonCups === 'function') {
+        const _origConfirmCups = confirmNewSeasonCups;
+        confirmNewSeasonCups = function() {
+            const beforeNames = new Set(
+                (state && Array.isArray(state.competitions))
+                    ? state.competitions.map(c => normalizeCompTitle(c.name) + '||' + (c.season || ''))
+                    : []
+            );
+            _origConfirmCups.apply(this, arguments);
+
+            if (state && Array.isArray(state.competitions)) {
+                const seen = new Set();
+                let removedDup = false;
+                state.competitions = state.competitions.filter(c => {
+                    const key = normalizeCompTitle(c.name) + '||' + (c.season || '');
+                    if (seen.has(key)) {
+                        removedDup = true;
+                        return false;
+                    }
+                    seen.add(key);
+                    return true;
+                });
+                if (removedDup) {
+                    saveState();
+                    alert('ℹ️ Bereits vorhandene Pokale wurden nicht doppelt angelegt. Falls du einen Pokal neu starten möchtest, entferne ihn zuerst unter „Pokale & Turniere“.');
+                    if (typeof updateAllUI === 'function') updateAllUI();
+                }
+            }
+        };
+    }
+
+    // Im Tab "Pokale & Turniere" bei jeder Turnier-Karte sicherstellen, dass ein Entfernen-Button sichtbar ist
+    function ensureDeleteButtonsOnCompetitions() {
+        const tab = document.getElementById('tab-competitions');
+        if (!tab || !state || !Array.isArray(state.competitions)) return;
+
+        // Bereits aktive Vorlagen-Buttons optisch als "Bereits aktiv" sperren
+        tab.querySelectorAll('button').forEach(btn => {
+            const oc = btn.getAttribute('onclick') || '';
+            if (oc.includes('addCompetitionFromPreset')) {
+                const match = oc.match(/addCompetitionFromPreset\(['"]([^'"]+)['"]/);
+                if (match && match[1] && isCompetitionAlreadyActiveInSeason(match[1])) {
+                    btn.disabled = true;
+                    btn.style.opacity = '0.5';
+                    btn.style.cursor = 'not-allowed';
+                    if (!btn.textContent.includes('(Aktiv)')) {
+                        btn.textContent = '✅ ' + btn.textContent.replace(/^[^\wÄÖÜäöüß]+/, '').trim() + ' (Aktiv)';
+                    }
+                } else if (match && match[1]) {
+                    btn.disabled = false;
+                    btn.style.opacity = '1';
+                    btn.style.cursor = 'pointer';
+                    btn.textContent = btn.textContent.replace(/^✅\s*/, '').replace(/\s*\(Aktiv\)$/, '');
+                }
+            }
+        });
+
+        // Falls bei einer aktiven Turnier-Karte kein Lösch-Button vorhanden ist, einen ergänzen
+        state.competitions.forEach(comp => {
+            if (document.getElementById('forcedDelCompBtn_' + comp.id)) return;
+            // Prüfen, ob schon ein Delete-Button für diese comp.id existiert
+            const existingDel = tab.querySelector('button[onclick*="' + comp.id + '"][onclick*="delete"], button[onclick*="' + comp.id + '"][onclick*="remove"]');
+            if (existingDel) return;
+
+            // Passende Karte über den Turniernamen finden
+            const headings = tab.querySelectorAll('h3, h4, b, strong');
+            for (let i = 0; i < headings.length; i++) {
+                if (headings[i].textContent.trim() === comp.name) {
+                    const card = headings[i].closest('.card') || headings[i].parentElement;
+                    if (card) {
+                        const delBtn = document.createElement('button');
+                        delBtn.id = 'forcedDelCompBtn_' + comp.id;
+                        delBtn.type = 'button';
+                        delBtn.className = 'btn btn-red';
+                        delBtn.style.cssText = 'padding:5px 10px;font-size:0.78rem;margin-top:8px;';
+                        delBtn.innerHTML = '🗑️ Turnier entfernen';
+                        delBtn.onclick = function() { removeCompetitionSafely(comp.id); };
+                        card.appendChild(delBtn);
+                        break;
+                    }
+                }
+            }
+        });
+    }
+
+    if (typeof updateAllUI === 'function') {
+        const _origUiForComps = updateAllUI;
+        updateAllUI = function() {
+            _origUiForComps();
+            ensureDeleteButtonsOnCompetitions();
+        };
+    }
+
+    ensureDeleteButtonsOnCompetitions();
 })();
 </script>
 </body>
