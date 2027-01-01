@@ -8791,6 +8791,42 @@ if (typeof updateAllUI === 'function') {
 // ==========================================
 let deferredPwaPrompt = null;
 
+(function attachDynamicPngManifest() {
+    try {
+        const c = document.createElement('canvas');
+        c.width = 512; c.height = 512;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#0b0e14';
+        ctx.fillRect(0, 0, 512, 512);
+        ctx.fillStyle = '#eab308';
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 18;
+        ctx.beginPath();
+        ctx.moveTo(120, 90); ctx.lineTo(392, 90); ctx.lineTo(392, 250);
+        ctx.quadraticCurveTo(392, 355, 256, 435);
+        ctx.quadraticCurveTo(120, 355, 120, 250);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0b0e14';
+        ctx.beginPath(); ctx.arc(256, 240, 68, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(256, 240, 34, 0, Math.PI * 2); ctx.fill();
+
+        const pngUrl = c.toDataURL('image/png');
+        const mf = {
+            name: 'EA FC Managerkarriere – Erweiterungstool',
+            short_name: 'EA FC Manager',
+            start_url: window.location.href.split('#')[0],
+            display: 'standalone',
+            background_color: '#0b0e14',
+            theme_color: '#0b0e14',
+            icons: [{ src: pngUrl, sizes: '512x512', type: 'image/png', purpose: 'any' }]
+        };
+        const blob = new Blob([JSON.stringify(mf)], { type: 'application/json' });
+        const link = document.querySelector('link[rel="manifest"]');
+        if (link) link.href = URL.createObjectURL(blob);
+    } catch (e) {}
+})();
+
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
