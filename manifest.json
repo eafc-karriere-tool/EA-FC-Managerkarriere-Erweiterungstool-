@@ -1,0 +1,17 @@
+{
+  "name": "EA FC Managerkarriere – Erweiterungstool",
+  "short_name": "EA FC Manager",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0e14",
+  "theme_color": "#0b0e14",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='108' fill='%230b0e14'/%3E%3Cpath d='M120 90 H392 V250 C392 355 256 435 256 435 C256 435 120 355 120 250 Z' fill='%23eab308' stroke='%23ffffff' stroke-width='18'/%3E%3Ccircle cx='256' cy='240' r='68' fill='%230b0e14'/%3E%3Cpolygon points='256,192 296,221 281,268 231,268 216,221' fill='%23ffffff'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
