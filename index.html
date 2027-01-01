@@ -871,7 +871,9 @@
 
                         <li><b>Mannschaftsrat:</b> Die 5-stufige Pyramide zeigt Kapitän, Co-Kapitän, bis zu 3 Führungsspieler, normale Kaderspieler und Jugendspieler.</li>
                         <li><b>Transfers und Leihen:</b> Dokumentiere Käufe, Verkäufe, Leihen, ablösefreie Zugänge, Jugendspieler und Vertragsauflösungen.</li>
-                        <li><b>Aufstellung, Taktik &amp; Pflicht-Bestätigung:</b> Wähle Formation, Spielaufbau, Defensiv-Höhe, Spielerrollen und bis zu 5 Auswechslungen und setze ganz oben das <b>Pflicht-Häkchen zur Bestätigung für das aktuelle Spiel</b> (erst danach sind Liga-Spieltags-, Pokal- und Turnier-Buttons freigeschaltet). Verletzte, gesperrte oder vom Arzt geschonte Spieler werden automatisch aus den Dropdown-Menüs ausgeblendet.</li>
+<li><b>Kader-Import (inkl. Foto-OCR) &amp; Spieler-Daten:</b> Lege Spieler mit getrenntem Vor- und Nachnamen an oder nutze im Schnell-Import die <b>Foto-Texterkennung (OCR)</b> für einen zugeschnittenen Screenshot aus EA FC (<i>Teamzentrale → Attribute</i>: Pos, Name, Alter, GES).</li>
+<li><b>Aufstellung, Taktik, Spieltags-Kapitän &amp; Pflicht-Bestätigung:</b> Wähle Formation, Spielaufbau, Defensiv-Höhe, Spielerrollen, Auswechslungen sowie bei Bedarf einen <b>manuellen Spieltags-Kapitän</b> (z. B. wenn der Stammkapitän geschont wird) und setze ganz oben das <b>Pflicht-Häkchen zur Bestätigung für das aktuelle Spiel</b> (erst danach sind Liga-Spieltags-, Pokal- und Turnier-Buttons freigeschaltet).</li>
+
                         <li><b>Trainingslager und Saisonvorbereitung:</b> Organisiere Sommer- und Wintertrainingslager (Fristen: Sommer bis 3. Spieltag, Winter bis 14. Spieltag).</li>
                     </ul>
                 </div>
@@ -919,7 +921,7 @@
                     <p>Hier verwaltest du alle nationalen Pokale, internationalen Wettbewerbe sowie Play-offs oder Meisterrunden.</p>
                     <b>Die wichtigsten Funktionen:</b>
                     <ul>
-                        <li><b>Echte Ligen-Vorlagen &amp; eigene Turniere:</b> Wähle aus den echten Pokal-Formaten für Deutschland, England (FA Cup &amp; EFL Cup), Spanien, Frankreich, Italien, UEFA-Europapokalen (inkl. Ligaphase, Top-8-Direktquali, Play-offs &amp; Hin-/Rückspielen), MLS Playoffs, Meisterrunden oder lege ein freies Turnier an.</li>
+<li><b>Echte Ligen-Vorlagen &amp; eigene Turniere:</b> Wähle aus den echten Pokal-Formaten für Deutschland, England (FA Cup &amp; EFL Cup), Spanien, Frankreich, Italien, UEFA-Europapokalen (inkl. Ligaphase, Top-8-Direktquali, Play-offs &amp; Hin-/Rückspielen), MLS Playoffs, Meisterrunden oder lege ein freies Turnier an. Bereits aktive Turniere einer Saison können nicht doppelt erstellt werden, lassen sich aber jederzeit über <b>„Turnier entfernen“</b> wieder löschen.</li>
                         <li><b>Automatische Pokal-Finanzen:</b> Rundenprämien, Heimspiel-Ticketanteile und Stadion-Betriebskosten werden automatisch passend zu deiner Liga berechnet.</li>
                         <li><b>Schnell-Auswertung &amp; Verlängerung in der Fußzeile:</b> Für jedes aktive Turnier erscheint unten in der Fußzeile ein eigener Button neben dem Liga-Spieltag. Ging ein Pokalspiel über 120 Minuten, hake im Fenster <b>„Verlängerung (120 Min.)“</b> an – alle Spieler, die am Ende auf dem Platz stehen (durchspielende Startelf &amp; eingewechselte Spieler), erhalten automatisch <b>+6 % Zusatzbelastung</b> (1/3 Spielzeit).</li>
                         <li><b>Titel-Bilanz &amp; Archiv:</b> Oben siehst du dauerhaft alle gesammelten Pokaltitel deiner Karriere und kannst zwischen aktueller Saison und vergangenen Saisons umschalten.</li>
@@ -2131,6 +2133,104 @@
                 <button type="button" class="btn btn-gray" style="padding:4px 9px;font-size:0.76rem;" onclick="duplicateCurrentNotePage()" title="Aktuelle Seite duplizieren">📋 Duplizieren</button>
                 <button type="button" class="btn btn-red" style="padding:4px 9px;font-size:0.76rem;" onclick="deleteCurrentNotePage()" title="Aktuelle Seite löschen">🗑️ Löschen</button>
             </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: SPIELER BEARBEITEN / HINZUFÜGEN -->
+<div class="modal-overlay" id="squadModal">
+    <div class="modal-box" style="max-width:480px;">
+        <h2 id="sqModalTitle" style="margin-top:0;color:var(--accent);">Spieler bearbeiten</h2>
+        <input type="hidden" id="sqEditId">
+        <input type="hidden" id="sqName">
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+            <div>
+                <label style="display:block;font-size:0.78rem;color:var(--text-muted);margin-bottom:3px;">Vorname</label>
+                <input type="text" id="sqFirstName" class="input" placeholder="z. B. Max" oninput="if(typeof syncHiddenSqFullName==='function')syncHiddenSqFullName()">
+            </div>
+            <div>
+                <label style="display:block;font-size:0.78rem;color:var(--text-muted);margin-bottom:3px;">Nachname</label>
+                <input type="text" id="sqLastName" class="input" placeholder="z. B. Mustermann" oninput="if(typeof syncHiddenSqFullName==='function')syncHiddenSqFullName()">
+            </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px;">
+            <div>
+                <label style="display:block;font-size:0.78rem;color:var(--text-muted);margin-bottom:3px;">Position</label>
+                <select id="sqPos" class="input">
+                    <option value="TW">TW</option>
+                    <option value="IV">IV</option>
+                    <option value="LV">LV</option>
+                    <option value="RV">RV</option>
+                    <option value="LAV">LAV</option>
+                    <option value="RAV">RAV</option>
+                    <option value="ZDM">ZDM</option>
+                    <option value="ZM">ZM</option>
+                    <option value="ZOM">ZOM</option>
+                    <option value="LM">LM</option>
+                    <option value="RM">RM</option>
+                    <option value="LF">LF</option>
+                    <option value="RF">RF</option>
+                    <option value="MS">MS</option>
+                    <option value="ST">ST</option>
+                </select>
+            </div>
+            <div>
+                <label style="display:block;font-size:0.78rem;color:var(--text-muted);margin-bottom:3px;">Gesamtstärke</label>
+                <input type="number" id="sqRating" class="input" min="40" max="99" value="68">
+            </div>
+            <div>
+                <label style="display:block;font-size:0.78rem;color:var(--text-muted);margin-bottom:3px;">Alter</label>
+                <input type="number" id="sqAge" class="input" min="15" max="45" value="23">
+            </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+            <div>
+                <label style="display:block;font-size:0.78rem;color:var(--text-muted);margin-bottom:3px;">Einsätze (Karriere)</label>
+                <input type="number" id="sqApps" class="input" min="0" value="0">
+            </div>
+            <div>
+                <label style="display:block;font-size:0.78rem;color:var(--text-muted);margin-bottom:3px;">Mannschaftsrat / Hierarchie</label>
+                <select id="sqHierarchy" class="input">
+                    <option value="captain">Kapitän</option>
+                    <option value="vice">Vizekapitän</option>
+                    <option value="council">Mannschaftsrat</option>
+                    <option value="regular">Stamm / Normal</option>
+                    <option value="talent">Nachwuchstalent</option>
+                </select>
+            </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+            <div>
+                <label style="display:block;font-size:0.78rem;color:var(--text-muted);margin-bottom:3px;">Kaderrolle</label>
+                <select id="sqRole" class="input">
+                    <option value="Unverzichtbar">Unverzichtbar</option>
+                    <option value="Wichtig">Wichtig</option>
+                    <option value="Rotation">Rotation</option>
+                    <option value="Sporadisch">Sporadisch</option>
+                    <option value="Perspektivspieler">Perspektivspieler</option>
+                </select>
+            </div>
+            <div>
+                <label style="display:block;font-size:0.78rem;color:var(--text-muted);margin-bottom:3px;">Transferliste</label>
+                <select id="sqTransferList" class="input">
+                    <option value="Nein">Nein</option>
+                    <option value="Ja">Ja</option>
+                </select>
+            </div>
+        </div>
+
+        <div style="margin-bottom:12px;">
+            <label style="display:block;font-size:0.78rem;color:var(--text-muted);margin-bottom:3px;">Spielerfoto hochladen (optional)</label>
+            <input type="file" id="sqPhotoFile" accept="image/*" class="input" style="padding:5px;">
+        </div>
+
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+            <button type="button" class="btn btn-gray" onclick="closeModal('squadModal')">Abbrechen</button>
+            <button type="button" class="btn" onclick="saveSquadPlayer()">Speichern</button>
         </div>
     </div>
 </div>
@@ -4287,15 +4387,26 @@ function resetCompleteGame() {
 // ==========================================
 function openSquadModal(playerId) {
     const modal = document.getElementById('squadModal');
-    const title = document.getElementById('sqModalTitle');
+    if (!modal) return;
+    const title = document.getElementById('sqModalTitle') || modal.querySelector('h2, h3');
     const editInp = document.getElementById('sqEditId');
+    const nameInp = document.getElementById('sqName');
+    const fInp = document.getElementById('sqFirstName');
+    const lInp = document.getElementById('sqLastName');
 
     if (playerId) {
-        const p = state.squad.find(x => x.id === playerId);
+        const p = state.squad.find(x => String(x.id) === String(playerId));
         if (!p) return;
-        title.textContent = 'Spieler bearbeiten: ' + p.name;
-        editInp.value = p.id;
-        document.getElementById('sqName').value = p.name;
+        if (title) title.textContent = 'Spieler bearbeiten: ' + p.name;
+        if (editInp) editInp.value = p.id;
+        if (nameInp) nameInp.value = p.name || '';
+        if (fInp && lInp) {
+            const sp = (p.firstName !== undefined || p.lastName !== undefined)
+                ? { firstName: p.firstName || '', lastName: p.lastName || '' }
+                : (typeof splitPlayerFullName === 'function' ? splitPlayerFullName(p.name) : { firstName: '', lastName: p.name || '' });
+            fInp.value = sp.firstName;
+            lInp.value = sp.lastName;
+        }
         document.getElementById('sqPos').value = p.pos;
         document.getElementById('sqRating').value = p.rating;
         document.getElementById('sqAge').value = p.age;
@@ -4304,9 +4415,11 @@ function openSquadModal(playerId) {
         document.getElementById('sqRole').value = p.role || 'Wichtig';
         document.getElementById('sqTransferList').value = p.transferList || 'Nein';
     } else {
-        title.textContent = 'Spieler zum Kader hinzufügen';
-        editInp.value = '';
-        document.getElementById('sqName').value = '';
+        if (title) title.textContent = 'Spieler zum Kader hinzufügen';
+        if (editInp) editInp.value = '';
+        if (nameInp) nameInp.value = '';
+        if (fInp) fInp.value = '';
+        if (lInp) lInp.value = '';
         document.getElementById('sqPos').value = 'ZM';
         document.getElementById('sqRating').value = 68;
         document.getElementById('sqAge').value = 23;
@@ -4315,7 +4428,8 @@ function openSquadModal(playerId) {
         document.getElementById('sqRole').value = 'Wichtig';
         document.getElementById('sqTransferList').value = 'Nein';
     }
-    document.getElementById('sqPhotoFile').value = '';
+    const photoInp = document.getElementById('sqPhotoFile');
+    if (photoInp) photoInp.value = '';
     modal.style.display = 'flex';
 }
 
@@ -9230,10 +9344,28 @@ function extractSquadTextFromImage(inp) {
         if (oldInp) oldInp.value = [f, l].filter(Boolean).join(' ');
     };
 
-    // Original-openSquadModal sicher umhüllen, damit das Fenster IMMER öffnet
+    // Original-openSquadModal sicher umhüllen & fehlende Titel-ID automatisch ergänzen
     if (typeof window.openSquadModal === 'function') {
         const _origOpenSquadModal = window.openSquadModal;
         window.openSquadModal = function(playerId) {
+            if (!document.getElementById('sqModalTitle')) {
+                const modal = document.getElementById('squadModal');
+                const heading = modal ? modal.querySelector('h2, h3, .modal-title') : null;
+                if (heading) {
+                    heading.id = 'sqModalTitle';
+                } else {
+                    const dummyH2 = document.createElement('h2');
+                    dummyH2.id = 'sqModalTitle';
+                    dummyH2.style.cssText = 'margin-top:0;color:var(--accent);';
+                    if (modal) {
+                        const box = modal.querySelector('.modal-box') || modal;
+                        box.insertBefore(dummyH2, box.firstChild);
+                    } else {
+                        dummyH2.style.display = 'none';
+                        document.body.appendChild(dummyH2);
+                    }
+                }
+            }
             ensureSplitNameInputsInModal();
             _origOpenSquadModal.apply(this, arguments);
             try {
@@ -9314,41 +9446,19 @@ function extractSquadTextFromImage(inp) {
 // ETAPPE 3: DROPDOWN-NAMEN (NUR V. NACHNAME), ABSTÄNDE & KAPITÄNS-C
 // ==========================================
 (function initTacticsFormattingAndMatchCaptain() {
-    // 1) CSS für saubere Schrift, breitere Kästchen & mehr Abstand zwischen den Reihen auf dem Spielfeld
     if (!document.getElementById('tacticsBiggerFontCss')) {
         const st = document.createElement('style');
         st.id = 'tacticsBiggerFontCss';
         st.textContent =
             '#sub-taktik select, #squad-sub-taktik select, .pitch-slot select, .lineup-select, #matchCaptainSelect {' +
-                'font-size: 0.83rem !important;' +
-                'font-weight: 600 !important;' +
-                'padding: 5px 7px !important;' +
-                'line-height: 1.25 !important;' +
-                'width: 100% !important;' +
-                'max-width: 100% !important;' +
-                'box-sizing: border-box !important;' +
-            '}' +
-            '.pitch-slot, [data-slot], .pitch-card {' +
-                'min-width: 156px !important;' +
-                'width: 162px !important;' +
-                'max-width: 175px !important;' +
-                'padding: 4px 5px !important;' +
-                'position: relative !important;' +
-            '}' +
-            '.pitch-container, #pitchContainer, .tactics-pitch {' +
-                'min-height: 760px !important;' +
-                'padding-top: 18px !important;' +
-                'padding-bottom: 24px !important;' +
-            '}' +
-            '.pitch-slot .slot-player-name, .pitch-player-label {' +
                 'font-size: 0.82rem !important;' +
-                'font-weight: 700 !important;' +
-                'white-space: nowrap !important;' +
-            '}';
+                'font-weight: 600 !important;' +
+                'padding: 4px 6px !important;' +
+                'line-height: 1.2 !important;' +
+            '}' +
         document.head.appendChild(st);
     }
 
-    // Hilfsfunktion: Formatiert "Vorname Nachname" zu "V. Nachname"
     window.formatShortInitialName = function(p) {
         if (!p) return '';
         let f = (p.firstName || '').trim();
@@ -9366,7 +9476,6 @@ function extractSquadTextFromImage(inp) {
         return l || f || p.name || '';
     };
 
-    // Aktuellen Kapitän bestimmen (manueller Spieltags-Kapitän hat Vorrang)
     window.getEffectiveMatchCaptainId = function() {
         if (!state || !state.tactics || !Array.isArray(state.squad)) return null;
         const xi = Array.isArray(state.tactics.startingXI) ? state.tactics.startingXI.filter(Boolean) : [];
@@ -9396,7 +9505,6 @@ function extractSquadTextFromImage(inp) {
             state.tactics.matchCaptainId = effectiveCapId;
         }
 
-        // Kapitäns-Auswahlleiste oben im Taktik-Bereich
         let capBar = document.getElementById('manualMatchCaptainBar');
         if (!capBar) {
             capBar = document.createElement('div');
@@ -9437,7 +9545,6 @@ function extractSquadTextFromImage(inp) {
         const playerMapById = new Map();
         state.squad.forEach(p => playerMapById.set(String(p.id), p));
 
-        // 1) In den Spieler-Dropdowns NUR noch "V. Nachname" anzeigen (ohne POS und ohne GES)
         tacticsSub.querySelectorAll('select').forEach(sel => {
             if (sel.id === 'matchCaptainSelect') return;
             Array.from(sel.options).forEach(opt => {
@@ -9450,7 +9557,6 @@ function extractSquadTextFromImage(inp) {
             });
         });
 
-        // 2) Alle alten C / © Abzeichen und gelben Rahmen entfernen & ein sauberes goldenes C-Abzeichen nur am gewählten Kapitän setzen
         tacticsSub.querySelectorAll('.pitch-slot, [data-slot], .pitch-card').forEach(slot => {
             slot.style.boxShadow = '';
             const oldCustomBadge = slot.querySelector('.manual-captain-c-badge');
@@ -9467,80 +9573,6 @@ function extractSquadTextFromImage(inp) {
                 }
             });
 
-            const sel = slot.querySelector('select');
-            if (!sel) return;
-            const p = playerMapById.get(String(sel.value || ''));
-            if (p && p.id === effectiveCapId) {
-                const cBadge = document.createElement('span');
-                cBadge.className = 'manual-captain-c-badge';
-                cBadge.textContent = 'C';
-                cBadge.title = 'Spieltags-Kapitän';
-                cBadge.style.cssText = 'position:absolute;top:4px;right:24px;width:20px;height:20px;border-radius:50%;background:#eab308;color:#0b0e14;font-weight:900;font-size:0.76rem;display:flex;align-items:center;justify-content:center;border:1.5px solid #0b0e14;box-shadow:0 2px 6px rgba(0,0,0,0.7);z-index:5;pointer-events:none;';
-                slot.appendChild(cBadge);
-            }
-        });
-    }
-
-    if (typeof updateAllUI === 'function') {
-        const _origUiForCaptain = updateAllUI;
-        updateAllUI = function() {
-            _origUiForCaptain();
-            enhanceTacticsDropdownsAndCaptain();
-        };
-    }
-
-    enhanceTacticsDropdownsAndCaptain();
-})();
-
-        capBar.innerHTML =
-            '<div style="display:flex;align-items:center;gap:8px;">' +
-                '<span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#eab308;color:#0b0e14;font-weight:900;font-size:0.9rem;">©</span>' +
-                '<div>' +
-                    '<div style="font-size:0.86rem;font-weight:800;color:#fde047;">Spieltags-Kapitän (Manuelle Zuweisung)</div>' +
-                    '<div style="font-size:0.74rem;color:#94a3b8;">Wähle den Kapitän für das aktuelle Spiel (z. B. wenn der Stammkapitän geschont wird).</div>' +
-                '</div>' +
-            '</div>' +
-            '<select id="matchCaptainSelect" class="input" style="max-width:290px;border-color:#eab308;" onchange="setManualMatchCaptain(this.value)">' +
-                optionsHtml +
-            '</select>';
-
-        // Alle Spieler-Dropdowns im Taktik-Tab auf "POS · V. Nachname (GES)" umformatieren
-        const playerMapById = new Map();
-        const playerMapByFullName = new Map();
-        state.squad.forEach(p => {
-            playerMapById.set(String(p.id), p);
-            if (p.name) playerMapByFullName.set(p.name.trim(), p);
-        });
-
-        tacticsSub.querySelectorAll('select').forEach(sel => {
-            if (sel.id === 'matchCaptainSelect') return;
-            Array.from(sel.options).forEach(opt => {
-                const val = String(opt.value || '').trim();
-                if (!val) return;
-                const p = playerMapById.get(val);
-                if (p) {
-                    const shortName = formatShortInitialName(p);
-                    const capBadge = (p.id === effectiveCapId) ? ' ©' : '';
-                    const isSubOut = opt.textContent.includes('→') || sel.id.toLowerCase().includes('out');
-                    opt.textContent = p.pos + ' · ' + shortName + ' (' + p.rating + ')' + capBadge;
-                }
-            });
-        });
-
-        // 1) Alle automatischen © / [C] Abzeichen auf dem Spielfeld zuerst bereinigen
-        tacticsSub.querySelectorAll('.pitch-slot, [data-slot], .pitch-card').forEach(slot => {
-            slot.querySelectorAll('span, div, b, small').forEach(el => {
-                if (el.children.length === 0) {
-                    const txt = el.textContent.trim();
-                    if (txt === '©' || txt === 'C' || txt === '[C]' || txt === '(C)') {
-                        el.remove();
-                    }
-                }
-            });
-        });
-
-        // 2) Namen & Kapitäns-Abzeichen auf den Spielfeld-Karten exakt nach effectiveCapId setzen
-        tacticsSub.querySelectorAll('.pitch-slot, [data-slot], .pitch-card').forEach(slot => {
             const sel = slot.querySelector('select');
             if (!sel) return;
             const p = playerMapById.get(String(sel.value || ''));
