@@ -8855,16 +8855,36 @@ function triggerPwaAppInstall() {
 // DAUERHAFTES COPYRIGHT IN DER FUSSZEILE (ALLE SEITEN)
 // ==========================================
 (function attachGlobalFooterCopyright() {
-    const footerEl = document.querySelector('#matchdayFooter, .footer-bar, footer, [style*="position:fixed"][style*="bottom:0"], [style*="position: fixed"][style*="bottom: 0"]');
-    if (!footerEl) return;
+    if (document.getElementById('globalFooterCopyrightBar')) return;
+
+    // Feste Fußzeile über den Spieltag-Button ("submitMatchday") finden
+    const mdBtn = document.querySelector('button[onclick*="submitMatchday"]');
+    let footerEl = null;
+    if (mdBtn) {
+        let cur = mdBtn.parentElement;
+        while (cur && cur !== document.body) {
+            const st = window.getComputedStyle(cur);
+            if (st.position === 'fixed' && st.bottom === '0px') {
+                footerEl = cur;
+                break;
+            }
+            cur = cur.parentElement;
+        }
+    }
 
     const copyBar = document.createElement('div');
+    copyBar.id = 'globalFooterCopyrightBar';
     copyBar.style.cssText = 'width:100%;text-align:center;font-size:0.71rem;color:#94a3b8;padding-top:4px;margin-top:4px;border-top:1px solid rgba(255,255,255,0.08);letter-spacing:0.3px;';
     copyBar.innerHTML = '© 2027 <b style="color:#cbd5e1;">eafc-karriere-tool</b> · Alle Rechte vorbehalten · Kopieren oder Weiterverbreiten des Quellcodes untersagt.';
 
-    // Sicherstellen, dass die Fußzeile die Copyright-Zeile sauber darunter stapelt
-    footerEl.style.flexWrap = 'wrap';
-    footerEl.appendChild(copyBar);
+    if (footerEl) {
+        footerEl.style.flexWrap = 'wrap';
+        footerEl.appendChild(copyBar);
+    } else {
+        // Fallback direkt ans Seitenende vor der Fußzeile
+        copyBar.style.padding = '12px 8px 95px 8px';
+        document.body.appendChild(copyBar);
+    }
 })();
 </script>
 </body>
