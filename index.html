@@ -386,25 +386,27 @@
             border: 1px solid #eab308;
         }
 
-/* 6-Stufige Mannschaftsrat-Pyramide (Leere Spitze + 5 Spielerstufen) */
+/* Durchgehende kerzengerade Trapez-Pyramide (keine abgeschnittenen Karten) */
         .hier-pyramid-wrap {
             display: flex;
             flex-direction: column;
             align-items: stretch;
             gap: 4px;
             width: 100%;
-            max-width: 1280px;
+            max-width: 1260px;
             margin: 0 auto;
             background: var(--border);
-            clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+            clip-path: polygon(31% 0%, 69% 0%, 100% 100%, 0% 100%);
             padding: 3px;
             box-sizing: border-box;
+        }
+        .hier-tier.pyr-0 {
+            display: none;
         }
         .hier-tier {
             position: relative;
             background: linear-gradient(180deg, #161e2e, #0b0e14);
             border-top: 2px solid var(--border);
-            padding: 10px 26%;
             text-align: center;
             box-sizing: border-box;
             display: flex;
@@ -412,55 +414,49 @@
             align-items: center;
             justify-content: center;
         }
-        .hier-tier.pyr-0 {
-            border-top: none;
-            padding: 108px 45% 8px 45%;
-            background: linear-gradient(180deg, #1e293b, #0f172a);
-        }
         .hier-tier.pyr-1 {
-            border-top-color: #eab308;
-            padding: 10px 35%;
+            border-top: none;
+            padding: 14px 33%;
             background: linear-gradient(180deg, #272009, #111622);
         }
         .hier-tier.pyr-2 {
             border-top-color: #fbbf24;
-            padding: 10px 38%;
+            padding: 12px 29%;
         }
         .hier-tier.pyr-3 {
             border-top-color: var(--accent);
-            padding: 10px 33%;
+            padding: 12px 24%;
         }
         .hier-tier.pyr-4 {
             border-top-color: #38bdf8;
-            padding: 10px 25%;
+            padding: 12px 16%;
         }
         .hier-tier.pyr-5 {
             border-top-color: #10b981;
-            padding: 10px 15% 18px 15%;
+            padding: 12px 8% 18px 8%;
         }
         .hier-cards {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 6px;
+            gap: 8px;
             width: 100%;
+            margin-top: 6px;
         }
-        @media (max-width: 760px) {
+        @media (max-width: 900px) {
             .hier-pyramid-wrap {
                 clip-path: none;
                 background: transparent;
                 padding: 0;
                 gap: 8px;
             }
-            .hier-tier, .hier-tier.pyr-0, .hier-tier.pyr-1, .hier-tier.pyr-2, .hier-tier.pyr-3, .hier-tier.pyr-4, .hier-tier.pyr-5 {
-                clip-path: none;
+            .hier-tier, .hier-tier.pyr-1, .hier-tier.pyr-2, .hier-tier.pyr-3, .hier-tier.pyr-4, .hier-tier.pyr-5 {
                 border: 1px solid var(--border);
                 border-radius: 10px;
                 padding: 11px 12px;
             }
         }
 
-        }
         .hier-cards {
             display: flex;
             flex-wrap: wrap;
@@ -599,135 +595,46 @@
             margin-top: 6px;
         }
 
-        /* Stadion 30-Blöcke Oval-Layout */
+/* Stadion 30-Blöcke 360°-Achteck-Arena (Anstoss / FM Vogelperspektive) */
         .stadium-oval-wrap {
-            background: radial-gradient(circle at center, #0f172a, #06090f);
-            border: 1px solid #334155;
+            background: radial-gradient(ellipse at center, #111927 0%, #060911 75%, #030508 100%);
+            border: 2px solid #334155;
             border-radius: 26px;
             padding: 14px;
-            overflow-x: auto;
-        }
-        .stadium-arena {
+            box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.85), 0 10px 30px rgba(0, 0, 0, 0.5);
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 8px;
-            min-width: 720px;
         }
-        .st-band-row {
-            display: flex;
-            align-items: stretch;
-            justify-content: center;
-            gap: 8px;
+        .st-svg-stage {
             width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
         }
-        .st-tier-row {
-            display: grid;
-            grid-template-columns: repeat(3, 128px);
-            gap: 6px;
-            justify-content: center;
-        }
-        .st-side-col {
-            display: flex;
-            flex-direction: row;
-            gap: 6px;
-            align-items: center;
-        }
-        .st-side-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            width: 102px;
-        }
-        .st-corner-box {
-            width: 120px;
-            background: rgba(30, 41, 59, 0.45);
-            border: 1px dashed #334155;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #64748b;
-            font-size: 0.68rem;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            text-align: center;
-            padding: 4px;
-        }
-        .st-block {
-            border-radius: 7px;
-            padding: 6px 5px;
-            text-align: center;
+        .st-poly-block {
             cursor: pointer;
-            transition: transform 0.15s, box-shadow 0.15s;
-            border: 2px solid transparent;
-            user-select: none;
+            transition: filter 0.16s ease, opacity 0.16s ease;
         }
-        .st-block:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
-        .st-block.is-selected { border-color: #ffffff; box-shadow: 0 0 0 2px var(--accent); }
-        .st-block.type-steh { background: #1e293b; color: #e2e8f0; border-color: #475569; }
-        .st-block.type-sitz { background: #0c4a6e; color: #e0f2fe; border-color: #0284c7; }
-        .st-block.type-vip { background: #713f12; color: #fef08a; border-color: #eab308; }
-        .st-block.is-building { background: #4c1d95 !important; border-color: #c084fc !important; color: #f3e8ff !important; }
-        .st-b-num { font-weight: 800; font-size: 0.76rem; }
-        .st-b-info { font-size: 0.67rem; margin-top: 2px; opacity: 0.92; }
-
-        .st-pitch-center {
-            width: 396px;
-            min-height: 225px;
-            background: repeating-linear-gradient(90deg, #15803d, #15803d 28px, #16a34a 28px, #16a34a 56px);
-            border: 3px solid #ffffff;
-            border-radius: 12px;
-            position: relative;
+        .st-poly-block:hover {
+            filter: brightness(1.24) drop-shadow(0 0 6px rgba(255, 255, 255, 0.45));
+        }
+        .st-legend-bar {
             display: flex;
-            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
             justify-content: center;
-            box-shadow: inset 0 0 20px rgba(0,0,0,0.45);
+            margin-top: 10px;
+            font-size: 0.76rem;
+            color: #cbd5e1;
         }
-        .st-pitch-center::before {
-            content: "";
-            position: absolute;
-            top: 0; bottom: 0; left: 50%;
-            width: 2px;
-            background: rgba(255,255,255,0.65);
+        .st-legend-dot {
+            display: inline-block;
+            width: 11px;
+            height: 11px;
+            border-radius: 3px;
+            margin-right: 5px;
+            vertical-align: middle;
         }
-        .st-pitch-center::after {
-            content: "";
-            position: absolute;
-            top: 50%; left: 50%;
-            width: 76px; height: 76px;
-            border: 2px solid rgba(255,255,255,0.65);
-            border-radius: 50%;
-            transform: translate(-50%, -50%);
-        }
-        .st-cap-table {
-            position: relative;
-            z-index: 3;
-            background: rgba(11, 14, 20, 0.92);
-            border: 2px solid var(--club-primary);
-            border-radius: 10px;
-            padding: 12px 16px;
-            min-width: 230px;
-            text-align: center;
-            box-shadow: 0 6px 18px rgba(0,0,0,0.65);
-        }
-        .st-cap-row {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.84rem;
-            padding: 3px 0;
-            border-bottom: 1px solid #1e2533;
-        }
-        .st-cap-total {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.96rem;
-            font-weight: 800;
-            color: var(--primary);
-            padding-top: 6px;
-            margin-top: 3px;
-        }
-
-        .stars { color: #fbbf24; letter-spacing: 1px; font-size: 0.95rem; }
 
         /* Modals */
         .modal-overlay {
@@ -852,7 +759,8 @@
                     <b>Die wichtigsten Funktionen:</b>
                     <ul>
                         <li><b>Managerprofil &amp; Leistungsdaten:</b> Bearbeite deine Daten, verfolge deinen Ruf, die Vorstands-Zufriedenheit, deine Bilanz und die Saison-Formkurve.</li>
-                        <li><b>Saisonziele &amp; Historie:</b> Trage deine Ziele aus EA FC ein, hake erreichte Ziele ab und verfolge deine bisherigen Stationen.</li>
+			<li><b>Saisonziele, Ewige Vereinsrekorde &amp; Historie:</b> Trage deine Ziele aus EA FC ein, verfolge dauerhaft deine <b>Ewigen Vereinsrekorde</b> (Rekordspieler, Rekordtransfers &amp; beste Liga-Platzierungen pro Land) und deine bisherigen Stationen.</li>
+
                         <li><b>Trophäenschrank:</b> Dokumentiert dauerhaft alle gewonnenen Meisterschaften, Pokale und Europapokal-Titel (inkl. Ruf-Bonus).</li>
                         <li><b>Spielstand Speichern / Laden:</b> Exportiere oder importiere deinen kompletten Spielstand (inkl. aller Pokale) als JSON-Datei.</li>
                     </ul>
@@ -864,7 +772,8 @@
                 <div class="guide-body">
                     <p>Hier findest du alle wichtigen Funktionen rund um deine Spieler und die sportliche Planung.</p>
                     <ul>
-                        <li><b>Spielerkader:</b> Lege Spieler mit Position, Stärke, Alter, Vertragsrolle, Hierarchie und Transferfreigaben fest. Über <b>„+ Verletzt / Sperre“</b> trägst du Verletzungen oder Kartensperren ein.</li>
+                        <li><b>Spielerkader, Tiefe-Radar &amp; Jubiläums-Alarm:</b> Prüfe oben im <b>Kader-Besetzungs-Radar</b> (Tor, Abwehr, Mittelfeld, Sturm) deine Tiefe für englische Wochen, verwalte Verletzungen/Sperren über <b>„+ Verletzt / Sperre“</b> und erhalte automatische <b>Jubiläums-Alarme</b> bei 100, 200, 300 und 500 Einsätzen.</li>
+
                         <li><b>Mannschaftsrat:</b> Die 5-stufige Pyramide zeigt Kapitän, Co-Kapitän, bis zu 3 Führungsspieler, normale Kaderspieler und Jugendspieler.</li>
                         <li><b>Transfers und Leihen:</b> Dokumentiere Käufe, Verkäufe, Leihen, ablösefreie Zugänge, Jugendspieler und Vertragsauflösungen.</li>
                         <li><b>Aufstellung und Taktik:</b> Wähle Formation, Spielaufbau, Defensiv-Höhe, Spielerrollen und bis zu 5 Auswechslungen. Verletzte, gesperrte oder vom Arzt geschonte Spieler werden automatisch aus den Dropdown-Menüs ausgeblendet.</li>
@@ -883,6 +792,7 @@
                         <li><b>Scout-Abzugs-Pool:</b> Spielerkäufe und ungedeckte Ausgaben erhöhen den Pool für deinen Jugendscout-Trick in EA FC. Nur Spielerverkaufs-Ablösen oder manuelle Buchungen reduzieren ihn.</li>
                         <li><b>Budget-Überfluss regulieren:</b> Zahle freiwillig Geld aus deinem EA FC Transferbudget ins Betriebs- &amp; Baukonto ein oder nutze die Saisonstart-Budget-Kappung.</li>
                         <li><b>Sponsoren-Verträge:</b> Besetze alle 5 Kategorien (Hauptsponsor, Trikotsponsor, Ausrüster, Exklusiv-Partner, Stadionsponsor) für 1, 2 oder 3 Saisons.</li>
+<li><b>Manuelle Buchungen:</b> Trage nachträgliche Einnahmen oder Ausgaben gezielt entweder auf das <b>Betriebs- &amp; Baukonto</b> (z. B. für Baukosten) oder direkt auf den <b>Scout-Abzugs-Pool</b> ein.</li>
                     </ul>
                 </div>
             </details>
@@ -902,7 +812,7 @@
                 <div class="guide-body">
                     <p>Hier kümmerst du dich um den Ausbau deines Vereins.</p>
                     <ul>
-                        <li><b>Stadion:</b> Verwalte 30 Stadionblöcke bis Stufe 5 (Stehplätze, Sitzplätze, VIP-Logen – max. 90.000 Plätze).</li>
+                        <li><b>Stadion (360°-Arena-Ansicht):</b> Klicke direkt in der interaktiven Achteck-Arena auf einen der 30 Stadionblöcke und baue ihn bis Stufe 5 aus (Stehränge, Schalensitze in Vereinsfarben, Arena-Dach &amp; VIP-Logen – max. 90.000 Plätze).</li>
                         <li><b>Vereinsgelände:</b> Verbessere deine Gebäude und schalte höhere Ausbaustufen frei (Stufe 5 in der 1. Liga mit Europapokal).</li>
                     </ul>
                 </div>
@@ -930,7 +840,7 @@
                     <ul>
                         <li><b>Word-Schnellzugriffsleiste:</b> Formatiere Texte frei mit 10 Schriftarten, Punktgrößen, Fett/Kursiv/Unterstrichen/Durchgestrichen, Text- &amp; Textmarker-Farben, Ausrichtung, Zeilenabständen, Tabellen, Trennlinien und abhakbaren Checkpunkten (offene Punkte werden als Zähler oben am Notizen-Button angezeigt).</li>
                         <li><b>Emoji- &amp; Managerspiel-Symbolbibliothek:</b> Wähle aus 11 Kategorien passende Emojis, Sonderzeichen sowie eigene Vereinswappen, Trikots, Positions-Badges, Taktik-Symbole und Pokale in deinen Vereinsfarben.</li>
-                        <li><b>3 Word-Reiter (Einfügen, Manager &amp; Ansicht):</b> Füge Tabellenzeilen, Infokästen, Screenshots (auch per <b>Strg + V</b>), Spieler-Steckbriefe aus deinem Kader, deine aktuelle Startelf oder Berechnungen aus dem integrierten Mini-Taschenrechner direkt in deine Notiz ein und wähle zwischen 4 Blatt-Hintergründen.</li>
+                        <li><b>3 Word-Reiter (Einfügen, Manager &amp; Ansicht):</b> Füge Tabellenzeilen, Infokästen, Screenshots (auch per <b>Strg + V</b>), <b>Text aus Fotos/Screenshots per OCR-Texterkennung</b>, Spieler-Steckbriefe aus deinem Kader, deine aktuelle Startelf oder Berechnungen aus dem Mini-Taschenrechner direkt in deine Notiz ein und wähle zwischen 4 Blatt-Hintergründen.</li>
                         <li><b>Notiz-Seitenleiste unten:</b> Lege unten am Blattrand beliebig viele eigene Notiz-Seiten an, benenne sie per Doppelklick um, verschiebe oder dupliziere sie – alle Inhalte werden automatisch im Spielstand gespeichert.</li>
                     </ul>
                 </div>
@@ -956,6 +866,25 @@
             <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:14px;">Trage hier deine Vereinsdaten und deine 3 Vereinsfarben ein. Ein Klick auf „Karriere-Daten übernehmen“ aktualisiert deine Farben im gesamten Tool (ohne deinen bestehenden Spielstand zu löschen).</p>
             <div class="grid-3">
                 <div><label class="label">Vereinsname</label><input type="text" id="setupClubName" class="input" value="1. FC Saarbrücken"></div>
+                <div>
+                    <label class="label">Land / Verband</label>
+                    <select id="setupClubCountry" class="select">
+                        <option value="Deutschland" selected>Deutschland</option>
+                        <option value="England">England</option>
+                        <option value="Spanien">Spanien</option>
+                        <option value="Italien">Italien</option>
+                        <option value="Frankreich">Frankreich</option>
+                        <option value="Niederlande">Niederlande</option>
+                        <option value="Portugal">Portugal</option>
+                        <option value="Österreich">Österreich</option>
+                        <option value="Schweiz">Schweiz</option>
+                        <option value="Belgien">Belgien</option>
+                        <option value="Türkei">Türkei</option>
+                        <option value="Schottland">Schottland</option>
+                        <option value="USA / MLS">USA / MLS</option>
+                        <option value="Sonstiges">Sonstiges</option>
+                    </select>
+                </div>
                 <div>
                     <label class="label">Aktuelle Liga</label>
                     <select id="setupLeague" class="select" onchange="onSetupLeagueChange()">
@@ -1102,6 +1031,8 @@
                 <div id="seasonGoalsList"></div>
             </div>
 
+            <div id="clubRecordsContainer" style="margin-top:16px;margin-bottom:16px;"></div>
+
             <div class="card">
                 <h2>Vereinshistorie (Bisherige Stationen)</h2>
                 <div style="overflow-x:auto;">
@@ -1172,6 +1103,7 @@
 
         <!-- 3A: SPIELERKADER (TEAM-ZENTRALE) -->
         <div id="sub-kader" class="sub-content active">
+            <div id="squadDepthRadarContainer" style="margin-bottom:12px;"></div>
             <div class="card">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
                     <h2 style="margin:0;border:none;padding:0;">Team-Zentrale (<span id="squadCount">0</span> Spieler)</h2>
@@ -1829,6 +1761,84 @@
         </div>
     </div>
 </div>
+<!-- MODAL: VEREINSLAND FESTLEGEN (EINMALIG FÜR LAUFENDE SAISONS / WECHSEL) -->
+<div id="clubCountryModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.82);z-index:9998;align-items:center;justify-content:center;padding:16px;">
+    <div class="modal-box" style="max-width:440px;width:100%;background:var(--bg-card);border:1px solid var(--accent);border-radius:12px;padding:18px;">
+        <h2 style="margin:0 0 8px 0;border:none;padding:0;font-size:1.15rem;">🌍 Land / Verband des Vereins festlegen</h2>
+        <p style="font-size:0.84rem;color:#cbd5e1;margin:0 0 12px 0;">
+            Damit deine Liga-Rekorde und Statistiken bei späteren Vereinswechseln sauber getrennt bleiben, wähle bitte das Land für <b id="countryModalClubName" style="color:var(--accent);">deinen Verein</b>:
+        </p>
+        <select id="modalClubCountrySelect" class="select" style="margin-bottom:14px;">
+            <option value="Deutschland" selected>Deutschland</option>
+            <option value="England">England</option>
+            <option value="Spanien">Spanien</option>
+            <option value="Italien">Italien</option>
+            <option value="Frankreich">Frankreich</option>
+            <option value="Niederlande">Niederlande</option>
+            <option value="Portugal">Portugal</option>
+            <option value="Österreich">Österreich</option>
+            <option value="Schweiz">Schweiz</option>
+            <option value="Belgien">Belgien</option>
+            <option value="Türkei">Türkei</option>
+            <option value="Schottland">Schottland</option>
+            <option value="USA / MLS">USA / MLS</option>
+            <option value="Sonstiges">Sonstiges</option>
+        </select>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+            <button class="btn" onclick="saveClubCountryFromModal()">Land speichern</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: SAISONABSCHLUSS-TABELLE FÜR VEREINSREKORDE -->
+<div id="seasonEndRecordsModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:9998;align-items:center;justify-content:center;padding:16px;">
+    <div class="modal-box" style="max-width:540px;width:100%;background:var(--bg-card);border:1px solid #eab308;border-radius:12px;padding:18px;">
+        <h2 style="margin:0 0 6px 0;border:none;padding:0;font-size:1.15rem;color:#fde047;">🏆 Saisonabschluss &amp; Liga-Bestmarke</h2>
+        <p style="font-size:0.83rem;color:#cbd5e1;margin:0 0 12px 0;">
+            Trage deine Abschlusstabelle für <b id="serClubLeagueLabel" style="color:#fff;"></b> ein. Siege, Unentschieden und Niederlagen wurden bereits aus deinem Saisonverlauf übernommen:
+        </p>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px;">
+            <div>
+                <label class="label">Platz (Pl.) *</label>
+                <input type="number" id="serRankInput" class="input" min="1" max="30" value="1" oninput="recalcSeasonEndPreview()">
+            </div>
+            <div>
+                <label class="label">Siege (S)</label>
+                <input type="number" id="serWinsInput" class="input" readonly style="opacity:0.75;background:#0b0e14;">
+            </div>
+            <div>
+                <label class="label">Unentsch. (U)</label>
+                <input type="number" id="serDrawsInput" class="input" readonly style="opacity:0.75;background:#0b0e14;">
+            </div>
+            <div>
+                <label class="label">Niederl. (N)</label>
+                <input type="number" id="serLossesInput" class="input" readonly style="opacity:0.75;background:#0b0e14;">
+            </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;">
+            <div>
+                <label class="label">Tore (T) *</label>
+                <input type="number" id="serGoalsForInput" class="input" min="0" max="250" value="0" oninput="recalcSeasonEndPreview()">
+            </div>
+            <div>
+                <label class="label">Gegentore (GT) *</label>
+                <input type="number" id="serGoalsAgainstInput" class="input" min="0" max="250" value="0" oninput="recalcSeasonEndPreview()">
+            </div>
+            <div>
+                <label class="label">Tordiff. (TD)</label>
+                <input type="text" id="serGoalDiffPreview" class="input" readonly style="opacity:0.85;background:#0b0e14;font-weight:800;color:#38bdf8;">
+            </div>
+            <div>
+                <label class="label">Punkte (P)</label>
+                <input type="text" id="serPointsPreview" class="input" readonly style="opacity:0.85;background:#0b0e14;font-weight:800;color:#34d399;">
+            </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+            <button class="btn" onclick="confirmSeasonEndAndStartNext()">Saison abschließen &amp; Rekorde prüfen</button>
+        </div>
+    </div>
+</div>
+
 <!-- MODAL: MANAGER VOLLBILD-WORD-NOTIZBUCH -->
 <div id="managerNotesModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(5,8,13,0.92);z-index:9999;align-items:center;justify-content:center;padding:8px;">
     <div id="notesModalContainer" style="width:98vw;height:96vh;display:flex;flex-direction:column;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;box-shadow:0 12px 40px rgba(0,0,0,0.85);">
@@ -1965,6 +1975,12 @@
                     <input type="file" accept="image/*" style="display:none;" onchange="insertNoteImageFile(this)">
                 </label>
                 <span style="font-size:0.72rem;color:var(--text-muted);">(Tipp: Screenshots gehen auch per <b>Strg + V</b>)</span>
+                <span style="width:1px;height:18px;background:var(--border);"></span>
+                <label class="btn btn-warn" style="padding:4px 9px;font-size:0.75rem;cursor:pointer;margin:0;" title="Text automatisch aus einem Foto oder Screenshot auslesen und einfügen">
+                    🔍 Text aus Foto kopieren (OCR)
+                    <input type="file" accept="image/*" style="display:none;" onchange="extractTextFromImageToNote(this)">
+                </label>
+                <span id="noteOcrStatus" style="font-size:0.74rem;color:#fde047;font-weight:700;"></span>
             </div>
 
             <!-- REITER 2: MANAGER & KADER -->
@@ -2596,7 +2612,7 @@ function getPersonAvatarSVG(seedInput, outfitType) {
 
 function getCampLandscapeSVG(scenery) {
     if (scenery === 'alps') {
-        return '<svg viewBox="0 0 360 142" xmlns="http://w3.org">' +
+        return '<svg viewBox="0 0 360 142" preserveAspectRatio="none" style="width:100%;height:100%;display:block;" xmlns="http://w3.org">' +
             '<defs>' +
                 '<linearGradient id="aSky7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#075985"/><stop offset="55%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#e0f2fe"/></linearGradient>' +
                 '<linearGradient id="aGrass7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a"/><stop offset="100%" stop-color="#052e16"/></linearGradient>' +
@@ -2621,7 +2637,7 @@ function getCampLandscapeSVG(scenery) {
             '<polygon points="262,102 271,78 280,102" fill="#065f46"/>' +
             '</svg>';
     } else if (scenery === 'beach') {
-        return '<svg viewBox="0 0 360 142" xmlns="http://w3.org">' +
+        return '<svg viewBox="0 0 360 142" preserveAspectRatio="none" style="width:100%;height:100%;display:block;"' +
             '<defs>' +
                 '<linearGradient id="sSky7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0369a1"/><stop offset="55%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#fef3c7"/></linearGradient>' +
                 '<linearGradient id="sSea7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient>' +
@@ -2646,7 +2662,7 @@ function getCampLandscapeSVG(scenery) {
             '<path d="M62,48 Q34,40 20,56 M62,48 Q46,24 26,33 M62,48 Q84,26 98,42 M62,48 Q90,50 94,65" stroke="#15803d" stroke-width="4.2" fill="none" stroke-linecap="round"/>' +
             '</svg>';
     } else if (scenery === 'city') {
-        return '<svg viewBox="0 0 360 142" xmlns="http://w3.org">' +
+        return '<svg viewBox="0 0 360 142" preserveAspectRatio="none" style="width:100%;height:100%;display:block;"' +
             '<defs><linearGradient id="cSky7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#070a12"/><stop offset="55%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient></defs>' +
             '<rect width="360" height="142" fill="url(#cSky7)"/>' +
             '<circle cx="42" cy="22" r="10" fill="#fef9c3" opacity="0.9"/>' +
@@ -2688,7 +2704,7 @@ function getCampLandscapeSVG(scenery) {
             '<ellipse cx="180" cy="121" rx="16" ry="7" fill="none" stroke="#ffffff" stroke-width="1.4"/>' +
             '</svg>';
     } else {
-        return '<svg viewBox="0 0 360 142" xmlns="http://w3.org">' +
+        return '<svg viewBox="0 0 360 142" preserveAspectRatio="none" style="width:100%;height:100%;display:block;"' +
             '<defs><linearGradient id="pSky7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#bae6fd"/></linearGradient></defs>' +
             '<rect width="360" height="142" fill="url(#pSky7)"/>' +
             '<rect x="95" y="36" width="170" height="52" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>' +
@@ -3794,7 +3810,7 @@ function switchTab(tabId, btnEl) {
 }
 
 function switchSubTab(parentTabId, subId, btnEl) {
-    try { localStorage.setItem('eafc_active_sub_tab_' + parentTab, subId); } catch (e) {}
+    try { localStorage.setItem('eafc_active_sub_tab_' + parentTabId, subId); } catch (e) {}
     const parent = document.getElementById('tab-' + parentTabId);
     parent.querySelectorAll('.sub-content').forEach(el => el.classList.remove('active'));
     parent.querySelectorAll('.sub-btn').forEach(el => el.classList.remove('active'));
@@ -6152,7 +6168,8 @@ function updateAllUI() {
                 (hired
                     ? '<div style="display:flex;align-items:center;justify-content:space-between;background:#151a24;padding:8px;border-radius:8px;margin-bottom:8px;">' +
                         '<div style="display:flex;align-items:center;gap:8px;">' +
-                            '<div class="avatar-box avatar-sm">' + getPersonAvatarSVG(hired.seed || hired.name, role.outfit) + '</div>' +
+                            '<div class="avatar-box" style="width:58px !important;height:58px !important;min-width:58px !important;min-height:58px !important;">' + getPersonAvatarSVG(hired.seed || hired.name,
+ role.outfit) + '</div>' +
                             '<div><b>' + hired.name + '</b> <span class="stars">' + getStarsHTML(hired.stars) + '</span>' +
                             '<div style="font-size:0.74rem;color:var(--text-muted);">Jahresgehalt: ' + formatMoney(hired.seasonSalary) + (hired.seasonsLeft ? ' · Vertrag: <b style="color:#fde047;">' + hired.seasonsLeft + ' J.</b>' : '') + '</div></div>' +
                         '</div>' +
@@ -6164,7 +6181,7 @@ function updateAllUI() {
                     const default2YrFee = Math.round(c.signFee * 0.90);
                     return '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;background:#151a24;padding:5px 8px;border-radius:6px;margin-bottom:4px;font-size:0.79rem;">' +
                         '<div style="display:flex;align-items:center;gap:6px;min-width:0;">' +
-                            '<div class="avatar-box avatar-sm" style="width:28px;height:28px;">' + getPersonAvatarSVG(c.seed || c.name, role.outfit) + '</div>' +
+                            '<div class="avatar-box" style="width:58px !important;height:58px !important;min-width:58px !important;min-height:58px !important;">' + getPersonAvatarSVG(c.seed || c.name, role.outfit) + '</div>' +
                             '<div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><b>' + c.name + '</b> <span class="stars" style="font-size:0.78rem;">' + getStarsHTML(c.stars) + '</span><div style="font-size:0.69rem;color:var(--text-muted);">Gehalt: ' + formatMoney(c.seasonSalary) + '/J.</div></div>' +
                         '</div>' +
                         '<div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">' +
@@ -6202,44 +6219,233 @@ function updateAllUI() {
                 : '<span style="color:#34d399;font-weight:700;font-size:0.85rem;">Maximale Ausbaustufe erreicht / im Bau</span>') +
         '</div>';
 
-    const renderBlockTile = (id) => {
-        const b = state.stadium.blocks.find(x => x.id === id);
-        const typeCls = b.level <= 2 ? 'type-steh' : (b.level <= 4 ? 'type-sitz' : 'type-vip');
-        const bldCls = b.buildingUntilMatchday > state.matchday ? 'is-building' : '';
-        const selCls = b.id === selectedStadiumBlockId ? 'is-selected' : '';
-        const seats = [0, 300, 1000, 1800, 2400, 3000][b.level];
-        return '<div class="st-block ' + typeCls + ' ' + bldCls + ' ' + selCls + '" onclick="selectStadiumBlock(' + b.id + ')">' +
-            '<div class="st-b-num">Block #' + b.id + ' (St.' + b.level + ')</div>' +
-            '<div class="st-b-info">' + (b.buildingUntilMatchday > state.matchday ? 'Bau bis ST ' + b.buildingUntilMatchday : seats.toLocaleString('de-DE') + ' Pl.') + '</div>' +
-        '</div>';
-    };
+    // 360°-Achteck-Stadion-Illustration (30 Blöcke in echter Vogelperspektive)
+    document.getElementById('stadiumVisualContainer').innerHTML = (function buildOctagonArenaSVG() {
+        const c1 = (state.colors && state.colors.primary) || '#eab308';
+        const c2 = (state.colors && state.colors.secondary) || '#1e293b';
 
-    document.getElementById('stadiumVisualContainer').innerHTML =
-        '<div class="stadium-arena">' +
-            '<div class="st-band-row"><div class="st-corner-box">NORD-WEST</div><div class="st-tier-row">' + [19,20,21].map(renderBlockTile).join('') + '</div><div class="st-corner-box">NORD-OST</div></div>' +
-            '<div class="st-band-row"><div class="st-corner-box">OBERRANG</div><div class="st-tier-row">' + [13,14,15].map(renderBlockTile).join('') + '</div><div class="st-corner-box">OBERRANG</div></div>' +
-            '<div class="st-band-row"><div class="st-corner-box">UNTERRANG</div><div class="st-tier-row">' + [1,2,3].map(renderBlockTile).join('') + '</div><div class="st-corner-box">UNTERRANG</div></div>' +
-            '<div class="st-band-row">' +
-                '<div class="st-side-col">' +
-                    '<div class="st-side-stack">' + [28,29,30].map(renderBlockTile).join('') + '</div>' +
-                    '<div class="st-side-stack">' + [10,11,12].map(renderBlockTile).join('') + '</div>' +
-                '</div>' +
-                '<div class="st-pitch-center"><div class="st-cap-table">' +
-                    '<div style="font-size:0.75rem;color:var(--accent);font-weight:800;margin-bottom:4px;">STADION-KAPAZITÄT</div>' +
-                    '<div class="st-cap-row"><span>Stehplätze:</span><b>' + stadSum.steh.toLocaleString('de-DE') + '</b></div>' +
-                    '<div class="st-cap-row"><span>Sitzplätze:</span><b>' + stadSum.sitz.toLocaleString('de-DE') + '</b></div>' +
-                    '<div class="st-cap-row"><span>VIP-Logen:</span><b>' + stadSum.vip.toLocaleString('de-DE') + '</b></div>' +
-                    '<div class="st-cap-total"><span>Gesamt:</span><span>' + stadSum.total.toLocaleString('de-DE') + ' / 90.000</span></div>' +
-                '</div></div>' +
-                '<div class="st-side-col">' +
-                    '<div class="st-side-stack">' + [7,8,9].map(renderBlockTile).join('') + '</div>' +
-                    '<div class="st-side-stack">' + [25,26,27].map(renderBlockTile).join('') + '</div>' +
-                '</div>' +
+        // Geometrie der 30 Blöcke exakt auf dem Achteck-Ring (Unterrang, Mittel-/Oberrang Nord & Süd, Ost & West)
+        // Jeder Block hat ein äußeres und inneres Trapez-Polygon (für echte 3D-Tiefenwirkung zum Spielfeld hin!)
+        const blockGeoms = [
+            // --- NORDTRIBÜNE UNTERRANG (Blöcke 1, 2, 3) ---
+            { id: 1,  pts: '250,152 382,152 382,196 266,196', inner: '266,184 382,184 382,196 266,196', lx: 320, ly: 173 },
+            { id: 2,  pts: '384,152 516,152 516,196 384,196', inner: '384,184 516,184 516,196 384,196', lx: 450, ly: 173 },
+            { id: 3,  pts: '518,152 650,152 634,196 518,196', inner: '518,184 634,184 634,196 518,196', lx: 580, ly: 173 },
+
+            // --- NORDTRIBÜNE MITTELRANG (Blöcke 13, 14, 15) ---
+            { id: 13, pts: '232,102 382,102 382,150 250,150', inner: '246,138 382,138 382,150 250,150', lx: 312, ly: 125 },
+            { id: 14, pts: '384,102 516,102 516,150 384,150', inner: '384,138 516,138 516,150 384,150', lx: 450, ly: 125 },
+            { id: 15, pts: '518,102 668,102 650,150 518,150', inner: '518,138 650,138 650,150 518,150', lx: 588, ly: 125 },
+
+            // --- NORDTRIBÜNE OBERRANG (Blöcke 19, 20, 21) ---
+            { id: 19, pts: '214,50 382,50 382,100 232,100',   inner: '228,88 382,88 382,100 232,100',   lx: 304, ly: 74 },
+            { id: 20, pts: '384,50 516,50 516,100 384,100',   inner: '384,88 516,88 516,100 384,100',   lx: 450, ly: 74 },
+            { id: 21, pts: '518,50 686,50 668,100 518,100',   inner: '518,88 668,88 668,100 518,100',   lx: 596, ly: 74 },
+
+            // --- SÜDTRIBÜNE UNTERRANG (Blöcke 4, 5, 6) ---
+            { id: 4,  pts: '266,424 382,424 382,468 250,468', inner: '266,424 382,424 382,436 266,436', lx: 320, ly: 447 },
+            { id: 5,  pts: '384,424 516,424 516,468 384,468', inner: '384,424 516,424 516,436 384,436', lx: 450, ly: 447 },
+            { id: 6,  pts: '518,424 634,424 650,468 518,468', inner: '518,424 634,424 634,436 518,436', lx: 580, ly: 447 },
+
+            // --- SÜDTRIBÜNE MITTELRANG (Blöcke 16, 17, 18) ---
+            { id: 16, pts: '250,470 382,470 382,518 232,518', inner: '250,470 382,470 382,482 246,482', lx: 312, ly: 495 },
+            { id: 17, pts: '384,470 516,470 516,518 384,518', inner: '384,470 516,470 516,482 384,482', lx: 450, ly: 495 },
+            { id: 18, pts: '518,470 650,470 668,518 518,518', inner: '518,470 650,470 654,482 518,482', lx: 588, ly: 495 },
+
+            // --- SÜDTRIBÜNE OBERRANG (Blöcke 22, 23, 24) ---
+            { id: 22, pts: '232,520 382,520 382,570 214,570', inner: '232,520 382,520 382,532 228,532', lx: 304, ly: 546 },
+            { id: 23, pts: '384,520 516,520 516,570 384,570', inner: '384,520 516,520 516,532 384,532', lx: 450, ly: 546 },
+            { id: 24, pts: '518,520 668,520 686,570 518,570', inner: '518,520 668,520 672,532 518,532', lx: 596, ly: 546 },
+
+            // --- WESTTRIBÜNE UNTERRANG (Blöcke 10, 11, 12) ---
+            { id: 10, pts: '146,198 202,216 202,276 146,276', inner: '188,212 202,216 202,276 188,276', lx: 173, ly: 243 },
+            { id: 11, pts: '146,278 202,278 202,342 146,342', inner: '188,278 202,278 202,342 188,342', lx: 173, ly: 310 },
+            { id: 12, pts: '146,344 202,344 202,404 146,422', inner: '188,344 202,344 202,404 188,408', lx: 173, ly: 377 },
+
+            // --- WESTTRIBÜNE OBERRANG (Blöcke 28, 29, 30) ---
+            { id: 28, pts: '84,178 144,198 144,276 84,276',   inner: '130,193 144,198 144,276 130,276', lx: 113, ly: 234 },
+            { id: 29, pts: '84,278 144,278 144,342 84,342',   inner: '130,278 144,278 144,342 130,342', lx: 113, ly: 310 },
+            { id: 30, pts: '84,344 144,344 144,422 84,442',   inner: '130,344 144,344 144,422 130,427', lx: 113, ly: 386 },
+
+            // --- OSTTRIBÜNE UNTERRANG (Blöcke 7, 8, 9) ---
+            { id: 7,  pts: '698,216 754,198 754,276 698,276', inner: '698,216 712,212 712,276 698,276', lx: 727, ly: 243 },
+            { id: 8,  pts: '698,278 754,278 754,342 698,342', inner: '698,278 712,278 712,342 698,342', lx: 727, ly: 310 },
+            { id: 9,  pts: '698,344 754,344 754,422 698,404', inner: '698,344 712,344 712,408 698,404', lx: 727, ly: 377 },
+
+            // --- OSTTRIBÜNE OBERRANG (Blöcke 25, 26, 27) ---
+            { id: 25, pts: '756,198 816,178 816,276 756,276', inner: '756,198 770,193 770,276 756,276', lx: 787, ly: 234 },
+            { id: 26, pts: '756,278 816,278 816,342 756,342', inner: '756,278 770,278 770,342 756,342', lx: 787, ly: 310 },
+            { id: 27, pts: '756,344 816,344 816,442 756,422', inner: '756,344 770,344 770,427 756,422', lx: 787, ly: 386 }
+        ];
+
+        // Geschwungene, geschlossene Eck-Tribünen-Segmente (verbinden alle 4 Tribünen lückenlos zum Achteck!)
+        const cornerPolys = [
+            // Nord-West Ecken (3 Ränge)
+            '202,216 146,198 250,152 266,196',
+            '146,198 84,178 214,50 250,152',
+            // Nord-Ost Ecken
+            '634,196 650,152 754,198 698,216',
+            '650,152 686,50 816,178 754,198',
+            // Süd-West Ecken
+            '146,422 202,404 266,424 250,468',
+            '84,442 146,422 250,468 214,570',
+            // Süd-Ost Ecken
+            '698,404 754,422 650,468 634,424',
+            '754,422 816,442 686,570 650,468'
+        ];
+
+        const cornersSvg = cornerPolys.map((p, i) =>
+            '<polygon points="' + p + '" fill="' + (i % 2 === 0 ? '#1b2838' : '#131d2b') + '" stroke="#334155" stroke-width="1.5"/>'
+        ).join('');
+
+        // Alle 30 interaktiven Blöcke rendern
+        const blocksSvg = blockGeoms.map(g => {
+            const b = state.stadium.blocks.find(x => x.id === g.id) || { id: g.id, level: 1, buildingUntilMatchday: 0 };
+            const isBld = b.buildingUntilMatchday > state.matchday;
+            const isSel = (b.id === selectedStadiumBlockId);
+
+            let fillGrad = 'url(#stGrad1)';
+            let innerFill = '#334155';
+            let strokeCol = isSel ? '#ffffff' : '#475569';
+
+            if (isBld) {
+                fillGrad = 'url(#stGradBuild)';
+                innerFill = '#a855f7';
+                strokeCol = isSel ? '#ffffff' : '#c084fc';
+            } else if (b.level === 2) {
+                fillGrad = 'url(#stGrad2)';
+                innerFill = c1;
+                strokeCol = isSel ? '#ffffff' : '#64748b';
+            } else if (b.level === 3) {
+                fillGrad = 'url(#stGradSitz)';
+                innerFill = c1;
+                strokeCol = isSel ? '#ffffff' : '#0284c7';
+            } else if (b.level === 4) {
+                fillGrad = 'url(#stGradKomfort)';
+                innerFill = '#e2e8f0';
+                strokeCol = isSel ? '#ffffff' : '#38bdf8';
+            } else if (b.level === 5) {
+                fillGrad = 'url(#stGradVip)';
+                innerFill = '#fde047';
+                strokeCol = isSel ? '#ffffff' : '#eab308';
+            }
+
+            const strokeW = isSel ? '3.2' : '1.5';
+            const badgeTxt = isBld ? ('🏗️ #' + b.id) : ('#' + b.id + ' · St.' + b.level);
+
+            // Dach-Reflexion bei Stufe 4 & 5
+            const roofOverlay = (!isBld && b.level >= 4)
+                ? '<polygon points="' + g.pts + '" fill="url(#stRoofSheen)" pointer-events="none"/>'
+                : '';
+
+            // Baugerüst-Schraffur bei Umbau
+            const buildOverlay = isBld
+                ? '<polygon points="' + g.pts + '" fill="url(#stBuildHatch)" pointer-events="none"/>'
+                : '';
+
+            return '<g class="st-poly-block" onclick="selectStadiumBlock(' + b.id + ')">' +
+                '<polygon points="' + g.pts + '" fill="' + fillGrad + '" stroke="' + strokeCol + '" stroke-width="' + strokeW + '"/>' +
+                '<polygon points="' + g.inner + '" fill="' + innerFill + '" opacity="0.88" pointer-events="none"/>' +
+                roofOverlay +
+                buildOverlay +
+                '<rect x="' + (g.lx - 31) + '" y="' + (g.ly - 10) + '" width="62" height="20" rx="5" fill="rgba(6,10,18,0.84)" stroke="' + (isSel ? '#38bdf8' : 'rgba(255,255,255,0.22)') + '" stroke-width="1" pointer-events="none"/>' +
+                '<text x="' + g.lx + '" y="' + (g.ly + 4) + '" text-anchor="middle" fill="' + (isSel ? '#38bdf8' : (b.level === 5 && !isBld ? '#fde047' : '#f8fafc')) + '" font-size="10.5" font-weight="800" font-family="Inter,Arial,sans-serif" pointer-events="none">' + badgeTxt + '</text>' +
+            '</g>';
+        }).join('');
+
+        // Flutlichtmasten in den 4 Stadion-Ecken
+        const floodlightMast = (x, y, angle) =>
+            '<g transform="translate(' + x + ',' + y + ') rotate(' + angle + ')">' +
+                '<polygon points="0,0 135,-42 135,42" fill="url(#stLightBeam)" pointer-events="none"/>' +
+                '<circle cx="0" cy="0" r="14" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>' +
+                '<rect x="-6" y="-11" width="12" height="22" rx="2" fill="#f8fafc" stroke="#334155" stroke-width="1.2"/>' +
+                '<circle cx="0" cy="-6" r="2.2" fill="#fef08a"/><circle cx="0" cy="0" r="2.2" fill="#fef08a"/><circle cx="0" cy="6" r="2.2" fill="#fef08a"/>' +
+            '</g>';
+
+        return '<div class="st-svg-stage">' +
+            '<svg viewBox="0 0 900 620" style="width:100%;height:auto;display:block;border-radius:18px;">' +
+                '<defs>' +
+                    '<radialGradient id="stArenaBg" cx="50%" cy="50%" r="55%">' +
+                        '<stop offset="0%" stop-color="#1e293b"/>' +
+                        '<stop offset="75%" stop-color="#0f172a"/>' +
+                        '<stop offset="100%" stop-color="#060911"/>' +
+                    '</radialGradient>' +
+                    '<linearGradient id="stGrad1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#334155"/><stop offset="100%" stop-color="#1e293b"/></linearGradient>' +
+                    '<linearGradient id="stGrad2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#475569"/><stop offset="100%" stop-color="#273549"/></linearGradient>' +
+                    '<linearGradient id="stGradSitz" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0369a1"/><stop offset="50%" stop-color="' + c1 + '" stop-opacity="0.55"/><stop offset="100%" stop-color="#0c4a6e"/></linearGradient>' +
+                    '<linearGradient id="stGradKomfort" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#075985"/></linearGradient>' +
+                    '<linearGradient id="stGradVip" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#78350f"/><stop offset="50%" stop-color="#b45309"/><stop offset="100%" stop-color="#78350f"/></linearGradient>' +
+                    '<linearGradient id="stGradBuild" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#581c87"/><stop offset="100%" stop-color="#3b0764"/></linearGradient>' +
+                    '<linearGradient id="stRoofSheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0.02"/></linearGradient>' +
+                    '<pattern id="stBuildHatch" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="10" stroke="#facc15" stroke-width="2.5" opacity="0.45"/></pattern>' +
+                    '<pattern id="stGrassStripes" width="44" height="200" patternUnits="userSpaceOnUse">' +
+                        '<rect x="0" y="0" width="22" height="200" fill="#15803d"/>' +
+                        '<rect x="22" y="0" width="22" height="200" fill="#16a34a"/>' +
+                    '</pattern>' +
+                    '<radialGradient id="stLightBeam" cx="0%" cy="50%" r="100%"><stop offset="0%" stop-color="#fef08a" stop-opacity="0.34"/><stop offset="100%" stop-color="#fef08a" stop-opacity="0"/></radialGradient>' +
+                '</defs>' +
+
+                '<!-- ARENA HINTERGRUND & AUSSENFASSADE -->' +
+                '<rect width="900" height="620" rx="22" fill="url(#stArenaBg)"/>' +
+                '<polygon points="206,36 694,36 832,170 832,450 694,584 206,584 68,450 68,170" fill="#0b111e" stroke="#475569" stroke-width="3"/>' +
+
+                '<!-- GESCHLOSSENE ECK-TRIBÜNEN -->' +
+                cornersSvg +
+
+                '<!-- ALLE 30 INTERAKTIVEN STADIONBLÖCKE -->' +
+                blocksSvg +
+
+                '<!-- INNENRAUM, LED-WERBEBANDEN & TRAINERBÄNKE -->' +
+                '<rect x="218" y="204" width="464" height="212" rx="8" fill="#064e3b" stroke="' + c1 + '" stroke-width="3.5"/>' +
+                '<!-- Spielertunnel & Trainerbänke oben -->' +
+                '<rect x="434" y="196" width="32" height="10" fill="#020617" stroke="#94a3b8" stroke-width="1"/>' +
+                '<rect x="355" y="198" width="64" height="6" rx="2" fill="' + c1 + '" stroke="#fff" stroke-width="0.8"/>' +
+                '<rect x="481" y="198" width="64" height="6" rx="2" fill="#334155" stroke="#fff" stroke-width="0.8"/>' +
+
+                '<!-- FUSSBALLFELD MIT RASENSTREIFEN & MARKIERUNGEN -->' +
+                '<rect x="234" y="216" width="432" height="188" fill="url(#stGrassStripes)" stroke="#ffffff" stroke-width="2.2"/>' +
+                '<line x1="450" y1="216" x2="450" y2="404" stroke="#ffffff" stroke-width="2"/>' +
+                '<circle cx="450" cy="310" r="36" fill="none" stroke="#ffffff" stroke-width="2"/>' +
+                '<circle cx="450" cy="310" r="3" fill="#ffffff"/>' +
+                '<!-- Strafraum Links & Rechts + Tore -->' +
+                '<rect x="234" y="256" width="56" height="108" fill="none" stroke="#ffffff" stroke-width="2"/>' +
+                '<rect x="234" y="282" width="20" height="56" fill="none" stroke="#ffffff" stroke-width="1.8"/>' +
+                '<rect x="223" y="294" width="11" height="32" fill="rgba(255,255,255,0.28)" stroke="#ffffff" stroke-width="1.8"/>' +
+                '<rect x="610" y="256" width="56" height="108" fill="none" stroke="#ffffff" stroke-width="2"/>' +
+                '<rect x="646" y="282" width="20" height="56" fill="none" stroke="#ffffff" stroke-width="1.8"/>' +
+                '<rect x="666" y="294" width="11" height="32" fill="rgba(255,255,255,0.28)" stroke="#ffffff" stroke-width="1.8"/>' +
+
+                '<!-- ZENTRALE STADIONKAPAZITÄT DIREKT AUF DEM RASEN (WIE IM MANAGER-KLASSIKER) -->' +
+                '<rect x="332" y="246" width="236" height="128" rx="10" fill="rgba(6, 12, 20, 0.84)" stroke="' + c1 + '" stroke-width="2"/>' +
+                '<text x="450" y="267" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="900" font-family="Inter,Arial,sans-serif" letter-spacing="0.8">STADIONKAPAZITÄT</text>' +
+                '<text x="348" y="288" fill="#e2e8f0" font-size="12.5" font-weight="600" font-family="Inter,Arial,sans-serif">Stehplätze</text>' +
+                '<text x="552" y="288" text-anchor="end" fill="#ffffff" font-size="12.5" font-weight="800" font-family="Inter,Arial,sans-serif">' + stadSum.steh.toLocaleString('de-DE') + '</text>' +
+                '<text x="348" y="308" fill="#e2e8f0" font-size="12.5" font-weight="600" font-family="Inter,Arial,sans-serif">Sitzplätze</text>' +
+                '<text x="552" y="308" text-anchor="end" fill="#ffffff" font-size="12.5" font-weight="800" font-family="Inter,Arial,sans-serif">' + stadSum.sitz.toLocaleString('de-DE') + '</text>' +
+                '<text x="348" y="328" fill="#fde047" font-size="12.5" font-weight="600" font-family="Inter,Arial,sans-serif">VIP-Logen</text>' +
+                '<text x="552" y="328" text-anchor="end" fill="#fde047" font-size="12.5" font-weight="800" font-family="Inter,Arial,sans-serif">' + stadSum.vip.toLocaleString('de-DE') + '</text>' +
+                '<line x1="346" y1="337" x2="554" y2="337" stroke="#64748b" stroke-width="1.2"/>' +
+                '<text x="348" y="357" fill="#34d399" font-size="14" font-weight="900" font-family="Inter,Arial,sans-serif">Gesamt</text>' +
+                '<text x="552" y="357" text-anchor="end" fill="#34d399" font-size="14" font-weight="900" font-family="Inter,Arial,sans-serif">' + stadSum.total.toLocaleString('de-DE') + ' / 90.000</text>' +
+
+                '<!-- 4 FLUTLICHTMASTEN IN DEN ARENA-ECKEN -->' +
+                floodlightMast(78, 66, 36) +
+                floodlightMast(822, 66, 144) +
+                floodlightMast(78, 554, -36) +
+                floodlightMast(822, 554, -144) +
+
+                '<!-- HIMMELSRICHTUNGEN -->' +
+                '<text x="450" y="24" text-anchor="middle" fill="#64748b" font-size="11" font-weight="800" letter-spacing="2">NORDTRIBÜNE</text>' +
+                '<text x="450" y="606" text-anchor="middle" fill="#64748b" font-size="11" font-weight="800" letter-spacing="2">SÜDTRIBÜNE</text>' +
+            '</svg>' +
+            '<div class="st-legend-bar">' +
+                '<span><i class="st-legend-dot" style="background:#334155;border:1px solid #64748b;"></i>St. 1–2: Stehplätze</span>' +
+                '<span><i class="st-legend-dot" style="background:#0284c7;"></i>St. 3–4: Sitzplätze &amp; Arena-Dach</span>' +
+                '<span><i class="st-legend-dot" style="background:#eab308;"></i>St. 5: VIP-Logen</span>' +
+                '<span><i class="st-legend-dot" style="background:#7e22ce;border:1px solid #facc15;"></i>Im Umbau</span>' +
             '</div>' +
-            '<div class="st-band-row"><div class="st-corner-box">UNTERRANG</div><div class="st-tier-row">' + [4,5,6].map(renderBlockTile).join('') + '</div><div class="st-corner-box">UNTERRANG</div></div>' +
-            '<div class="st-band-row"><div class="st-corner-box">MITTELRANG</div><div class="st-tier-row">' + [16,17,18].map(renderBlockTile).join('') + '</div><div class="st-corner-box">MITTELRANG</div></div>' +
-            '<div class="st-band-row"><div class="st-corner-box">SÜD-WEST</div><div class="st-tier-row">' + [22,23,24].map(renderBlockTile).join('') + '</div><div class="st-corner-box">SÜD-OST</div></div>' +
         '</div>';
+    })();
 
     // Infrastruktur-Abteilung
     const deptKey = state.infra.activeDept || 'infra-geschaeftsstelle';
@@ -6356,7 +6562,7 @@ function getCurrentOperatingCosts() {
 // 11. START-INITIALISIERUNG
 // ==========================================
 loadState();
-state.trophies = (state.trophies || []).filter(t => t && t.title && t.title !== 'undefined');
+state.trophies = (state.trophies || []).filter(t => t && t.title && t.title !== 'undefined' && t.season && t.season !== 'undefined' && t.club && t.club !== 'undefined');
 if (Object.keys(state.finances.sponsorOffersByCat || {}).length === 0) {
     generateNewSponsorOffers(false);
 }
@@ -7843,6 +8049,648 @@ updateOpenCheckboxesBadge();
             }
         }
     } catch (e) {}
+})();
+// ==========================================
+// 1. VEREINS-LAND & EWIGE VEREINSREKORDE
+// ==========================================
+function getClubCountry() {
+    if (!state) return 'Deutschland';
+    return state.clubCountry || 'Deutschland';
+}
+
+function getClubRecordKey() {
+    const cName = (state && state.clubName ? state.clubName.trim() : 'Verein');
+    const cCountry = getClubCountry();
+    return cName + '||' + cCountry;
+}
+
+function ensureClubRecordsState() {
+    if (!state) return;
+    if (!state.allClubRecords || typeof state.allClubRecords !== 'object') {
+        state.allClubRecords = {};
+    }
+    const key = getClubRecordKey();
+    if (!state.allClubRecords[key]) {
+        state.allClubRecords[key] = {
+            clubName: state.clubName || 'Verein',
+            country: getClubCountry(),
+            mostApps: null,       // { name, apps, pos }
+            highestBuy: null,     // { name, amount, season }
+            highestSale: null,    // { name, amount, season }
+            bestLeagues: {}       // z.B. { "3. Liga": { rank, w, d, l, gf, ga, gd, pts, season } }
+        };
+    }
+    syncCurrentClubRecordsFromLiveState();
+}
+
+function syncCurrentClubRecordsFromLiveState() {
+    if (!state || !state.allClubRecords) return;
+    const key = getClubRecordKey();
+    const rec = state.allClubRecords[key];
+    if (!rec) return;
+
+    // 1. Rekordspieler aus aktuellem Kader prüfen (bleibt dauerhaft erhalten, auch wenn Spieler später verkauft wird!)
+    (state.squad || []).forEach(p => {
+        const apps = parseInt(p.apps, 10) || 0;
+        if (apps > 0 && (!rec.mostApps || apps > rec.mostApps.apps)) {
+            rec.mostApps = { name: p.name, apps: apps, pos: p.pos || '' };
+        } else if (rec.mostApps && rec.mostApps.name === p.name && apps > rec.mostApps.apps) {
+            rec.mostApps.apps = apps;
+        }
+    });
+
+    // 2. Rekordtransfers aus Transfer-Historie & Kontobuchungen prüfen
+    const curSeason = getSeasonString(state.seasonStartYear || 2025);
+    (state.transfers || []).forEach(t => {
+        const fee = parseInt(t.fee || t.amount, 10) || 0;
+        const pName = t.player || t.name || 'Spieler';
+        const sStr = t.season || curSeason;
+        if (fee <= 0) return;
+        if (t.type === 'in' || t.type === 'buy' || (t.label && t.label.toLowerCase().includes('kauf'))) {
+            if (!rec.highestBuy || fee > rec.highestBuy.amount) {
+                rec.highestBuy = { name: pName, amount: fee, season: sStr };
+            }
+        }
+        if (t.type === 'out' || t.type === 'sell' || (t.label && t.label.toLowerCase().includes('verkauf'))) {
+            if (!rec.highestSale || fee > rec.highestSale.amount) {
+                rec.highestSale = { name: pName, amount: fee, season: sStr };
+            }
+        }
+    });
+
+    // Falls Transfers zusätzlich nur im Finanz-Ledger stehen
+    ((state.finances && state.finances.ledger) || []).forEach(entry => {
+        const amt = parseInt(entry.amount, 10) || 0;
+        if (amt <= 0 || !entry.desc) return;
+        const descLow = entry.desc.toLowerCase();
+        const sStr = (entry.time && entry.time.match(/\d{4}\/\d{2}/)) ? entry.time.match(/\d{4}\/\d{2}/)[0] : curSeason;
+        if (descLow.startsWith('transferkauf:') || descLow.startsWith('neuzugang:')) {
+            const namePart = entry.desc.split(':')[1] ? entry.desc.split(':')[1].trim() : entry.desc;
+            if (!rec.highestBuy || amt > rec.highestBuy.amount) {
+                rec.highestBuy = { name: namePart, amount: amt, season: sStr };
+            }
+        } else if (descLow.startsWith('transferverkauf:') || descLow.startsWith('abgang:')) {
+            const namePart = entry.desc.split(':')[1] ? entry.desc.split(':')[1].trim() : entry.desc;
+            if (!rec.highestSale || amt > rec.highestSale.amount) {
+                rec.highestSale = { name: namePart, amount: amt, season: sStr };
+            }
+        }
+    });
+}
+
+function openClubCountryModal() {
+    const m = document.getElementById('clubCountryModal');
+    const nameEl = document.getElementById('countryModalClubName');
+    const selEl = document.getElementById('modalClubCountrySelect');
+    if (nameEl && state) nameEl.textContent = (state.clubName || 'deinen Verein') + ' (' + (state.league || 'Liga') + ')';
+    if (selEl && state && state.clubCountry) selEl.value = state.clubCountry;
+    if (m) m.style.display = 'flex';
+}
+
+function saveClubCountryFromModal() {
+    const selEl = document.getElementById('modalClubCountrySelect');
+    if (!selEl || !state) return;
+    state.clubCountry = selEl.value || 'Deutschland';
+    const setupSel = document.getElementById('setupClubCountry');
+    if (setupSel) setupSel.value = state.clubCountry;
+    ensureClubRecordsState();
+    saveState();
+    const m = document.getElementById('clubCountryModal');
+    if (m) m.style.display = 'none';
+    updateAllUI();
+}
+
+// Setup-Übernahme um das Land ergänzen
+if (typeof applyCareerSetup === 'function') {
+    const _origSetupWithCountry = applyCareerSetup;
+    applyCareerSetup = function() {
+        const cSel = document.getElementById('setupClubCountry');
+        if (cSel && state) {
+            state.clubCountry = cSel.value || 'Deutschland';
+        }
+        _origSetupWithCountry();
+        ensureClubRecordsState();
+        saveState();
+        renderClubRecordsBox();
+    };
+}
+
+function renderClubRecordsBox() {
+    const box = document.getElementById('clubRecordsContainer');
+    if (!box || !state) return;
+    ensureClubRecordsState();
+    const rec = state.allClubRecords[getClubRecordKey()];
+    const country = getClubCountry();
+
+    const appsHtml = rec.mostApps
+        ? '<b style="color:#fff;font-size:0.95rem;">' + rec.mostApps.name + '</b><div style="font-size:0.78rem;color:#34d399;font-weight:700;">' + rec.mostApps.apps + ' Pflichtspiele (' + rec.mostApps.pos + ')</div>'
+        : '<span style="color:var(--text-muted);font-size:0.8rem;">Noch keine Einsätze erfasst</span>';
+
+    const buyHtml = rec.highestBuy
+        ? '<b style="color:#fff;font-size:0.95rem;">' + rec.highestBuy.name + '</b><div style="font-size:0.78rem;color:#38bdf8;font-weight:700;">' + formatMoney(rec.highestBuy.amount) + ' (' + rec.highestBuy.season + ')</div>'
+        : '<span style="color:var(--text-muted);font-size:0.8rem;">Noch kein Kauf erfasst</span>';
+
+    const saleHtml = rec.highestSale
+        ? '<b style="color:#fff;font-size:0.95rem;">' + rec.highestSale.name + '</b><div style="font-size:0.78rem;color:#fde047;font-weight:700;">' + formatMoney(rec.highestSale.amount) + ' (' + rec.highestSale.season + ')</div>'
+        : '<span style="color:var(--text-muted);font-size:0.8rem;">Noch kein Verkauf erfasst</span>';
+
+    const leagueKeys = Object.keys(rec.bestLeagues || {});
+    const leagueRowsHtml = leagueKeys.length > 0
+        ? '<div class="table-wrap" style="margin-top:8px;"><table><thead><tr>' +
+            '<th>Liga (' + country + ')</th><th>Beste Pl.</th><th>S</th><th>U</th><th>N</th><th>Tore</th><th>TD</th><th>Punkte</th><th>Saison</th>' +
+          '</tr></thead><tbody>' +
+          leagueKeys.map(lg => {
+              const d = rec.bestLeagues[lg];
+              const tdStr = (d.gd >= 0 ? '+' : '') + d.gd;
+              return '<tr>' +
+                  '<td><b>' + lg + '</b></td>' +
+                  '<td><b style="color:#fde047;">' + d.rank + '. Platz</b></td>' +
+                  '<td>' + d.w + '</td><td>' + d.d + '</td><td>' + d.l + '</td>' +
+                  '<td>' + d.gf + ':' + d.ga + '</td>' +
+                  '<td style="color:' + (d.gd >= 0 ? '#34d399' : '#f87171') + ';font-weight:700;">' + tdStr + '</td>' +
+                  '<td><b style="color:#38bdf8;">' + d.pts + ' Pkt.</b></td>' +
+                  '<td style="color:var(--text-muted);">' + d.season + '</td>' +
+              '</tr>';
+          }).join('') +
+          '</tbody></table></div>'
+        : '<div style="font-size:0.8rem;color:var(--text-muted);margin-top:8px;padding:8px;background:#0b0e14;border-radius:6px;">Noch keine abgeschlossene Liga-Saison in <b>' + country + '</b> gespeichert (wird am Saisonende automatisch erfasst).</div>';
+
+    box.innerHTML =
+        '<div class="card" style="border:1px solid #eab308;background:linear-gradient(180deg,#161b26 0%,#0f141e 100%);margin-bottom:0;">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">' +
+                '<h3 style="margin:0;color:#fde047;">🏆 Ewige Vereinsrekorde – ' + (state.clubName || 'Verein') + ' <span style="font-size:0.8rem;color:#38bdf8;">(' + country + ')</span></h3>' +
+                '<button type="button" class="btn btn-gray" style="padding:4px 9px;font-size:0.75rem;" onclick="openClubCountryModal()">🌍 Land ändern (' + country + ')</button>' +
+            '</div>' +
+            '<div class="grid-3" style="margin-bottom:10px;">' +
+                '<div style="background:#0b0e14;border:1px solid var(--border);border-radius:8px;padding:10px;">' +
+                    '<div style="font-size:0.74rem;color:var(--text-muted);margin-bottom:3px;">👑 Rekordspieler (Einsätze)</div>' + appsHtml +
+                '</div>' +
+                '<div style="background:#0b0e14;border:1px solid var(--border);border-radius:8px;padding:10px;">' +
+                    '<div style="font-size:0.74rem;color:var(--text-muted);margin-bottom:3px;">💸 Rekord-Einkauf</div>' + buyHtml +
+                '</div>' +
+                '<div style="background:#0b0e14;border:1px solid var(--border);border-radius:8px;padding:10px;">' +
+                    '<div style="font-size:0.74rem;color:var(--text-muted);margin-bottom:3px;">💰 Rekord-Verkauf</div>' + saleHtml +
+                '</div>' +
+            '</div>' +
+            '<div style="font-size:0.8rem;font-weight:700;color:#cbd5e1;">📊 Beste Liga-Platzierungen (' + country + '):</div>' +
+            leagueRowsHtml +
+        '</div>';
+}
+
+// ==========================================
+// 2. SAISONABSCHLUSS-FENSTER (REKORDE & TOOL-ZIEL)
+// ==========================================
+let _pendingNextSeasonCallback = null;
+
+function openSeasonEndRecordsModal(nextSeasonFn) {
+    _pendingNextSeasonCallback = nextSeasonFn;
+    ensureClubRecordsState();
+
+    // S, U, N automatisch aus dem laufenden Saisonverlauf ermitteln
+    let w = 0, d = 0, l = 0;
+    if (state.manager && typeof state.manager.seasonWins === 'number') {
+        w = state.manager.seasonWins || 0;
+        d = state.manager.seasonDraws || 0;
+        l = state.manager.seasonLosses || 0;
+    } else if (Array.isArray(state.seasonForm)) {
+        state.seasonForm.forEach(res => {
+            if (res === 'S' || res === 'W') w++;
+            else if (res === 'U' || res === 'D') d++;
+            else if (res === 'N' || res === 'L') l++;
+        });
+    }
+
+    document.getElementById('serClubLeagueLabel').textContent =
+        (state.clubName || 'Verein') + ' · ' + getClubCountry() + ' · ' + (state.league || 'Liga') + ' (' + getSeasonString(state.seasonStartYear || 2025) + ')';
+    document.getElementById('serRankInput').value = 1;
+    document.getElementById('serWinsInput').value = w;
+    document.getElementById('serDrawsInput').value = d;
+    document.getElementById('serLossesInput').value = l;
+    document.getElementById('serGoalsForInput').value = 0;
+    document.getElementById('serGoalsAgainstInput').value = 0;
+    recalcSeasonEndPreview();
+
+    const m = document.getElementById('seasonEndRecordsModal');
+    if (m) m.style.display = 'flex';
+}
+
+function recalcSeasonEndPreview() {
+    const w = parseInt(document.getElementById('serWinsInput').value, 10) || 0;
+    const d = parseInt(document.getElementById('serDrawsInput').value, 10) || 0;
+    const gf = parseInt(document.getElementById('serGoalsForInput').value, 10) || 0;
+    const ga = parseInt(document.getElementById('serGoalsAgainstInput').value, 10) || 0;
+    const gd = gf - ga;
+    const pts = (w * 3) + d;
+
+    document.getElementById('serGoalDiffPreview').value = (gd >= 0 ? '+' : '') + gd;
+    document.getElementById('serPointsPreview').value = pts + ' Pkt.';
+}
+
+function confirmSeasonEndAndStartNext() {
+    const rank = Math.max(1, parseInt(document.getElementById('serRankInput').value, 10) || 1);
+    const w = parseInt(document.getElementById('serWinsInput').value, 10) || 0;
+    const d = parseInt(document.getElementById('serDrawsInput').value, 10) || 0;
+    const l = parseInt(document.getElementById('serLossesInput').value, 10) || 0;
+    const gf = Math.max(0, parseInt(document.getElementById('serGoalsForInput').value, 10) || 0);
+    const ga = Math.max(0, parseInt(document.getElementById('serGoalsAgainstInput').value, 10) || 0);
+    const gd = gf - ga;
+    const pts = (w * 3) + d;
+    const seasonStr = getSeasonString(state.seasonStartYear || 2025);
+    const leagueName = state.league || '3. Liga';
+
+    ensureClubRecordsState();
+    const rec = state.allClubRecords[getClubRecordKey()];
+    const prev = rec.bestLeagues[leagueName];
+
+    // Bestwert-Prüfung: Besserer Tabellenplatz ODER bei gleichem Platz mehr Punkte ODER bei gleichen Punkten bessere Tordifferenz
+    const isNewBest = !prev
+        || (rank < prev.rank)
+        || (rank === prev.rank && pts > prev.pts)
+        || (rank === prev.rank && pts === prev.pts && gd > prev.gd);
+
+    if (isNewBest) {
+        rec.bestLeagues[leagueName] = { rank, w, d, l, gf, ga, gd, pts, season: seasonStr };
+    }
+
+    const m = document.getElementById('seasonEndRecordsModal');
+    if (m) m.style.display = 'none';
+
+    // Kader-Tiefe am Saisonende prüfen -> falls Positionen fehlen, automatisch Tool-Ziel für nächste Saison setzen!
+    const missingDepthGoalText = typeof buildMissingSquadDepthGoalText === 'function' ? buildMissingSquadDepthGoalText() : null;
+
+    saveState();
+
+    // Jetzt eigentlichen Saisonwechsel ausführen
+    if (typeof _pendingNextSeasonCallback === 'function') {
+        const fn = _pendingNextSeasonCallback;
+        _pendingNextSeasonCallback = null;
+        fn();
+    }
+
+    // Falls Kader-Tiefe fehlte, nach dem Saisonwechsel direkt als neues Tool-Ziel eintragen
+    if (missingDepthGoalText && state && Array.isArray(state.seasonGoals)) {
+        state.seasonGoals.unshift({
+            id: 'goal_depth_' + Date.now(),
+            text: missingDepthGoalText,
+            done: false,
+            isToolGoal: true
+        });
+        saveState();
+        updateAllUI();
+    }
+
+    if (isNewBest) {
+        alert('🏆 NEUER VEREINSREKORD in der ' + leagueName + ' (' + getClubCountry() + '):\n' + rank + '. Platz mit ' + pts + ' Punkten (' + gf + ':' + ga + ' Tore, TD ' + (gd >= 0 ? '+' : '') + gd + ')!');
+    }
+}
+// ==========================================
+// 3. KADER-TIEFE-RADAR & AUTOMATISCHES SAISON-TOOL-ZIEL
+// ==========================================
+function analyzeSquadDepth() {
+    const squad = (state && state.squad) || [];
+    const counts = { tor: 0, abwehr: 0, mittelfeld: 0, sturm: 0 };
+
+    squad.forEach(p => {
+        const pos = (p.pos || '').toUpperCase().trim();
+        if (pos === 'TW' || pos === 'GK') counts.tor++;
+        else if (['IV', 'LV', 'RV', 'LAV', 'RAV', 'CB', 'LB', 'RB', 'LWB', 'RWB'].includes(pos)) counts.abwehr++;
+        else if (['ZDM', 'ZM', 'ZOM', 'LM', 'RM', 'CDM', 'CM', 'CAM'].includes(pos)) counts.mittelfeld++;
+        else if (['LF', 'RF', 'MS', 'ST', 'LW', 'RW', 'CF'].includes(pos)) counts.sturm++;
+    });
+
+    // Mindestbesetzung für englische Wochen
+    const minReq = { tor: 2, abwehr: 6, mittelfeld: 6, sturm: 4 };
+    const missing = [];
+    if (counts.tor < minReq.tor) missing.push('Tor (' + counts.tor + '/' + minReq.tor + ')');
+    if (counts.abwehr < minReq.abwehr) missing.push('Abwehr (' + counts.abwehr + '/' + minReq.abwehr + ')');
+    if (counts.mittelfeld < minReq.mittelfeld) missing.push('Mittelfeld (' + counts.mittelfeld + '/' + minReq.mittelfeld + ')');
+    if (counts.sturm < minReq.sturm) missing.push('Sturm (' + counts.sturm + '/' + minReq.sturm + ')');
+
+    return { counts, minReq, missing };
+}
+
+function buildMissingSquadDepthGoalText() {
+    const res = analyzeSquadDepth();
+    if (res.missing.length === 0) return null;
+    return 'Kader-Tiefe verstärken (für englische Wochen): ' + res.missing.join(', ') + ' auffüllen';
+}
+
+function renderSquadDepthRadar() {
+    const box = document.getElementById('squadDepthRadarContainer');
+    if (!box || !state) return;
+    const { counts, minReq, missing } = analyzeSquadDepth();
+
+    const pill = (label, cur, min) => {
+        const ok = cur >= min;
+        const col = ok ? '#34d399' : '#f87171';
+        const bg = ok ? 'rgba(52,211,153,0.1)' : 'rgba(248,113,113,0.14)';
+        const brd = ok ? 'rgba(52,211,153,0.35)' : 'rgba(248,113,113,0.45)';
+        return '<div style="background:' + bg + ';border:1px solid ' + brd + ';border-radius:8px;padding:6px 11px;display:flex;align-items:center;gap:6px;font-size:0.81rem;">' +
+            '<span style="color:#cbd5e1;">' + label + ':</span>' +
+            '<b style="color:' + col + ';">' + cur + ' / ' + min + '</b>' +
+            '<span>' + (ok ? '✅' : '⚠️') + '</span>' +
+        '</div>';
+    };
+
+    const warnHtml = missing.length > 0
+        ? '<div style="margin-top:8px;font-size:0.8rem;color:#fca5a5;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.35);padding:6px 10px;border-radius:7px;">' +
+            '⚠️ <b>Tiefe-Warnung für englische Wochen:</b> Zu wenig Spieler im Bereich <b>' + missing.join(', ') + '</b>. (Bleibt dies bis Saisonende bestehen, wird es automatisch als Tool-Ziel für die nächste Saison gesetzt.)' +
+          '</div>'
+        : '<div style="margin-top:6px;font-size:0.78rem;color:#34d399;">✅ Alle Mannschaftsteile sind für englische Wochen ausreichend besetzt.</div>';
+
+    box.innerHTML =
+        '<div style="background:#0f141e;border:1px solid var(--border);border-radius:10px;padding:10px 12px;">' +
+            '<div style="font-size:0.78rem;font-weight:800;color:var(--accent);margin-bottom:7px;letter-spacing:0.4px;">📊 KADER-BESETZUNG &amp; TIEFE-CHECK (ENGLISCHE WOCHEN)</div>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+                pill('🧤 Tor', counts.tor, minReq.tor) +
+                pill('🛡️ Abwehr', counts.abwehr, minReq.abwehr) +
+                pill('⚙️ Mittelfeld', counts.mittelfeld, minReq.mittelfeld) +
+                pill('⚡ Sturm', counts.sturm, minReq.sturm) +
+            '</div>' +
+            warnHtml +
+        '</div>';
+}
+
+// ==========================================
+// 4. LIVE-JUBILÄUMS-ALARM (100 / 200 / 300 / 500 EINSÄTZE)
+// ==========================================
+function checkPlayerAppearanceMilestones(beforeMap) {
+    if (!state || !Array.isArray(state.squad)) return;
+    const milestones = [100, 200, 300, 500];
+    const reached = [];
+
+    state.squad.forEach(p => {
+        const oldApps = beforeMap[p.id] || 0;
+        const newApps = parseInt(p.apps, 10) || 0;
+        milestones.forEach(ms => {
+            if (oldApps < ms && newApps >= ms) {
+                reached.push({ name: p.name, pos: p.pos, apps: ms });
+            }
+        });
+    });
+
+    if (reached.length > 0) {
+        const lines = reached.map(r => '🏅 ' + r.name + ' (' + r.pos + ') hat soeben sein ' + r.apps + '. Pflichtspiel für ' + (state.clubName || 'den Verein') + ' absolviert!');
+        setTimeout(() => {
+            alert('🎉 KLUB-JUBILÄUM!\n\n' + lines.join('\n'));
+        }, 200);
+    }
+}
+
+function getSquadAppsSnapshot() {
+    const map = {};
+    if (state && Array.isArray(state.squad)) {
+        state.squad.forEach(p => { map[p.id] = parseInt(p.apps, 10) || 0; });
+    }
+    return map;
+}
+
+// Liga-Spieltag & Pokal-Auswertung um den Jubiläums-Alarm erweitern
+if (typeof submitMatchday === 'function') {
+    const _origSubmitMdForMilestone = submitMatchday;
+    submitMatchday = function() {
+        const snap = getSquadAppsSnapshot();
+        _origSubmitMdForMilestone();
+        ensureClubRecordsState();
+        saveState();
+        checkPlayerAppearanceMilestones(snap);
+    };
+}
+
+if (typeof submitQuickCupMatch === 'function') {
+    const _origSubmitCupForMilestone = submitQuickCupMatch;
+    submitQuickCupMatch = function() {
+        const snap = getSquadAppsSnapshot();
+        _origSubmitCupForMilestone();
+        ensureClubRecordsState();
+        saveState();
+        checkPlayerAppearanceMilestones(snap);
+    };
+}
+
+// Saisonwechsel abfangen -> zuerst Saisonabschluss-Fenster für Liga-Rekorde & Kader-Tiefe öffnen
+if (typeof startNextSeason === 'function') {
+    const _origStartNextSeasonForRecords = startNextSeason;
+    startNextSeason = function() {
+        openSeasonEndRecordsModal(() => {
+            _origStartNextSeasonForRecords();
+        });
+    };
+}
+
+// ==========================================
+// 5. OCR-TEXTERKENNUNG AUS FOTOS IM NOTIZBUCH
+// ==========================================
+function preprocessImageForOcr(file, callback) {
+    const reader = new FileReader();
+    reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+            const isNarrowList = img.width < 320 && img.height > img.width;
+            const scale = img.width < 500 ? 4.0 : 2.0;
+            const cropLeft = isNarrowList ? Math.round(img.width * 0.115) : 0;
+            const cropRight = isNarrowList ? Math.round(img.width * 0.855) : img.width;
+            const srcW = Math.max(40, cropRight - cropLeft);
+
+            const tmp = document.createElement('canvas');
+            tmp.width = Math.round(srcW * scale);
+            tmp.height = Math.round(img.height * scale);
+            const tctx = tmp.getContext('2d');
+            tctx.imageSmoothingEnabled = true;
+            tctx.imageSmoothingQuality = 'high';
+            tctx.drawImage(img, cropLeft, 0, srcW, img.height, 0, 0, tmp.width, tmp.height);
+
+            const imgData = tctx.getImageData(0, 0, tmp.width, tmp.height);
+            const d = imgData.data;
+
+            let sum = 0;
+            for (let i = 0; i < d.length; i += 16) {
+                sum += Math.max(d[i], d[i + 1], d[i + 2]);
+            }
+            const isDark = (sum / (d.length / 16)) < 140;
+
+            for (let i = 0; i < d.length; i += 4) {
+                let v = isDark
+                    ? Math.max(d[i], d[i + 1], d[i + 2])
+                    : (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
+
+                if (isDark) {
+                    // Hintergrund-Rauschen unter 68 komplett ausblenden, Schrift (70..220) sanft spreizen
+                    if (v < 68) v = 255;
+                    else v = Math.max(0, Math.min(255, Math.round(255 - ((v - 68) / 145) * 255)));
+                }
+                d[i] = d[i + 1] = d[i + 2] = v;
+            }
+            tctx.putImageData(imgData, 0, 0);
+
+            const canvas = document.createElement('canvas');
+            canvas.width = tmp.width + 48;
+            canvas.height = tmp.height + 48;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(tmp, 24, 24);
+            callback(canvas.toDataURL('image/png'));
+        };
+        img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+}
+
+function extractTextFromImageToNote(inp) {
+    if (!inp || !inp.files || !inp.files[0]) return;
+    const file = inp.files[0];
+    const statusEl = document.getElementById('noteOcrStatus');
+    if (statusEl) statusEl.textContent = '⏳ Texterkennung wird geladen...';
+
+    const runOcr = () => {
+        if (statusEl) statusEl.textContent = '🔍 Bild wird optimiert...';
+        preprocessImageForOcr(file, optimizedDataUrl => {
+            window.Tesseract.recognize(optimizedDataUrl, 'deu+eng', {
+                logger: m => {
+                    if (m.status === 'recognizing text' && statusEl) {
+                        const pct = Math.round((m.progress || 0) * 100);
+                        statusEl.textContent = '🔍 Lese Text aus Foto (' + pct + ' %)...';
+                    }
+                }
+            }).then(result => {
+                const rawText = (result && result.data && result.data.text) ? result.data.text.trim() : '';
+                if (!rawText) {
+                    if (statusEl) statusEl.textContent = '⚠️ Kein Text im Bild erkannt.';
+                    return;
+                }
+                const safeHtml = rawText
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/\n/g, '<br>')
+                    .replace(/\s+[xX×]\s*(?=<br>|$)/g, '');
+                const editor = document.getElementById('noteEditorArea');
+                if (editor) {
+                    editor.focus();
+	document.execCommand('insertHTML', false, '<div>' + safeHtml + '</div><p><br></p>');
+                    saveCurrentNoteContent();
+                }
+                if (statusEl) statusEl.textContent = '✅ Text eingefügt!';
+                setTimeout(() => { if (statusEl) statusEl.textContent = ''; }, 4000);
+            }).catch(() => {
+                if (statusEl) statusEl.textContent = '❌ Fehler bei der Texterkennung.';
+            });
+        });
+    };
+
+    if (window.Tesseract) {
+        runOcr();
+    } else {
+        const host1 = ['https:/', 'cdn.jsdelivr.net', 'npm', 'tesseract.js@5', 'dist', 'tesseract.min.js'].join('/');
+        const host2 = ['https:/', 'unpkg.com', 'tesseract.js@5', 'dist', 'tesseract.min.js'].join('/');
+        const script = document.createElement('script');
+        script.src = host1;
+        script.onload = runOcr;
+        script.onerror = () => {
+            const fallback = document.createElement('script');
+            fallback.src = host2;
+            fallback.onload = runOcr;
+            fallback.onerror = () => {
+                if (statusEl) statusEl.textContent = '❌ OCR-Modul konnte nicht geladen werden (Internet/Adblocker prüfen).';
+            };
+            document.head.appendChild(fallback);
+        };
+        document.head.appendChild(script);
+    }
+    inp.value = '';
+}
+
+
+// ==========================================
+// 6. UI-VERKNÜPFUNG & EINMALIGE LAND-ABFRAGE
+// ==========================================
+if (typeof updateAllUI === 'function') {
+    const _origUpdateAllUIForRecords = updateAllUI;
+    updateAllUI = function() {
+        _origUpdateAllUIForRecords();
+        renderClubRecordsBox();
+        renderSquadDepthRadar();
+        const setupSel = document.getElementById('setupClubCountry');
+        if (setupSel && state && state.clubCountry) {
+            setupSel.value = state.clubCountry;
+        }
+    };
+}
+
+// Beim Start prüfen, ob für laufende Saison schon ein Land hinterlegt wurde
+(function initCountryAndRecordsOnBoot() {
+    if (!state) return;
+    ensureClubRecordsState();
+    renderClubRecordsBox();
+    renderSquadDepthRadar();
+    if (!state.clubCountry) {
+        openClubCountryModal();
+    }
+})();
+// ==========================================
+// AUTOMATISCHE FENSTER-WARTESCHLANGE (KEINE ÜBERLAPPUNG)
+// ==========================================
+(function initModalQueueSystem() {
+    const modalQueue = [];
+    let isWatching = false;
+
+    function getOpenModal() {
+        const modals = document.querySelectorAll('div[id$="Modal"]');
+        for (let i = 0; i < modals.length; i++) {
+            const st = window.getComputedStyle(modals[i]);
+            if (st.display !== 'none' && st.visibility !== 'hidden') {
+                return modals[i];
+            }
+        }
+        return null;
+    }
+
+    function processQueue() {
+        if (modalQueue.length === 0) return;
+        if (!getOpenModal()) {
+            const next = modalQueue.shift();
+            if (next && next.el) {
+                next.el.style.display = next.displayType || 'flex';
+            }
+        }
+    }
+
+    const observer = new MutationObserver(mutations => {
+        if (isWatching) return;
+        isWatching = true;
+        try {
+            mutations.forEach(m => {
+                const el = m.target;
+                if (el && el.id && el.id.endsWith('Modal')) {
+                    const wantedDisplay = el.style.display;
+                    if (wantedDisplay && wantedDisplay !== 'none') {
+                        // Prüfen, ob bereits ein ANDERES Modal sichtbar ist
+                        const allModals = document.querySelectorAll('div[id$="Modal"]');
+                        let anotherOpen = false;
+                        allModals.forEach(other => {
+                            if (other !== el && window.getComputedStyle(other).display !== 'none') {
+                                anotherOpen = true;
+                            }
+                        });
+                        if (anotherOpen) {
+                            el.style.display = 'none';
+                            if (!modalQueue.some(q => q.el === el)) {
+                                modalQueue.push({ el: el, displayType: wantedDisplay });
+                            }
+                        }
+                    }
+                }
+            });
+            setTimeout(processQueue, 120);
+        } finally {
+            isWatching = false;
+        }
+    });
+
+    document.querySelectorAll('div[id$="Modal"]').forEach(m => {
+        observer.observe(m, { attributes: true, attributeFilter: ['style'] });
+    });
 })();
 </script>
 </body>
