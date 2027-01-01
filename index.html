@@ -680,7 +680,91 @@
             align-items: center;
             gap: 10px;
         }
+        /* =========================================================
+           REINES HANDY-LAYOUT (<= 768px) – PC BLEIBT UNVERÄNDERT
+           ========================================================= */
+        @media (max-width: 768px) {
+            body {
+                padding: 8px 8px 140px 8px !important;
+                font-size: 14px;
+            }
+            header, .top-bar {
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 8px !important;
+                padding: 10px !important;
+            }
+            header h1, .top-bar h1 {
+                font-size: 1.05rem !important;
+                text-align: center;
+            }
+            .nav-tabs, nav {
+                display: flex !important;
+                flex-wrap: nowrap !important;
+                overflow-x: auto !important;
+                -webkit-overflow-scrolling: touch;
+                gap: 6px !important;
+                padding-bottom: 4px;
+            }
+            .nav-btn, .sub-btn {
+                white-space: nowrap !important;
+                flex: 0 0 auto !important;
+                padding: 7px 11px !important;
+                font-size: 0.8rem !important;
+            }
+            .grid-2, .grid-3, .grid-4 {
+                grid-template-columns: 1fr !important;
+                gap: 10px !important;
+            }
+            .card {
+                padding: 12px 10px !important;
+            }
+            table {
+                font-size: 0.78rem !important;
+            }
+            th, td {
+                padding: 6px 5px !important;
+            }
+            /* 360°-Stadion-Arena auf dem Handy horizontal wischbar machen */
+            .stadium-oval-wrap {
+                overflow-x: auto !important;
+                -webkit-overflow-scrolling: touch;
+                padding: 8px !important;
+                border-radius: 16px !important;
+            }
+            .st-svg-stage {
+                min-width: 680px !important;
+            }
+            /* Feste Fußzeile unten (Spieltag & Pokale) kompakt stapeln */
+            .footer-bar, #matchdayFooter, footer {
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 6px !important;
+                padding: 8px 10px !important;
+            }
+            .footer-bar > div, #matchdayFooter > div {
+                flex-wrap: wrap !important;
+                justify-content: center !important;
+                gap: 5px !important;
+            }
+            /* Modals & Word-Notizbuch auf dem Handy anpassen */
+            .modal-box {
+                width: 96vw !important;
+                max-height: 90vh !important;
+                overflow-y: auto !important;
+                padding: 12px !important;
+            }
+            #notesModalContainer {
+                width: 100vw !important;
+                height: 100vh !important;
+                border-radius: 0 !important;
+                padding: 8px !important;
+            }
+        }
     </style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b0e14">
+
 </head>
 <body>
 
@@ -747,6 +831,7 @@
                         <li>Gib deinen Managernamen, dein Geburtsdatum und deine Nationalität ein.</li>
                         <li>Wähle die 3 Vereinsfarben (Hauptfarbe, Zweitfarbe und Torwartfarbe) – diese werden beim Starten bzw. bei einem Vereinswechsel übernommen.</li>
                         <li>Klicke auf „Karriere-Daten übernehmen &amp; starten“ und wähle im anschließenden Fenster direkt deine Pokalwettbewerbe für die Saison aus.</li>
+<li><b>Als Handy-App installieren:</b> Öffne deinen GitHub-Link auf dem Smartphone (oder Tablet) und tippe unter Karriere-Setup auf <b>„📲 Als Handy-App installieren“</b> (bzw. im Browser-Menü auf <i>„Zum Startbildschirm hinzufügen“</i>), um das Tool im Vollbild ohne Browserleiste wie eine echte App zu nutzen.</li>
                     </ol>
                     <div class="guide-note">Die gewählte Liga beeinflusst automatisch Personal-, Sponsoren-, Infrastruktur- und Pokalprämien.</div>
                 </div>
@@ -919,6 +1004,7 @@
                 </div>
             </div>
             <button class="btn" onclick="applyCareerSetup()">Karriere-Daten übernehmen &amp; starten</button>
+<button type="button" id="installPwaAppBtn" class="btn btn-blue" style="margin-left:8px;" onclick="triggerPwaAppInstall()">📲 Als Handy-App installieren</button>
         </div>
     </div>
     <!-- 2. MANAGER -->
@@ -8692,6 +8778,37 @@ if (typeof updateAllUI === 'function') {
         observer.observe(m, { attributes: true, attributeFilter: ['style'] });
     });
 })();
+// ==========================================
+// HANDY-APP INSTALLATION (PWA SERVICE WORKER)
+// ==========================================
+let deferredPwaPrompt = null;
+
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+}
+
+window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPwaPrompt = e;
+});
+
+function triggerPwaAppInstall() {
+    if (deferredPwaPrompt) {
+        deferredPwaPrompt.prompt();
+        deferredPwaPrompt.userChoice.finally(() => {
+            deferredPwaPrompt = null;
+        });
+    } else {
+        const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+        if (isIos) {
+            alert('📲 App auf dem iPhone / iPad installieren:\n\n1. Tippe unten in Safari auf das Teilen-Symbol (Quadrat mit Pfeil nach oben).\n2. Wähle „Zum Home-Bildschirm“ und tippe oben rechts auf „Hinzufügen“.');
+        } else {
+            alert('📲 App auf Android / Smartphone installieren:\n\n1. Öffne deine GitHub-Seite in Google Chrome.\n2. Tippe oben rechts auf das Drei-Punkte-Menü (⋮) und wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“.\n\n(Hinweis: Der direkte 1-Klick-Download startet automatisch, sobald du die Seite über deinen GitHub-Link aufrufst.)');
+        }
+    }
+}
 </script>
 </body>
 </html>
