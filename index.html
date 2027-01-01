@@ -9167,10 +9167,9 @@ function extractSquadTextFromImage(inp) {
     inp.value = '';
 }
 // ==========================================
-// ETAPPE 2: VOR- & NACHNAME GETRENNT BEARBEITEN + IMPORT-ERKENNUNG
+// ETAPPE 2: VOR- & NACHNAME GETRENNT BEARBEITEN + IMPORT-ERKENNUNG (SAFE-MODE)
 // ==========================================
-(function initSplitFirstAndLastName() {
-    // Hilfsfunktion: Teilt "Vorname Nachname" sauber auf
+(function initSplitFirstAndLastNameSafe() {
     window.splitPlayerFullName = function(fullStr) {
         const clean = String(fullStr || '').trim().replace(/\s+/g, ' ');
         if (!clean) return { firstName: '', lastName: '', fullName: '' };
@@ -9178,12 +9177,13 @@ function extractSquadTextFromImage(inp) {
         if (parts.length === 1) {
             return { firstName: '', lastName: parts[0], fullName: parts[0] };
         }
-        const firstName = parts[0];
-        const lastName = parts.slice(1).join(' ');
-        return { firstName: firstName, lastName: lastName, fullName: firstName + ' ' + lastName };
+        return {
+            firstName: parts[0],
+            lastName: parts.slice(1).join(' '),
+            fullName: parts.join(' ')
+        };
     };
 
-    // Vorhandene Kader-Spieler einmalig mit firstName & lastName ergänzen
     function syncAllSquadNames() {
         if (!state || !Array.isArray(state.squad)) return;
         state.squad.forEach(p => {
@@ -9199,25 +9199,28 @@ function extractSquadTextFromImage(inp) {
         });
     }
 
-    // Im squadModal das bisherige sqName-Feld durch zwei Felder (Vorname + Nachname) ersetzen
     function ensureSplitNameInputsInModal() {
-        const oldInp = document.getElementById('sqName');
-        if (!oldInp || document.getElementById('sqFirstName')) return;
+        try {
+            const oldInp = document.getElementById('sqName');
+            if (!oldInp || !oldInp.parentElement || document.getElementById('sqFirstName')) return;
 
-        const wrap = document.createElement('div');
-        wrap.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;';
-        wrap.innerHTML =
-            '<div>' +
-                '<label style="display:block;font-size:0.74rem;color:#94a3b8;margin-bottom:2px;">Vorname</label>' +
-                '<input type="text" id="sqFirstName" class="input" placeholder="z. B. Max" oninput="syncHiddenSqFullName()">' +
-            '</div>' +
-            '<div>' +
-                '<label style="display:block;font-size:0.74rem;color:#94a3b8;margin-bottom:2px;">Nachname</label>' +
-                '<input type="text" id="sqLastName" class="input" placeholder="z. B. Mustermann" oninput="syncHiddenSqFullName()">' +
-            '</div>';
+            const wrap = document.createElement('div');
+            wrap.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-bottom:6px;';
+            wrap.innerHTML =
+                '<div>' +
+                    '<label style="display:block;font-size:0.74rem;color:#94a3b8;margin-bottom:2px;">Vorname</label>' +
+                    '<input type="text" id="sqFirstName" class="input" placeholder="z. B. Max" oninput="syncHiddenSqFullName()">' +
+                '</div>' +
+                '<div>' +
+                    '<label style="display:block;font-size:0.74rem;color:#94a3b8;margin-bottom:2px;">Nachname</label>' +
+                    '<input type="text" id="sqLastName" class="input" placeholder="z. B. Mustermann" oninput="syncHiddenSqFullName()">' +
+                '</div>';
 
-        oldInp.style.display = 'none';
-        oldInp.parentElement.insertBefore(wrap, oldInp);
+            oldInp.style.display = 'none';
+            oldInp.parentElement.insertBefore(wrap, oldInp);
+        } catch (err) {
+            console.warn('SplitName UI Hinweis:', err);
+        }
     }
 
     window.syncHiddenSqFullName = function() {
@@ -9227,47 +9230,50 @@ function extractSquadTextFromImage(inp) {
         if (oldInp) oldInp.value = [f, l].filter(Boolean).join(' ');
     };
 
-    // openSquadModal erweitern, damit Vor- und Nachname getrennt in die Felder geladen werden
-    if (typeof openSquadModal === 'function') {
-        const _origOpenSquadModal = openSquadModal;
-        openSquadModal = function(playerId) {
+    // Original-openSquadModal sicher umhüllen, damit das Fenster IMMER öffnet
+    if (typeof window.openSquadModal === 'function') {
+        const _origOpenSquadModal = window.openSquadModal;
+        window.openSquadModal = function(playerId) {
             ensureSplitNameInputsInModal();
-            _origOpenSquadModal(playerId);
-            const fInp = document.getElementById('sqFirstName');
-            const lInp = document.getElementById('sqLastName');
-            if (!fInp || !lInp) return;
+            _origOpenSquadModal.apply(this, arguments);
+            try {
+                const fInp = document.getElementById('sqFirstName');
+                const lInp = document.getElementById('sqLastName');
+                if (!fInp || !lInp) return;
 
-            if (playerId) {
-                const p = state.squad.find(x => x.id === playerId);
-                if (p) {
-                    const sp = (p.firstName !== undefined || p.lastName !== undefined)
-                        ? { firstName: p.firstName || '', lastName: p.lastName || '' }
-                        : splitPlayerFullName(p.name);
-                    fInp.value = sp.firstName;
-                    lInp.value = sp.lastName;
+                if (playerId) {
+                    const p = state.squad.find(x => String(x.id) === String(playerId));
+                    if (p) {
+                        const sp = (p.firstName !== undefined || p.lastName !== undefined)
+                            ? { firstName: p.firstName || '', lastName: p.lastName || '' }
+                            : splitPlayerFullName(p.name);
+                        fInp.value = sp.firstName;
+                        lInp.value = sp.lastName;
+                        syncHiddenSqFullName();
+                    }
+                } else {
+                    fInp.value = '';
+                    lInp.value = '';
                     syncHiddenSqFullName();
                 }
-            } else {
-                fInp.value = '';
-                lInp.value = '';
-                syncHiddenSqFullName();
-            }
+            } catch (err) {}
         };
     }
 
-    // Nach jedem Speichern (saveSquadPlayer) Vor- und Nachname sauber am Spielerobjekt sichern
-    if (typeof saveSquadPlayer === 'function') {
-        const _origSaveSquadPlayer = saveSquadPlayer;
-        saveSquadPlayer = function() {
+    if (typeof window.saveSquadPlayer === 'function') {
+        const _origSaveSquadPlayer = window.saveSquadPlayer;
+        window.saveSquadPlayer = function() {
             syncHiddenSqFullName();
             const f = (document.getElementById('sqFirstName')?.value || '').trim();
             const l = (document.getElementById('sqLastName')?.value || '').trim();
             const editId = document.getElementById('sqEditId')?.value;
 
-            _origSaveSquadPlayer();
+            _origSaveSquadPlayer.apply(this, arguments);
 
             if (state && Array.isArray(state.squad)) {
-                let target = editId ? state.squad.find(x => String(x.id) === String(editId)) : state.squad[state.squad.length - 1];
+                const target = editId
+                    ? state.squad.find(x => String(x.id) === String(editId))
+                    : state.squad[state.squad.length - 1];
                 if (target && (f || l)) {
                     target.firstName = f;
                     target.lastName = l;
@@ -9279,41 +9285,42 @@ function extractSquadTextFromImage(inp) {
         };
     }
 
-    // Beim Massen-Import (importBulkSquad) Vor- & Nachname automatisch erkennen
-    if (typeof importBulkSquad === 'function') {
-        const _origImportBulkSquad = importBulkSquad;
-        importBulkSquad = function() {
+    if (typeof window.importBulkSquad === 'function') {
+        const _origImportBulkSquad = window.importBulkSquad;
+        window.importBulkSquad = function() {
             const box = document.getElementById('bulkSquadText');
             if (box && box.value) {
-                // Falls eine Zeile 5 Teile durch Komma hat (POS, Vorname, Nachname, GES, Alter), sauber zusammenführen
                 box.value = box.value.split(/\r?\n/).map(line => {
                     const parts = line.split(',').map(s => s.trim());
                     if (parts.length === 5 && isNaN(parts[1]) && isNaN(parts[2])) {
-                        return parts[0] + ', ' + parts[1] + ' ' + parts[2] + ', ' + parts[3] + ', ' + parts[4];
+                        return parts[0] + ', ' + parts[1] + ' ' + parts[2] + ', ' + parts[4] + ', ' + parts[3];
+                    }
+                    if (parts.length === 4 && !isNaN(parts[2]) && !isNaN(parts[3])) {
+                        return parts[0] + ', ' + parts[1] + ', ' + parts[3] + ', ' + parts[2];
                     }
                     return line;
                 }).join('\n');
             }
-            _origImportBulkSquad();
+            _origImportBulkSquad.apply(this, arguments);
             syncAllSquadNames();
             saveState();
         };
     }
 
     syncAllSquadNames();
-    ensureSplitNameInputsInModal();
 })();
+
 // ==========================================
-// ETAPPE 3: DROPDOWN-NAMEN (V. NACHNAME), GRÖSSERE SCHRIFT & SPIELTAGS-KAPITÄN
+// ETAPPE 3: DROPDOWN-NAMEN (NUR V. NACHNAME), ABSTÄNDE & KAPITÄNS-C
 // ==========================================
 (function initTacticsFormattingAndMatchCaptain() {
-    // 1) CSS für deutlich größere, gut lesbare Schrift in Aufstellung & Taktik
+    // 1) CSS für saubere Schrift, breitere Kästchen & mehr Abstand zwischen den Reihen auf dem Spielfeld
     if (!document.getElementById('tacticsBiggerFontCss')) {
         const st = document.createElement('style');
         st.id = 'tacticsBiggerFontCss';
         st.textContent =
             '#sub-taktik select, #squad-sub-taktik select, .pitch-slot select, .lineup-select, #matchCaptainSelect {' +
-                'font-size: 0.84rem !important;' +
+                'font-size: 0.83rem !important;' +
                 'font-weight: 600 !important;' +
                 'padding: 5px 7px !important;' +
                 'line-height: 1.25 !important;' +
@@ -9321,17 +9328,22 @@ function extractSquadTextFromImage(inp) {
                 'max-width: 100% !important;' +
                 'box-sizing: border-box !important;' +
             '}' +
-            '.pitch-slot, [data-slot] {' +
-                'min-width: 164px !important;' +
-                'width: 168px !important;' +
-                'max-width: 185px !important;' +
-                'padding: 6px 7px !important;' +
+            '.pitch-slot, [data-slot], .pitch-card {' +
+                'min-width: 156px !important;' +
+                'width: 162px !important;' +
+                'max-width: 175px !important;' +
+                'padding: 4px 5px !important;' +
+                'position: relative !important;' +
+            '}' +
+            '.pitch-container, #pitchContainer, .tactics-pitch {' +
+                'min-height: 760px !important;' +
+                'padding-top: 18px !important;' +
+                'padding-bottom: 24px !important;' +
             '}' +
             '.pitch-slot .slot-player-name, .pitch-player-label {' +
                 'font-size: 0.82rem !important;' +
                 'font-weight: 700 !important;' +
                 'white-space: nowrap !important;' +
-                'overflow: visible !important;' +
             '}';
         document.head.appendChild(st);
     }
@@ -9354,14 +9366,13 @@ function extractSquadTextFromImage(inp) {
         return l || f || p.name || '';
     };
 
-    // Aktuellen Kapitän bestimmen (manueller Spieltags-Kapitän hat Vorrang vor Vereinskapitän)
+    // Aktuellen Kapitän bestimmen (manueller Spieltags-Kapitän hat Vorrang)
     window.getEffectiveMatchCaptainId = function() {
         if (!state || !state.tactics || !Array.isArray(state.squad)) return null;
         const xi = Array.isArray(state.tactics.startingXI) ? state.tactics.startingXI.filter(Boolean) : [];
         if (state.tactics.matchCaptainId && xi.includes(state.tactics.matchCaptainId)) {
             return state.tactics.matchCaptainId;
         }
-        // Fallback: regulärer Kapitän oder Vizekapitän aus der Startelf
         const clubCap = state.squad.find(p => p.hierarchy === 'captain' && xi.includes(p.id));
         if (clubCap) return clubCap.id;
         const viceCap = state.squad.find(p => p.hierarchy === 'vice' && xi.includes(p.id));
@@ -9376,7 +9387,6 @@ function extractSquadTextFromImage(inp) {
         if (typeof updateAllUI === 'function') updateAllUI();
     };
 
-    // 2) Auswahlbox für den manuellen Spieltags-Kapitän + Dropdown-Optionen auf "V. Nachname" kürzen
     function enhanceTacticsDropdownsAndCaptain() {
         const tacticsSub = document.getElementById('sub-taktik') || document.getElementById('squad-sub-taktik');
         if (!tacticsSub || !state || !Array.isArray(state.squad)) return;
@@ -9386,7 +9396,7 @@ function extractSquadTextFromImage(inp) {
             state.tactics.matchCaptainId = effectiveCapId;
         }
 
-        // Kapitäns-Auswahlleiste direkt unter der Pflicht-Bestätigungsbox einfügen
+        // Kapitäns-Auswahlleiste oben im Taktik-Bereich
         let capBar = document.getElementById('manualMatchCaptainBar');
         if (!capBar) {
             capBar = document.createElement('div');
@@ -9409,8 +9419,78 @@ function extractSquadTextFromImage(inp) {
             const shortName = formatShortInitialName(p);
             const roleTag = p.hierarchy === 'captain' ? ' [Vereins-©]' : (p.hierarchy === 'vice' ? ' [Vize-©]' : '');
             const sel = (p.id === effectiveCapId) ? ' selected' : '';
-            optionsHtml += '<option value="' + p.id + '"' + sel + '>' + p.pos + ' · ' + shortName + ' (' + p.rating + ')' + roleTag + '</option>';
+            optionsHtml += '<option value="' + p.id + '"' + sel + '>' + shortName + roleTag + '</option>';
         });
+
+        capBar.innerHTML =
+            '<div style="display:flex;align-items:center;gap:8px;">' +
+                '<span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#eab308;color:#0b0e14;font-weight:900;font-size:0.9rem;">C</span>' +
+                '<div>' +
+                    '<div style="font-size:0.86rem;font-weight:800;color:#fde047;">Spieltags-Kapitän (Manuelle Zuweisung)</div>' +
+                    '<div style="font-size:0.74rem;color:#94a3b8;">Wähle den Kapitän für das aktuelle Spiel (z. B. wenn der Stammkapitän geschont wird).</div>' +
+                '</div>' +
+            '</div>' +
+            '<select id="matchCaptainSelect" class="input" style="max-width:260px;border-color:#eab308;" onchange="setManualMatchCaptain(this.value)">' +
+                optionsHtml +
+            '</select>';
+
+        const playerMapById = new Map();
+        state.squad.forEach(p => playerMapById.set(String(p.id), p));
+
+        // 1) In den Spieler-Dropdowns NUR noch "V. Nachname" anzeigen (ohne POS und ohne GES)
+        tacticsSub.querySelectorAll('select').forEach(sel => {
+            if (sel.id === 'matchCaptainSelect') return;
+            Array.from(sel.options).forEach(opt => {
+                const val = String(opt.value || '').trim();
+                if (!val) return;
+                const p = playerMapById.get(val);
+                if (p) {
+                    opt.textContent = formatShortInitialName(p);
+                }
+            });
+        });
+
+        // 2) Alle alten C / © Abzeichen und gelben Rahmen entfernen & ein sauberes goldenes C-Abzeichen nur am gewählten Kapitän setzen
+        tacticsSub.querySelectorAll('.pitch-slot, [data-slot], .pitch-card').forEach(slot => {
+            slot.style.boxShadow = '';
+            const oldCustomBadge = slot.querySelector('.manual-captain-c-badge');
+            if (oldCustomBadge) oldCustomBadge.remove();
+
+            slot.querySelectorAll('span, div, b, small').forEach(el => {
+                if (el.children.length === 0 && el.tagName !== 'OPTION') {
+                    const txt = el.textContent.trim();
+                    if (txt === '©' || txt === 'C' || txt === '[C]' || txt === '(C)') {
+                        el.remove();
+                    } else {
+                        el.textContent = el.textContent.replace(/\s*(?:©|\[C\]|\(C\))\s*/g, '').trim();
+                    }
+                }
+            });
+
+            const sel = slot.querySelector('select');
+            if (!sel) return;
+            const p = playerMapById.get(String(sel.value || ''));
+            if (p && p.id === effectiveCapId) {
+                const cBadge = document.createElement('span');
+                cBadge.className = 'manual-captain-c-badge';
+                cBadge.textContent = 'C';
+                cBadge.title = 'Spieltags-Kapitän';
+                cBadge.style.cssText = 'position:absolute;top:4px;right:24px;width:20px;height:20px;border-radius:50%;background:#eab308;color:#0b0e14;font-weight:900;font-size:0.76rem;display:flex;align-items:center;justify-content:center;border:1.5px solid #0b0e14;box-shadow:0 2px 6px rgba(0,0,0,0.7);z-index:5;pointer-events:none;';
+                slot.appendChild(cBadge);
+            }
+        });
+    }
+
+    if (typeof updateAllUI === 'function') {
+        const _origUiForCaptain = updateAllUI;
+        updateAllUI = function() {
+            _origUiForCaptain();
+            enhanceTacticsDropdownsAndCaptain();
+        };
+    }
+
+    enhanceTacticsDropdownsAndCaptain();
+})();
 
         capBar.innerHTML =
             '<div style="display:flex;align-items:center;gap:8px;">' +
