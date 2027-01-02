@@ -1398,7 +1398,7 @@
 
                     <div>
                         <div style="background:#0b0e14;border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:14px;">
-                            <h3 style="margin:0 0 8px 0;font-size:0.98rem;color:var(--accent);">Ersatzbank (7 Plätze)</h3>
+                            <h3 style="margin:0 0 8px 0;font-size:0.98rem;color:var(--accent);">Ersatzbank (9 Plätze)</h3>
                             <div id="benchSlotsContainer"></div>
                         </div>
 
@@ -6081,7 +6081,8 @@ function updateAllUI() {
     }).join('');
 
     const benchBox = document.getElementById('benchSlotsContainer');
-    benchBox.innerHTML = [0,1,2,3,4,5,6].map(bIdx => {
+    while (state.tactics.bench.length < 9) state.tactics.bench.push(null);
+    benchBox.innerHTML = [0,1,2,3,4,5,6,7,8].map(bIdx => {
         const bId = state.tactics.bench[bIdx];
         let opts = '';
         if (bIdx === 0) {
