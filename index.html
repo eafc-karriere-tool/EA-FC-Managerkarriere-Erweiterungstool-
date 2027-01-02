@@ -9646,6 +9646,40 @@ function extractSquadTextFromImage(inp) {
 
     bindDefensiveDepthPresets();
 
+    // Grünes Spielfeld automatisch über den Torwart-Slot finden und unten um 95px verlängern
+    function extendGreenPitchHeight() {
+        const tacticsSub = document.getElementById('sub-taktik') || document.getElementById('squad-sub-taktik');
+        if (!tacticsSub) return;
+        const selects = tacticsSub.querySelectorAll('select');
+        if (!selects.length) return;
+
+        let pitchBox = null;
+        tacticsSub.querySelectorAll('div').forEach(div => {
+            const bg = window.getComputedStyle(div).backgroundImage || '';
+            const bgCol = window.getComputedStyle(div).backgroundColor || '';
+            if (div.offsetHeight >= 450 && (bg.includes('gradient') || bgCol.includes('16, 185') || bgCol.includes('22, 101') || div.querySelectorAll('select').length >= 22)) {
+                if (!pitchBox || div.offsetHeight < pitchBox.offsetHeight) {
+                    pitchBox = div;
+                }
+            }
+        });
+
+        if (pitchBox && !pitchBox.dataset.extendedPitch) {
+            const currentH = pitchBox.offsetHeight || 680;
+            pitchBox.style.height = (currentH + 95) + 'px';
+            pitchBox.style.minHeight = (currentH + 95) + 'px';
+            pitchBox.dataset.extendedPitch = '1';
+        }
+    }
+
+    if (typeof updateAllUI === 'function') {
+        const _origUiForPitch = updateAllUI;
+        updateAllUI = function() {
+            _origUiForPitch();
+            extendGreenPitchHeight();
+        };
+    }
+    extendGreenPitchHeight();
 
     enhanceTacticsDropdownsAndCaptain();
 })();
