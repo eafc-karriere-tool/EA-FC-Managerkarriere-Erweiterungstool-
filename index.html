@@ -6110,16 +6110,23 @@ function updateAllUI() {
         '</div>';
     }).join('');
 
-    const benchBox = document.getElementById('benchSlotsContainer');
+        const benchBox = document.getElementById('benchSlotsContainer');
     while (state.tactics.bench.length < 9) state.tactics.bench.push(null);
+
+    benchBox.style.display = 'grid';
+    benchBox.style.gridTemplateColumns = 'repeat(20, minmax(0, 1fr))';
+    benchBox.style.gap = '10px 8px';
+    benchBox.style.alignItems = 'end';
+
     benchBox.innerHTML = [0,1,2,3,4,5,6,7,8].map(bIdx => {
         const bId = state.tactics.bench[bIdx];
+        const selBPlayer = fitPlayers.find(p => p.id === bId) || state.squad.find(p => p.id === bId);
         let opts = '';
         if (bIdx === 0) {
             const gks = fitPlayers.filter(p => p.pos === 'TW').sort((a, b) => b.rating - a.rating);
-            opts = '<option value="">-- Bankplatz 1 (Nur TW) frei --</option>' + buildOptList(gks, bId);
+            opts = '<option value="">-- Bank 1 (TW) --</option>' + buildOptList(gks, bId);
         } else {
-            opts = '<option value="">-- Bankplatz ' + (bIdx + 1) + ' frei --</option>';
+            opts = '<option value="">-- Bank ' + (bIdx + 1) + ' frei --</option>';
             POS_GROUPS.forEach(grp => {
                 const grpPlayers = fitPlayers
                     .filter(p => grp.posList.includes(p.pos))
@@ -6133,13 +6140,37 @@ function updateAllUI() {
                     opts += '<optgroup label="' + grp.label + '">' + buildOptList(grpPlayers, bId) + '</optgroup>';
                 }
             });
-            const selBPlayer = fitPlayers.find(p => p.id === bId);
             if (selBPlayer && selBPlayer.pos === 'TW') {
                 opts += '<optgroup label="Torwart"><option value="' + selBPlayer.id + '" selected>TW · ' + selBPlayer.name + ' (' + selBPlayer.rating + ')</option></optgroup>';
             }
         }
-        return '<select class="select" style="margin-bottom:6px;padding:6px;font-size:0.82rem;" onchange="setBenchSlot(' + bIdx + ', this.value)">' + opts + '</select>';
+
+        const gridSpan = (bIdx < 5) ? 'grid-column: span 4;' : 'grid-column: span 5;';
+
+        let avatarCircleHtml = '<div class="avatar-box" style="width:52px;height:52px;margin:0 auto 4px auto;border:2px dashed #334155;background:#151a24;display:flex;align-items:center;justify-content:center;color:#475569;font-size:0.75rem;font-weight:800;">--</div>';
+        let chipHtml = '<div class="jersey-chip" style="opacity:0.55;margin-bottom:4px;">' + (bIdx === 0 ? 'TW · --' : 'BANK ' + (bIdx + 1)) + '</div>';
+
+        if (selBPlayer) {
+            const isGk = selBPlayer.pos === 'TW';
+            const rawBenchAv = selBPlayer._cachedAvHtml || (selBPlayer.customPhoto
+                ? '<img src="' + selBPlayer.customPhoto + '">'
+                : getPersonAvatarSVG(selBPlayer.avatarSeed || selBPlayer.name, isGk ? 'gk' : 'player'));
+            const bSuffix = '_b' + selBPlayer.id;
+            const benchAvHtml = rawBenchAv
+                .replace(/id="([^"]+)"/g, 'id="$1' + bSuffix + '"')
+                .replace(/url\(#([^)]+)\)/g, 'url(#$1' + bSuffix + ')');
+
+            avatarCircleHtml = '<div class="avatar-box" data-player-id="' + selBPlayer.id + '" style="width:52px;height:52px;margin:0 auto 4px auto;border:2px solid var(--border);box-shadow:0 3px 8px rgba(0,0,0,0.65);">' + benchAvHtml + '</div>';
+            chipHtml = '<div class="jersey-chip ' + (isGk ? 'is-gk' : '') + '" style="margin-bottom:4px;">' + selBPlayer.pos + ' · ' + selBPlayer.rating + '</div>';
+        }
+
+        return '<div style="' + gridSpan + 'background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:6px 5px;text-align:center;">' +
+            avatarCircleHtml +
+            chipHtml +
+            '<select class="slot-select" style="width:100%;padding:4px 5px;font-size:0.81rem;" onchange="setBenchSlot(' + bIdx + ', this.value)">' + opts + '</select>' +
+        '</div>';
     }).join('');
+
 
     // Auswechslungen
     const subsUsed = (state.tactics.matchSubs || []).length;
@@ -9707,6 +9738,61 @@ function extractSquadTextFromImage(inp) {
         };
     }
     adjustGkSlotSpacing();
+
+    // Etappe 2: Gelben Belastungs-Rahmen um Avatare in Startelf & Ersatzbank setzen, wenn Spieler im Kader gelb ist
+    function highlightFatiguedAvatarsInTactics() {
+        const tacticsSub = document.getElementById('sub-taktik') || document.getElementById('squad-sub-taktik');
+        if (!tacticsSub || !state || !Array.isArray(state.squad)) return;
+
+        const playerById = new Map();
+        state.squad.forEach(p => playerById.set(String(p.id), p));
+
+        // 1) Startelf-Slots auf dem Spielfeld prüfen
+        tacticsSub.querySelectorAll('.pitch-slot').forEach(slot => {
+            const av = slot.querySelector('.avatar-box');
+            const sel = slot.querySelector('select.slot-select, select');
+            if (!av || !sel) return;
+            const p = playerById.get(String(sel.value || ''));
+            const load = p ? (p.load || 0) : 0;
+            if (p && load >= 35) {
+                av.style.border = '2.5px solid #eab308';
+                av.style.boxShadow = '0 0 0 2px rgba(234,179,8,0.45), 0 3px 10px rgba(234,179,8,0.65)';
+                av.title = 'Hohe Belastung (' + load + ' %) – Physio oder Schonung empfohlen';
+            } else {
+                av.style.border = '2px solid var(--border)';
+                av.style.boxShadow = '0 3px 8px rgba(0,0,0,0.65)';
+                av.title = '';
+            }
+        });
+
+        // 2) Ersatzbank-Slots prüfen
+        const benchBox = document.getElementById('benchSlotsContainer');
+        if (benchBox) {
+            benchBox.querySelectorAll('.avatar-box[data-player-id]').forEach(av => {
+                const pid = String(av.getAttribute('data-player-id') || '');
+                const p = playerById.get(pid);
+                const load = p ? (p.load || 0) : 0;
+                if (p && load >= 35) {
+                    av.style.border = '2.5px solid #eab308';
+                    av.style.boxShadow = '0 0 0 2px rgba(234,179,8,0.45), 0 3px 10px rgba(234,179,8,0.65)';
+                    av.title = 'Hohe Belastung (' + load + ' %) – Physio oder Schonung empfohlen';
+                } else {
+                    av.style.border = '2px solid var(--border)';
+                    av.style.boxShadow = '0 3px 8px rgba(0,0,0,0.65)';
+                    av.title = '';
+                }
+            });
+        }
+    }
+
+    if (typeof updateAllUI === 'function') {
+        const _origUiForLoadAv = updateAllUI;
+        updateAllUI = function() {
+            _origUiForLoadAv();
+            highlightFatiguedAvatarsInTactics();
+        };
+    }
+    highlightFatiguedAvatarsInTactics();
 
     enhanceTacticsDropdownsAndCaptain();
 })();
