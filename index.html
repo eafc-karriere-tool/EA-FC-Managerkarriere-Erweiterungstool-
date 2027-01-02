@@ -4578,28 +4578,50 @@ function treatPlayerWithStaff(id, staffType) {
     if (!p) return;
 
     if (staffType === 'physio') {
-        if (!state.staff.hired['physio']) {
+        const physioObj = state.staff.hired['physio'];
+        if (!physioObj) {
             alert('Du hast noch keinen Physiotherapeuten eingestellt! Bitte stelle zuerst einen Physio unter "Personal" ein.');
             return;
         }
-        p.load = Math.max(0, (p.load || 0) - 35);
-        alert('Physiotherapeut hat ' + p.name + ' behandelt! Die Belastung sinkt deutlich.');
+        // Realistische Regeneration nach Physio-Stufe: -8% (Basis), -12% (Gut), -15% (Top)
+        const lvl = parseInt(physioObj.level || physioObj.stars || 2, 10);
+        const reduction = (lvl >= 3) ? 15 : ((lvl === 1) ? 8 : 12);
+        p.load = Math.max(0, (p.load || 0) - reduction);
+        alert('Physiotherapeut hat ' + p.name + ' behandelt! Die Belastung sinkt realistisch um ' + reduction + ' %.');
     } else if (staffType === 'arzt') {
         if (!state.staff.hired['arzt']) {
             alert('Du hast noch keinen Mannschaftsarzt eingestellt! Bitte stelle zuerst einen Arzt unter "Personal" ein.');
             return;
         }
-        p.load = Math.max(0, (p.load || 0) - 55);
-        if (p.injuryGames > 0) {
-            p.injuryGames = Math.max(0, p.injuryGames - 1);
-            alert('Mannschaftsarzt hat ' + p.name + ' behandelt! Ausfallzeit verkürzt.');
-        } else {
-            alert('Mannschaftsarzt hat ' + p.name + ' intensiv regeneriert!');
+        if ((p.injuryGames || 0) > 0) {
+            alert('⚠️ ' + p.name + ' ist aktuell verletzt (' + p.injuryGames + ' Spiel(e) Ausfall)!\n\nVerletzte Spieler können vom Mannschaftsarzt nicht per Sofort-Behandlung spielbereit gemacht werden – die Genesung läuft regulär über die Spieltage ab.');
+            return;
         }
+        p.load = Math.max(0, (p.load || 0) - 25);
+        alert('Mannschaftsarzt hat ' + p.name + ' medizinisch untersucht und regeneriert (-25 % Belastung)!');
     }
     saveState();
     updateAllUI();
 }
+
+// Arzt-Button bei verletzten Spielern in der Kader-Tabelle automatisch ausblenden
+(function hideDoctorBtnForInjuredPlayers() {
+    if (typeof updateAllUI === 'function') {
+        const _origUiForDocBtn = updateAllUI;
+        updateAllUI = function() {
+            _origUiForDocBtn();
+            document.querySelectorAll('button[onclick*="treatPlayerWithStaff"][onclick*="\'arzt\'"]').forEach(btn => {
+                const m = (btn.getAttribute('onclick') || '').match(/treatPlayerWithStaff\((\d+)/);
+                if (m && m[1] && state && Array.isArray(state.squad)) {
+                    const pl = state.squad.find(x => String(x.id) === String(m[1]));
+                    if (pl && (pl.injuryGames || 0) > 0) {
+                        btn.style.display = 'none';
+                    }
+                }
+            });
+        };
+    }
+})();
 
 function togglePlayerInjuryManual(id) {
     const p = state.squad.find(x => x.id === id);
