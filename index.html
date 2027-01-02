@@ -5888,7 +5888,7 @@ function updateAllUI() {
         ).join('');
     }
 
-    // Kader-Tabelle
+// Kader-Tabelle
     document.getElementById('squadCount').textContent = state.squad.length;
     const sortedSquad = state.squad.slice().sort((a, b) => {
         const pa = POS_SORT_ORDER[a.pos] || 99;
@@ -5904,7 +5904,13 @@ function updateAllUI() {
         sqBody.innerHTML = sortedSquad.map(p => {
             const posCls = p.pos === 'TW' ? 'pos-tw' : (['IV','LV','RV'].includes(p.pos) ? 'pos-def' : (['ZDM','ZM','ZOM','LM','RM'].includes(p.pos) ? 'pos-mid' : 'pos-att'));
             const load = p.load || 0;
-            const loadCls = load >= 75 ? 'load-red' : (load >= 45 ? 'load-orange' : 'load-green');
+            const loadCls = load >= 80 ? 'load-red' : (load >= 40 ? 'load-orange' : 'load-green');
+            let loadInlineStyle = '';
+            if (load >= 61 && load < 80) {
+                loadInlineStyle = 'background:rgba(249,115,22,0.2);color:#fb923c;border:1px solid #f97316;';
+            } else if (load >= 40 && load <= 60) {
+                loadInlineStyle = 'background:rgba(234,179,8,0.18);color:#fde047;border:1px solid #eab308;';
+            }
             const outfit = p.pos === 'TW' ? 'gk' : 'player';
             const avHtml = p.customPhoto ? '<img src="' + p.customPhoto + '">' : getPersonAvatarSVG(p.avatarSeed || p.name, outfit);
             p._cachedAvHtml = avHtml;
@@ -5915,10 +5921,14 @@ function updateAllUI() {
             else if (p.apps >= 100) milestoneHtml = '<span class="milestone-badge">🏅 100+ KLUB</span>';
 
             let medBtns = '';
-            if (load >= 45 && load < 75) {
-                medBtns = '<br><button class="btn btn-warn" style="padding:3px 7px;font-size:0.72rem;margin-top:4px;" onclick="treatPlayerWithStaff(' + p.id + ', \'physio\')">Physio</button>';
-            } else if (load >= 75 || p.injuryGames > 0) {
-                medBtns = '<br><button class="btn btn-red" style="padding:3px 7px;font-size:0.72rem;margin-top:4px;" onclick="treatPlayerWithStaff(' + p.id + ', \'arzt\')">Arzt</button>';
+            if (!(p.injuryGames > 0)) {
+                if (load >= 40 && load <= 60) {
+                    medBtns = '<br><button class="btn btn-warn" style="padding:3px 7px;font-size:0.72rem;margin-top:4px;background:#eab308;color:#0b0e14;border:none;font-weight:800;" onclick="treatPlayerWithStaff(' + p.id + ', \'physio\')">Physio</button>';
+                } else if (load >= 61 && load < 80) {
+                    medBtns = '<br><button class="btn btn-warn" style="padding:3px 7px;font-size:0.72rem;margin-top:4px;background:#f97316;color:#ffffff;border:none;font-weight:800;" onclick="treatPlayerWithStaff(' + p.id + ', \'physio\')">Physio</button>';
+                } else if (load >= 80) {
+                    medBtns = '<br><button class="btn btn-red" style="padding:3px 7px;font-size:0.72rem;margin-top:4px;" onclick="treatPlayerWithStaff(' + p.id + ', \'arzt\')">Arzt</button>';
+                }
             }
 
             const curRole = p.role || 'Wichtig';
@@ -5929,7 +5939,7 @@ function updateAllUI() {
                 '<td><b style="font-size:0.92rem;">' + p.name + '</b> ' + milestoneHtml + '</td>' +
                 '<td style="white-space:nowrap;">' + p.age + ' J.</td>' +
                 '<td><b>' + p.rating + '</b></td>' +
-                '<td style="white-space:nowrap;"><b>' + (p.apps || 0) + '</b> Spiele<br><span class="load-pill ' + loadCls + '">Bel.: ' + load + '%</span>' + medBtns + '</td>' +
+                '<td style="white-space:nowrap;"><b>' + (p.apps || 0) + '</b> Spiele<br><span class="load-pill ' + loadCls + '" style="' + loadInlineStyle + '">Bel.: ' + load + '%</span>' + medBtns + '</td>' +
                 '<td style="width:152px;">' +
                     '<select class="select" style="width:146px;margin:0 0 4px 0;padding:4px 5px;font-size:0.76rem;" onchange="setPlayerHierarchy(' + p.id + ', this.value)">' +
                         '<option value="captain"' + (p.hierarchy === 'captain' ? ' selected' : '') + '>Kapitän [C]</option>' +
@@ -9739,7 +9749,32 @@ function extractSquadTextFromImage(inp) {
     }
     adjustGkSlotSpacing();
 
-    // Etappe 2: Gelben Belastungs-Rahmen um Avatare in Startelf & Ersatzbank setzen, wenn Spieler im Kader gelb ist
+     // Etappe 2: 3-Stufen-Belastungs-Ampel (Gelb 40-60%, Orange 61-79%, Rot ab 80%) um Avatare in Startelf & Bank
+    function getLoadAmpelStyle(load) {
+        if (load >= 80) {
+            return {
+                border: '2.5px solid #ef4444',
+                shadow: '0 0 0 2px rgba(239,68,68,0.5), 0 3px 10px rgba(239,68,68,0.75)',
+                label: 'Kritische Belastung (' + load + ' %) – Rot: Dringend schonen!'
+            };
+        }
+        if (load >= 61) {
+            return {
+                border: '2.5px solid #f97316',
+                shadow: '0 0 0 2px rgba(249,115,22,0.5), 0 3px 10px rgba(249,115,22,0.7)',
+                label: 'Hohe Belastung (' + load + ' %) – Orange: Physio / Rotation ratsam'
+            };
+        }
+        if (load >= 40) {
+            return {
+                border: '2.5px solid #eab308',
+                shadow: '0 0 0 2px rgba(234,179,8,0.45), 0 3px 10px rgba(234,179,8,0.65)',
+                label: 'Erhöhte Belastung (' + load + ' %) – Gelb: Physio empfohlen'
+            };
+        }
+        return null;
+    }
+
     function highlightFatiguedAvatarsInTactics() {
         const tacticsSub = document.getElementById('sub-taktik') || document.getElementById('squad-sub-taktik');
         if (!tacticsSub || !state || !Array.isArray(state.squad)) return;
@@ -9753,11 +9788,11 @@ function extractSquadTextFromImage(inp) {
             const sel = slot.querySelector('select.slot-select, select');
             if (!av || !sel) return;
             const p = playerById.get(String(sel.value || ''));
-            const load = p ? (p.load || 0) : 0;
-            if (p && load >= 35) {
-                av.style.border = '2.5px solid #eab308';
-                av.style.boxShadow = '0 0 0 2px rgba(234,179,8,0.45), 0 3px 10px rgba(234,179,8,0.65)';
-                av.title = 'Hohe Belastung (' + load + ' %) – Physio oder Schonung empfohlen';
+            const st = p ? getLoadAmpelStyle(p.load || 0) : null;
+            if (st) {
+                av.style.border = st.border;
+                av.style.boxShadow = st.shadow;
+                av.title = st.label;
             } else {
                 av.style.border = '2px solid var(--border)';
                 av.style.boxShadow = '0 3px 8px rgba(0,0,0,0.65)';
@@ -9771,11 +9806,11 @@ function extractSquadTextFromImage(inp) {
             benchBox.querySelectorAll('.avatar-box[data-player-id]').forEach(av => {
                 const pid = String(av.getAttribute('data-player-id') || '');
                 const p = playerById.get(pid);
-                const load = p ? (p.load || 0) : 0;
-                if (p && load >= 35) {
-                    av.style.border = '2.5px solid #eab308';
-                    av.style.boxShadow = '0 0 0 2px rgba(234,179,8,0.45), 0 3px 10px rgba(234,179,8,0.65)';
-                    av.title = 'Hohe Belastung (' + load + ' %) – Physio oder Schonung empfohlen';
+                const st = p ? getLoadAmpelStyle(p.load || 0) : null;
+                if (st) {
+                    av.style.border = st.border;
+                    av.style.boxShadow = st.shadow;
+                    av.title = st.label;
                 } else {
                     av.style.border = '2px solid var(--border)';
                     av.style.boxShadow = '0 3px 8px rgba(0,0,0,0.65)';
