@@ -9642,19 +9642,28 @@ function extractSquadTextFromImage(inp) {
 
     bindDefensiveDepthPresets();
 
-    // Torwart-Slot (TW) leicht nach oben setzen, damit unten genug Platz zum Spielfeldrand bleibt
+    // Alle 4 Reihen harmonisch leicht nach oben staffeln: keine Überlappung & sauberer Abstand oben + unten
     function adjustGkSlotSpacing() {
         const tacticsSub = document.getElementById('sub-taktik') || document.getElementById('squad-sub-taktik');
         if (!tacticsSub) return;
 
         tacticsSub.querySelectorAll('div').forEach(slot => {
-            if (slot.style && slot.style.top && slot.style.top.includes('%')) {
+            if (slot.style && slot.style.top && slot.style.top.includes('%') && !slot.dataset.gkAdjusted) {
                 const topVal = parseFloat(slot.style.top);
-                // Der unterste Slot (Torwart, meist >= 78%) wird leicht nach oben gezogen
-                if (topVal >= 78 && !slot.dataset.gkAdjusted) {
-                    slot.style.top = (topVal - 3.5) + '%';
-                    slot.dataset.gkAdjusted = '1';
+                if (topVal >= 78) {
+                    // Torwart (TW): deutlich höher für sauberen Abstand zum unteren Rand
+                    slot.style.top = (topVal - 5.5) + '%';
+                } else if (topVal >= 58) {
+                    // Abwehrreihe (LV, IV, RV): etwas höher, damit nichts auf den TW überlappt
+                    slot.style.top = (topVal - 4.5) + '%';
+                } else if (topVal >= 32) {
+                    // Mittelfeld (ZM, ZDM): leicht höher für Luft zur Abwehr
+                    slot.style.top = (topVal - 2.8) + '%';
+                } else if (topVal >= 5) {
+                    // Angriff (LM, ST, RF): minimal höher für harmonischen Gesamt-Abstand
+                    slot.style.top = (topVal - 1.5) + '%';
                 }
+                slot.dataset.gkAdjusted = '1';
             }
         });
     }
