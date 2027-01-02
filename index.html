@@ -9450,12 +9450,15 @@ function extractSquadTextFromImage(inp) {
         const st = document.createElement('style');
         st.id = 'tacticsBiggerFontCss';
         st.textContent =
-            '#sub-taktik select, #squad-sub-taktik select, .pitch-slot select, .lineup-select, #matchCaptainSelect {' +
+            '#sub-taktik select, #squad-sub-taktik select, #matchCaptainSelect {' +
                 'font-size: 0.82rem !important;' +
                 'font-weight: 600 !important;' +
                 'padding: 4px 6px !important;' +
-                'line-height: 1.2 !important;' +
             '}' +
+            '.pitch-container, #pitchContainer, .tactics-pitch, .pitch-wrapper {' +
+                'padding-bottom: 58px !important;' +
+                'min-height: 740px !important;' +
+            '}';
         document.head.appendChild(st);
     }
 
@@ -9587,13 +9590,62 @@ function extractSquadTextFromImage(inp) {
         });
     }
 
+    // Klickbare Schnellwahl-Buttons für Defensiv-Höhe (Tief=25, Balance=50, Hoch=70, Aggressiv=95)
+    window.setPresetDefensiveDepth = function(val) {
+        const tacticsSub = document.getElementById('sub-taktik') || document.getElementById('squad-sub-taktik');
+        if (!tacticsSub) return;
+        const slider = tacticsSub.querySelector('input[type="range"]');
+        if (!slider) return;
+        slider.value = val;
+        slider.dispatchEvent(new Event('input', { bubbles: true }));
+        slider.dispatchEvent(new Event('change', { bubbles: true }));
+        if (state && state.tactics) {
+            if ('defensiveDepth' in state.tactics) state.tactics.defensiveDepth = val;
+            if ('defenseDepth' in state.tactics) state.tactics.defenseDepth = val;
+            if ('depth' in state.tactics) state.tactics.depth = val;
+            saveState();
+        }
+    };
+
+    function bindDefensiveDepthPresets() {
+        const tacticsSub = document.getElementById('sub-taktik') || document.getElementById('squad-sub-taktik');
+        if (!tacticsSub) return;
+        const slider = tacticsSub.querySelector('input[type="range"]');
+        if (!slider || document.getElementById('defDepthPresetButtons')) return;
+
+        const presets = [
+            { label: 'Tief (25)', val: 25 },
+            { label: 'Balance (50)', val: 50 },
+            { label: 'Hoch (70)', val: 70 },
+            { label: 'Aggressiv (95)', val: 95 }
+        ];
+
+        const bar = document.createElement('div');
+        bar.id = 'defDepthPresetButtons';
+        bar.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;';
+        presets.forEach(p => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.textContent = p.label;
+            btn.style.cssText = 'padding:4px 9px;font-size:0.76rem;font-weight:700;border-radius:6px;border:1px solid #38bdf8;background:#0f172a;color:#38bdf8;cursor:pointer;';
+            btn.onclick = function() { setPresetDefensiveDepth(p.val); };
+            bar.appendChild(btn);
+        });
+
+        slider.parentElement.appendChild(bar);
+    }
+
     if (typeof updateAllUI === 'function') {
         const _origUiForCaptain = updateAllUI;
         updateAllUI = function() {
             _origUiForCaptain();
             enhanceTacticsDropdownsAndCaptain();
+            bindDefensiveDepthPresets();
         };
     }
+
+    bindDefensiveDepthPresets();
+
 
     enhanceTacticsDropdownsAndCaptain();
 })();
