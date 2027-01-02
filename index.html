@@ -9454,10 +9454,6 @@ function extractSquadTextFromImage(inp) {
                 'font-size: 0.82rem !important;' +
                 'font-weight: 600 !important;' +
                 'padding: 4px 6px !important;' +
-            '}' +
-            '.pitch-container, #pitchContainer, .tactics-pitch, .pitch-wrapper {' +
-                'padding-bottom: 58px !important;' +
-                'min-height: 740px !important;' +
             '}';
         document.head.appendChild(st);
     }
@@ -9646,40 +9642,31 @@ function extractSquadTextFromImage(inp) {
 
     bindDefensiveDepthPresets();
 
-    // Grünes Spielfeld automatisch über den Torwart-Slot finden und unten um 95px verlängern
-    function extendGreenPitchHeight() {
+    // Torwart-Slot (TW) leicht nach oben setzen, damit unten genug Platz zum Spielfeldrand bleibt
+    function adjustGkSlotSpacing() {
         const tacticsSub = document.getElementById('sub-taktik') || document.getElementById('squad-sub-taktik');
         if (!tacticsSub) return;
-        const selects = tacticsSub.querySelectorAll('select');
-        if (!selects.length) return;
 
-        let pitchBox = null;
-        tacticsSub.querySelectorAll('div').forEach(div => {
-            const bg = window.getComputedStyle(div).backgroundImage || '';
-            const bgCol = window.getComputedStyle(div).backgroundColor || '';
-            if (div.offsetHeight >= 450 && (bg.includes('gradient') || bgCol.includes('16, 185') || bgCol.includes('22, 101') || div.querySelectorAll('select').length >= 22)) {
-                if (!pitchBox || div.offsetHeight < pitchBox.offsetHeight) {
-                    pitchBox = div;
+        tacticsSub.querySelectorAll('div').forEach(slot => {
+            if (slot.style && slot.style.top && slot.style.top.includes('%')) {
+                const topVal = parseFloat(slot.style.top);
+                // Der unterste Slot (Torwart, meist >= 78%) wird leicht nach oben gezogen
+                if (topVal >= 78 && !slot.dataset.gkAdjusted) {
+                    slot.style.top = (topVal - 3.5) + '%';
+                    slot.dataset.gkAdjusted = '1';
                 }
             }
         });
-
-        if (pitchBox && !pitchBox.dataset.extendedPitch) {
-            const currentH = pitchBox.offsetHeight || 680;
-            pitchBox.style.height = (currentH + 200) + 'px';
-            pitchBox.style.minHeight = (currentH + 200) + 'px';
-            pitchBox.dataset.extendedPitch = '1';
-        }
     }
 
     if (typeof updateAllUI === 'function') {
         const _origUiForPitch = updateAllUI;
         updateAllUI = function() {
             _origUiForPitch();
-            extendGreenPitchHeight();
+            adjustGkSlotSpacing();
         };
     }
-    extendGreenPitchHeight();
+    adjustGkSlotSpacing();
 
     enhanceTacticsDropdownsAndCaptain();
 })();
