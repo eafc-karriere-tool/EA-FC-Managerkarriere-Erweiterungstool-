@@ -3198,7 +3198,7 @@ function createDefaultState() {
             startingXI: [null, null, null, null, null, null, null, null, null, null, null],
             slotRoles: ['', '', '', '', '', '', '', '', '', '', ''],
             slotFocuses: ['', '', '', '', '', '', '', '', '', '', ''],
-            bench: [null, null, null, null, null, null, null],
+            bench: [null, null, null, null, null, null, null, null, null],
             matchSubs: []
         },
         prepTournament: null,
@@ -3416,6 +3416,8 @@ function normalizeLoadedData(parsed) {
 
     // 7. Taktik, Rollen, Schwerpunkte & Defensiv-Höhe (Schieberegler)
     res.tactics = Object.assign({}, def.tactics, parsed.tactics || {});
+    if (!Array.isArray(res.tactics.bench)) res.tactics.bench = Array(9).fill(null);
+    while (res.tactics.bench.length < 9) res.tactics.bench.push(null);
     if (!FORMATIONS[res.tactics.formation]) res.tactics.formation = '4-3-3';
     if (typeof res.tactics.defenseDepth !== 'number') {
         const oldDef = String(res.tactics.defense || '');
@@ -3432,8 +3434,11 @@ function normalizeLoadedData(parsed) {
     if (!Array.isArray(res.tactics.slotFocuses) || res.tactics.slotFocuses.length !== 11) {
         res.tactics.slotFocuses = def.tactics.slotFocuses;
     }
-    if (!Array.isArray(res.tactics.bench) || res.tactics.bench.length !== 7) {
-        res.tactics.bench = def.tactics.bench;
+    if (!Array.isArray(res.tactics.bench)) {
+        res.tactics.bench = Array(9).fill(null);
+    }
+    while (res.tactics.bench.length < 9) {
+        res.tactics.bench.push(null);
     }
     if (!Array.isArray(res.tactics.matchSubs)) res.tactics.matchSubs = [];
 
@@ -5012,18 +5017,20 @@ function setStartingSlot(slotIdx, playerIdStr) {
     updateAllUI();
 }
 
-function setBenchSlot(benchIdx, playerIdStr) {
-    const pid = playerIdStr ? parseInt(playerIdStr, 10) : null;
+function setBenchSlot(idx, val) {
+    if (!state || !state.tactics) return;
+    if (!Array.isArray(state.tactics.bench)) state.tactics.bench = Array(9).fill(null);
+    while (state.tactics.bench.length < 9) state.tactics.bench.push(null);
+
+    const pid = val ? Number(val) : null;
     if (pid) {
-        const p = state.squad.find(x => x.id === pid);
-        if (p && p.injuryGames > 0) {
-            alert(p.name + ' ist verletzt und nicht einsatzbereit!');
-            updateAllUI();
-            return;
+        // Doppelte Belegung auf Startelf oder anderen Bankplätzen sauber entfernen
+        if (Array.isArray(state.tactics.startingXI)) {
+            state.tactics.startingXI = state.tactics.startingXI.map(id => (id === pid ? null : id));
         }
-        removePlayerFromLineups(pid);
+        state.tactics.bench = state.tactics.bench.map((id, i) => (i !== idx && id === pid ? null : id));
     }
-    state.tactics.bench[benchIdx] = pid;
+    state.tactics.bench[idx] = pid;
     saveState();
     updateAllUI();
 }
