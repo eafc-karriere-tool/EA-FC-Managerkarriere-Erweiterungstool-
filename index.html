@@ -2195,11 +2195,11 @@
             <div>
                 <label style="display:block;font-size:0.78rem;color:var(--text-muted);margin-bottom:3px;">Mannschaftsrat / Hierarchie</label>
                 <select id="sqHierarchy" class="input">
-                    <option value="captain">Kapitän</option>
-                    <option value="vice">Vizekapitän</option>
-                    <option value="council">Mannschaftsrat</option>
-                    <option value="regular">Stamm / Normal</option>
-                    <option value="talent">Nachwuchstalent</option>
+			<option value="captain">Kapitän [C]</option>
+			<option value="vice">Co-Kapitän [VC]</option>
+			<option value="leader">Führungsspieler</option>
+			<option value="regular">Normaler Spieler</option>
+			<option value="youth">Jugendspieler</option>
                 </select>
             </div>
         </div>
@@ -5053,7 +5053,7 @@ function autoFillBestXI() {
         return null;
     });
 
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < 9; i++) {
         let sub = null;
         if (i === 0) {
             sub = available.find(p => !usedIds.has(p.id) && p.pos === 'TW') || available.find(p => !usedIds.has(p.id));
@@ -9567,6 +9567,155 @@ function extractSquadTextFromImage(inp) {
         if (typeof updateAllUI === 'function') updateAllUI();
     };
 
+    // Bearbeitungs-Modal aufräumen: Transferliste ausblenden, Hierarchie neben Kaderrolle & +1 Startelf/Einwechslung direkt neben Einsätze
+    if (!window._manualAppsLoadSyncInstalled) {
+        window._manualAppsLoadSyncInstalled = true;
+
+        function getEditedSquadPlayer() {
+            const modal = document.getElementById('squadModal');
+            if (!modal || !state || !Array.isArray(state.squad)) return null;
+            const editIdInput = document.getElementById('sqEditId') || document.getElementById('squadEditId') || modal.querySelector('input[type="hidden"]');
+            const editId = editIdInput ? editIdInput.value : null;
+            if (!editId) return null;
+            return state.squad.find(x => String(x.id) === String(editId)) || null;
+        }
+
+        window.addManualAppearanceFromModal = function(mode) {
+            const modal = document.getElementById('squadModal');
+            if (!modal) return;
+            const appsInp = document.getElementById('sqApps') || document.getElementById('squadApps') || modal.querySelector('input[type="number"][id*="App"], input[type="number"][id*="app"]');
+            const p = getEditedSquadPlayer();
+            if (!appsInp || !p) {
+                alert('Bitte öffne zuerst einen bestehenden Spieler über das Stift-Symbol.');
+                return;
+            }
+
+            const curApps = parseInt(appsInp.value || '0', 10) || 0;
+            const nextApps = curApps + 1;
+            appsInp.value = String(nextApps);
+            appsInp.dataset.prevApps = String(nextApps);
+
+            const isGk = p.pos === 'TW';
+            const addLoad = (mode === 'sub')
+                ? (isGk ? 5 : 11)
+                : (isGk ? 9 : 19);
+
+            p.apps = nextApps;
+            p.load = Math.max(0, Math.min(100, (p.load || 0) + addLoad));
+            saveState();
+            if (typeof updateAllUI === 'function') updateAllUI();
+
+            const statusNote = document.getElementById('manualAppSyncNote');
+            if (statusNote) {
+                statusNote.textContent = (mode === 'sub'
+                    ? '✅ +1 Einwechslung (+' + addLoad + ' % Bel. → ' + p.load + ' %)'
+                    : '✅ +1 Startelf (+' + addLoad + ' % Bel. → ' + p.load + ' %)');
+            }
+        };
+
+        function arrangeSquadModalFieldsCleanly() {
+            const modal = document.getElementById('squadModal');
+            if (!modal) return;
+
+            // 1) "Transferliste: Ja/Nein"-Feld im Modal ausblenden
+            modal.querySelectorAll('select, label, div').forEach(el => {
+                if (el.id && /transfer/i.test(el.id)) {
+                    const box = el.closest('div') || el;
+                    if (box && box !== modal) box.style.display = 'none';
+                }
+            });
+            modal.querySelectorAll('label').forEach(lbl => {
+                if (/transferliste/i.test(lbl.textContent || '')) {
+                    const box = lbl.closest('div') || lbl.parentElement;
+                    if (box && box !== modal) box.style.display = 'none';
+                }
+            });
+
+            // 2) "Mannschaftsrat / Hierarchie" direkt neben "Kaderrolle" platzieren
+            const hierSel = document.getElementById('sqHierarchy') || document.getElementById('squadHierarchy') || modal.querySelector('select[id*="Hier"], select[id*="hier"]');
+            const roleSel = document.getElementById('sqRole') || document.getElementById('squadRole') || modal.querySelector('select[id*="Role"], select[id*="role"]');
+            if (hierSel && roleSel && !modal.dataset.hierRolePaired) {
+                const hierBox = hierSel.closest('div') || hierSel.parentElement;
+                const roleBox = roleSel.closest('div') || roleSel.parentElement;
+                if (hierBox && roleBox && hierBox !== roleBox && roleBox.parentElement) {
+                    const pairRow = document.createElement('div');
+                    pairRow.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;grid-column:1 / -1;';
+                    roleBox.parentElement.insertBefore(pairRow, roleBox);
+                    hierBox.style.display = 'block';
+                    roleBox.style.display = 'block';
+                    pairRow.appendChild(hierBox);
+                    pairRow.appendChild(roleBox);
+                    modal.dataset.hierRolePaired = '1';
+                }
+            }
+
+            // 3) "+1 Startelf" & "+1 Einwechslung" direkt rechts neben das "Einsätze (Karriere)"-Feld setzen
+            const appsInp = document.getElementById('sqApps') || document.getElementById('squadApps') || modal.querySelector('input[type="number"][id*="App"], input[type="number"][id*="app"]');
+            if (!appsInp || appsInp.dataset.loadSyncBound) return;
+            appsInp.dataset.loadSyncBound = '1';
+
+            const appsBox = appsInp.closest('div') || appsInp.parentElement;
+            if (appsBox && !document.getElementById('manualAppQuickBtns')) {
+                // Gesamte Einsätze-Zeile über die volle Breite spannen, links das Feld, rechts die 2 Buttons
+                appsBox.style.gridColumn = '1 / -1';
+
+                const inlineRow = document.createElement('div');
+                inlineRow.style.cssText = 'display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px;';
+
+                appsInp.style.width = '92px';
+                appsInp.style.flex = '0 0 92px';
+                appsInp.style.margin = '0';
+
+                appsInp.parentElement.insertBefore(inlineRow, appsInp);
+                inlineRow.appendChild(appsInp);
+
+                const wrap = document.createElement('div');
+                wrap.id = 'manualAppQuickBtns';
+                wrap.style.cssText = 'display:flex;align-items:center;gap:6px;flex-wrap:wrap;';
+                wrap.innerHTML =
+                    '<button type="button" style="padding:6px 10px;font-size:0.76rem;font-weight:800;border-radius:6px;border:1px solid #10b981;background:#0f172a;color:#34d399;cursor:pointer;white-space:nowrap;" onclick="addManualAppearanceFromModal(\'start\')">+1 Startelf</button>' +
+                    '<button type="button" style="padding:6px 10px;font-size:0.76rem;font-weight:800;border-radius:6px;border:1px solid #38bdf8;background:#0f172a;color:#38bdf8;cursor:pointer;white-space:nowrap;" onclick="addManualAppearanceFromModal(\'sub\')">+1 Einwechslung</button>' +
+                    '<span id="manualAppSyncNote" style="font-size:0.74rem;color:#94a3b8;"></span>';
+                inlineRow.appendChild(wrap);
+            }
+
+            const obs = new MutationObserver(() => {
+                if (modal.style.display !== 'none') {
+                    appsInp.dataset.prevApps = String(parseInt(appsInp.value || '0', 10) || 0);
+                    const note = document.getElementById('manualAppSyncNote');
+                    if (note) note.textContent = '';
+                }
+            });
+            obs.observe(modal, { attributes: true, attributeFilter: ['style', 'class'] });
+
+            const saveBtn = modal.querySelector('button[onclick*="saveSquad"], button.btn-primary, button.btn-green');
+            if (saveBtn && !saveBtn.dataset.loadSyncSaveBound) {
+                saveBtn.dataset.loadSyncSaveBound = '1';
+                saveBtn.addEventListener('click', function() {
+                    const prevApps = parseInt(appsInp.dataset.prevApps || '0', 10) || 0;
+                    const newApps = parseInt(appsInp.value || '0', 10) || 0;
+                    const diff = newApps - prevApps;
+                    if (diff === 0) return;
+
+                    const p = getEditedSquadPlayer();
+                    if (!p) return;
+
+                    const perGameLoad = (p.pos === 'TW') ? 8 : 18;
+                    p.load = Math.max(0, Math.min(100, (p.load || 0) + (diff * perGameLoad)));
+                }, true);
+            }
+        }
+
+        if (typeof updateAllUI === 'function') {
+            const _origUiForAppsSync = updateAllUI;
+            updateAllUI = function() {
+                _origUiForAppsSync();
+                arrangeSquadModalFieldsCleanly();
+            };
+        }
+        arrangeSquadModalFieldsCleanly();
+    }
+
     function enhanceTacticsDropdownsAndCaptain() {
         const tacticsSub = document.getElementById('sub-taktik') || document.getElementById('squad-sub-taktik');
         if (!tacticsSub || !state || !Array.isArray(state.squad)) return;
@@ -9828,6 +9977,144 @@ function extractSquadTextFromImage(inp) {
         };
     }
     highlightFatiguedAvatarsInTactics();
+
+    // Startelf & Ersatzbank nach Spieltags-/Pokal-Abschluss automatisch in die Ausgangs-Aufstellung zurücksetzen
+    if (!window._autoRestoreLineupAfterSubsInstalled) {
+        window._autoRestoreLineupAfterSubsInstalled = true;
+
+        function revertRecordedMatchSubs(subsSnapshot) {
+            if (!Array.isArray(subsSnapshot) || subsSnapshot.length === 0) return;
+            if (!state || !state.tactics || !Array.isArray(state.tactics.startingXI) || !Array.isArray(state.tactics.bench)) return;
+
+            for (let i = subsSnapshot.length - 1; i >= 0; i--) {
+                const s = subsSnapshot[i];
+                if (!s || !s.outId || !s.inId) continue;
+                const xiIdx = state.tactics.startingXI.indexOf(s.inId);
+                const bnIdx = state.tactics.bench.indexOf(s.outId);
+                if (xiIdx !== -1 && bnIdx !== -1) {
+                    state.tactics.startingXI[xiIdx] = s.outId;
+                    state.tactics.bench[bnIdx] = s.inId;
+                }
+            }
+            saveState();
+        }
+
+        ['recordMatchResult', 'submitQuickCupMatch', 'submitQuickTournamentMatch', 'savePrepMatchResult'].forEach(fnName => {
+            if (typeof window[fnName] === 'function') {
+                const _origMatchFn = window[fnName];
+                window[fnName] = function() {
+                    const subsBefore = (state && state.tactics && Array.isArray(state.tactics.matchSubs))
+                        ? state.tactics.matchSubs.map(x => Object.assign({}, x))
+                        : [];
+                    const res = _origMatchFn.apply(this, arguments);
+                    // Nur zurückdrehen, wenn das Spiel abgeschlossen wurde (matchSubs wurde geleert)
+                    if (subsBefore.length > 0 && state && state.tactics && Array.isArray(state.tactics.matchSubs) && state.tactics.matchSubs.length === 0) {
+                        revertRecordedMatchSubs(subsBefore);
+                        if (typeof updateAllUI === 'function') updateAllUI();
+                    }
+                    return res;
+                };
+            }
+        });
+    }
+
+    // Pflicht-Bestätigung nach unten unter "Auswechslungen" verschieben & alle Spiel-Buttons strikt absichern
+    if (!window._strictLineupConfirmGuardInstalled) {
+        window._strictLineupConfirmGuardInstalled = true;
+
+        function moveConfirmBoxBelowSubs() {
+            const tacticsSub = document.getElementById('sub-taktik') || document.getElementById('squad-sub-taktik');
+            if (!tacticsSub) return;
+            const cb = document.getElementById('lineupConfirmedCheckbox')
+                || tacticsSub.querySelector('input[type="checkbox"]');
+            if (!cb) return;
+
+            // Äußeren Rahmen/Kasten rund um die Checkbox finden
+            const confirmCard = cb.closest('div[style*="border"]') || cb.closest('.card') || cb.parentElement;
+            if (!confirmCard) return;
+
+            // Den Container finden, in dem "Auswechslungen" liegt (rechte Spalte bzw. unterster Taktik-Bereich)
+            const subOutSel = document.getElementById('subOutSelect');
+            const subsCard = subOutSel ? (subOutSel.closest('div[style*="border"]') || subOutSel.closest('.card') || subOutSel.parentElement) : null;
+
+            if (subsCard && subsCard.parentElement) {
+                if (subsCard.nextSibling !== confirmCard) {
+                    confirmCard.style.marginTop = '12px';
+                    confirmCard.style.marginBottom = '0';
+                    subsCard.parentElement.insertBefore(confirmCard, subsCard.nextSibling);
+                }
+            } else if (tacticsSub.lastElementChild !== confirmCard) {
+                confirmCard.style.marginTop = '12px';
+                tacticsSub.appendChild(confirmCard);
+            }
+        }
+
+        function isLineupConfirmedNow() {
+            const cb = document.getElementById('lineupConfirmedCheckbox')
+                || document.querySelector('#sub-taktik input[type="checkbox"], #squad-sub-taktik input[type="checkbox"]');
+            if (cb) return !!cb.checked;
+            return !!(state && state.tactics && state.tactics.confirmedForMatch);
+        }
+
+        function isMatchSubmitButton(btn) {
+            if (!btn) return false;
+            const txt = (btn.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+            const oc = (btn.getAttribute('onclick') || '').toLowerCase();
+            // Alle Buttons erfassen, die ein Liga-, Pokal-, Turnier- oder Testspiel werten/speichern
+            if (/spieltag.*(werten|speichern|abschließen)|spiel.*(werten|speichern|auswerten)|pokal.*(werten|speichern)|turnier.*(werten|speichern)|testspiel.*(werten|speichern)/.test(txt)) {
+                return true;
+            }
+            if (/recordmatch|submitmatch|cupmatch|tournamentmatch|prepmatch|simulatematch|evaluatematch|finishmatchday/.test(oc)) {
+                return true;
+            }
+            return false;
+        }
+
+        function enforceLineupConfirmButtons() {
+            const confirmed = isLineupConfirmedNow();
+            document.querySelectorAll('button').forEach(btn => {
+                if (isMatchSubmitButton(btn)) {
+                    if (!confirmed) {
+                        btn.style.opacity = '0.45';
+                        btn.style.cursor = 'not-allowed';
+                        btn.title = '⚠️ Bitte zuerst unter Kader Management → Aufstellung & Taktik (unten unter Auswechslungen) das Pflicht-Häkchen setzen!';
+                    } else {
+                        btn.style.opacity = '1';
+                        btn.style.cursor = 'pointer';
+                        btn.title = '';
+                    }
+                }
+            });
+        }
+
+        document.addEventListener('click', function(e) {
+            const btn = e.target && e.target.closest ? e.target.closest('button') : null;
+            if (!btn) return;
+            if (isMatchSubmitButton(btn) && !isLineupConfirmedNow()) {
+                e.preventDefault();
+                e.stopPropagation();
+                e.stopImmediatePropagation();
+                alert('⚠️ Aufstellung noch nicht bestätigt!\n\nBitte gehe zuerst zu „Kader Management → Aufstellung & Taktik“ und setze ganz unten unter „Auswechslungen“ das Pflicht-Häkchen, bevor du ein Liga-, Pokal- oder Turnierspiel wertest.');
+            }
+        }, true);
+
+        document.addEventListener('change', function(e) {
+            if (e.target && e.target.type === 'checkbox') {
+                enforceLineupConfirmButtons();
+            }
+        }, true);
+
+        if (typeof updateAllUI === 'function') {
+            const _origUiForConfirm = updateAllUI;
+            updateAllUI = function() {
+                _origUiForConfirm();
+                moveConfirmBoxBelowSubs();
+                enforceLineupConfirmButtons();
+            };
+        }
+        moveConfirmBoxBelowSubs();
+        enforceLineupConfirmButtons();
+    }
 
     enhanceTacticsDropdownsAndCaptain();
 })();
